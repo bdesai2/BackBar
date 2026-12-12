@@ -43,6 +43,7 @@ export interface Database {
           upc?: string | null
           confirmed?: boolean
         }
+        Relationships: []
       }
       inventory: {
         Row: {
@@ -69,6 +70,7 @@ export interface Database {
           fill_level?: 'full' | 'partial' | 'low'
           added_at?: string
         }
+        Relationships: []
       }
       recipes: {
         Row: {
@@ -122,6 +124,7 @@ export interface Database {
           image_path?: string | null
           source?: string | null
         }
+        Relationships: []
       }
       recipe_ingredients: {
         Row: {
@@ -151,6 +154,7 @@ export interface Database {
           unit?: string
           optional?: boolean
         }
+        Relationships: []
       }
       user_prefs: {
         Row: {
@@ -177,6 +181,7 @@ export interface Database {
           no_dairy?: boolean
           units?: 'oz' | 'ml'
         }
+        Relationships: []
       }
     }
     Views: {}
