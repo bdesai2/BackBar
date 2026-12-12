@@ -1,5 +1,6 @@
 import { useAuth } from '../contexts/AuthContext'
 import { Header } from '../components/Header'
+import { Link } from 'react-router-dom'
 
 export function DashboardPage() {
   const { user } = useAuth()
@@ -16,14 +17,12 @@ export function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="card hover:border-bar-gold transition-colors cursor-pointer">
+          <Link to="/recipes" className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">🍸</div>
             <h3 className="text-xl font-bold mb-2">Browse Recipes</h3>
             <p className="text-gray-400 text-sm mb-4">15 cocktails, mocktails & twists</p>
-            <button className="btn btn-primary text-sm" disabled>
-              Coming Soon
-            </button>
-          </div>
+            <button className="btn btn-primary text-sm w-full">View Recipes</button>
+          </Link>
 
           <div className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">📦</div>

@@ -1,0 +1,194 @@
+import { useEffect, useState } from 'react'
+import { useAuth } from '../contexts/AuthContext'
+import { useMatching } from '../hooks/useMatching'
+import { useRecipeFilters } from '../hooks/useRecipeFilters'
+import { Header } from '../components/Header'
+import { RecipeCard } from '../components/RecipeCard'
+import { RecipeModal } from '../components/RecipeModal'
+import type { RecipeWithIngredients } from '../lib/matching'
+
+export function RecipesPage() {
+  const { user } = useAuth()
+  const { matching, loading, error } = useMatching(user?.id ?? null)
+  const [selectedRecipe, setSelectedRecipe] = useState<RecipeWithIngredients | null>(null)
+  const [allRecipes, setAllRecipes] = useState<RecipeWithIngredients[]>([])
+
+  // Load all recipes
+  useEffect(() => {
+    if (matching) {
+      setAllRecipes([
+        ...matching.canMake,
+        ...matching.oneAwayFrom,
+        ...matching.impossible,
+      ])
+    }
+  }, [matching])
+
+  const makeableIds: Set<string> = new Set(matching?.canMake.map((r: RecipeWithIngredients) => r.id) ?? [])
+  const oneAwayIds: Set<string> = new Set(matching?.oneAwayFrom.map((r: RecipeWithIngredients) => r.id) ?? [])
+
+  const { filters, setFilters, filtered } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds)
+
+  if (loading) {
+    return (
+      <>
+        <Header />
+        <div className="min-h-screen bg-bar-dark flex items-center justify-center">
+          <div className="text-center">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bar-gold mb-4"></div>
+            <p className="text-gray-400">Loading recipes...</p>
+          </div>
+        </div>
+      </>
+    )
+  }
+
+  if (error) {
+    return (
+      <>
+        <Header />
+        <div className="min-h-screen bg-bar-dark flex items-center justify-center">
+          <div className="text-center">
+            <p className="text-red-400 mb-4">Error loading recipes</p>
+            <p className="text-gray-400">{error}</p>
+          </div>
+        </div>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <Header />
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        {/* Title */}
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">🍸 Recipes</h1>
+          <p className="text-gray-400">
+            {filtered.length} recipe{filtered.length !== 1 ? 's' : ''} found
+          </p>
+        </div>
+
+        {/* Filters */}
+        <div className="bg-gray-900 border border-gray-800 rounded-lg p-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Kind Filter */}
+            <div>
+              <p className="font-bold mb-3">Recipe Type</p>
+              <div className="flex flex-wrap gap-2">
+                {(['classic', 'twist', 'custom', 'mocktail'] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    onClick={() => {
+                      setFilters({
+                        ...filters,
+                        kind: filters.kind.includes(kind)
+                          ? filters.kind.filter((k) => k !== kind)
+                          : [...filters.kind, kind],
+                      })
+                    }}
+                    className={`px-3 py-1 rounded text-sm transition-colors ${
+                      filters.kind.includes(kind)
+                        ? 'bg-bar-gold text-bar-dark font-bold'
+                        : 'bg-gray-700 hover:bg-gray-600'
+                    }`}
+                  >
+                    {kind.charAt(0).toUpperCase() + kind.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Status Filter */}
+            <div>
+              <p className="font-bold mb-3">Can Make</p>
+              <div className="flex flex-wrap gap-2">
+                {(['canMake', 'oneAway', 'impossible'] as const).map((status) => {
+                  const labels = {
+                    canMake: 'Can Make',
+                    oneAway: '1 Away',
+                    impossible: 'Need More',
+                  }
+                  return (
+                    <button
+                      key={status}
+                      onClick={() => {
+                        setFilters({
+                          ...filters,
+                          status: filters.status.includes(status)
+                            ? filters.status.filter((s) => s !== status)
+                            : [...filters.status, status],
+                        })
+                      }}
+                      className={`px-3 py-1 rounded text-sm transition-colors ${
+                        filters.status.includes(status)
+                          ? 'bg-bar-gold text-bar-dark font-bold'
+                          : 'bg-gray-700 hover:bg-gray-600'
+                      }`}
+                    >
+                      {labels[status]}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Search */}
+            <div className="md:col-span-2">
+              <input
+                type="text"
+                placeholder="Search recipes by name or ingredient..."
+                value={filters.search}
+                onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+                className="input w-full"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Recipe Grid */}
+        {filtered.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-400 mb-4">No recipes found matching your filters</p>
+            <button
+              onClick={() =>
+                setFilters({
+                  kind: ['classic', 'twist', 'custom', 'mocktail'],
+                  status: ['canMake', 'oneAway', 'impossible'],
+                  search: '',
+                  units: 'oz',
+                })
+              }
+              className="btn btn-secondary"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((recipe) => (
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                canMake={makeableIds.has(recipe.id)}
+                oneAway={oneAwayIds.has(recipe.id)}
+                units={filters.units}
+                onRecipeClick={() => setSelectedRecipe(recipe)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Recipe Modal */}
+      {selectedRecipe && (
+        <RecipeModal
+          recipe={selectedRecipe}
+          canMake={makeableIds.has(selectedRecipe.id)}
+          units={filters.units}
+          onClose={() => setSelectedRecipe(null)}
+        />
+      )}
+    </>
+  )
+}

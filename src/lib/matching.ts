@@ -91,7 +91,6 @@ export function rankShoppingByValue(
   allProducts: Product[]
 ): ShoppingItem[] {
   const userProductIds = new Set(userInventoryProducts.map((p) => p.id))
-  const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
 
   // Only consider products user doesn't have
   const missingProducts = allProducts.filter((p) => !userProductIds.has(p.id))

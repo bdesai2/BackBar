@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from './supabase'
+import { supabase } from '../lib/supabase'
 import {
   matchRecipes,
   rankShoppingByValue,
@@ -7,7 +7,7 @@ import {
   type RecipeWithIngredients,
   type MatchingResult,
   type ShoppingItem,
-} from './matching'
+} from '../lib/matching'
 
 export interface UseMatchingResult {
   matching: MatchingResult | null
@@ -40,7 +40,7 @@ export function useMatching(userId: string | null): UseMatchingResult {
         const { data: inventoryData, error: invError } = await supabase
           .from('inventory')
           .select('*, products(*)')
-          .eq('user_id', userId)
+          .eq('user_id', userId as string)
 
         if (invError) throw new Error(`Inventory fetch failed: ${invError.message}`)
 
@@ -50,6 +50,7 @@ export function useMatching(userId: string | null): UseMatchingResult {
         const { data: recipesData, error: recipesError } = await supabase
           .from('recipes')
           .select('*, recipe_ingredients(*)')
+          .not('user_id', 'is', null)
 
         if (recipesError) throw new Error(`Recipes fetch failed: ${recipesError.message}`)
 
