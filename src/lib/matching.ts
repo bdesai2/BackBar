@@ -1,0 +1,146 @@
+import type { Database } from '../types/database'
+
+export type Product = Database['public']['Tables']['products']['Row']
+export type Recipe = Database['public']['Tables']['recipes']['Row']
+export type RecipeIngredient = Database['public']['Tables']['recipe_ingredients']['Row']
+export type InventoryItem = Database['public']['Tables']['inventory']['Row']
+
+export interface RecipeWithIngredients extends Recipe {
+  ingredients: RecipeIngredient[]
+}
+
+export interface MatchingResult {
+  canMake: RecipeWithIngredients[]
+  oneAwayFrom: RecipeWithIngredients[]
+  impossible: RecipeWithIngredients[]
+}
+
+export interface ShoppingItem {
+  product: Product
+  unlockedRecipes: string[] // recipe IDs
+  unlockedCount: number
+}
+
+/**
+ * Check if user can make a recipe given their inventory
+ * @param userInventoryProducts - Products the user owns
+ * @param recipe - Recipe with ingredients
+ * @returns true if user has all required ingredients
+ */
+export function canMakeRecipe(
+  userInventoryProducts: Product[],
+  recipe: RecipeWithIngredients
+): boolean {
+  const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
+
+  return recipe.ingredients
+    .filter((ing) => !ing.optional) // Only check required ingredients
+    .every((ing) => userGenericTypes.has(ing.generic_type))
+}
+
+/**
+ * Check if user can make a recipe if they had a specific product
+ */
+export function canMakeRecipeWith(
+  userInventoryProducts: Product[],
+  newProduct: Product,
+  recipe: RecipeWithIngredients
+): boolean {
+  const productsWithNew = [...userInventoryProducts, newProduct]
+  return canMakeRecipe(productsWithNew, recipe)
+}
+
+/**
+ * Categorize recipes into: can make, 1 ingredient away, impossible
+ */
+export function matchRecipes(
+  userInventoryProducts: Product[],
+  recipes: RecipeWithIngredients[]
+): MatchingResult {
+  const canMake: RecipeWithIngredients[] = []
+  const oneAwayFrom: RecipeWithIngredients[] = []
+  const impossible: RecipeWithIngredients[] = []
+
+  const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
+
+  recipes.forEach((recipe) => {
+    const requiredIngredients = recipe.ingredients.filter((ing) => !ing.optional)
+    const missingIngredients = requiredIngredients.filter(
+      (ing) => !userGenericTypes.has(ing.generic_type)
+    )
+
+    if (missingIngredients.length === 0) {
+      canMake.push(recipe)
+    } else if (missingIngredients.length === 1) {
+      oneAwayFrom.push(recipe)
+    } else {
+      impossible.push(recipe)
+    }
+  })
+
+  return { canMake, oneAwayFrom, impossible }
+}
+
+/**
+ * Rank products by how many recipes they would unlock
+ * Only considers products user doesn't have
+ */
+export function rankShoppingByValue(
+  userInventoryProducts: Product[],
+  recipes: RecipeWithIngredients[],
+  allProducts: Product[]
+): ShoppingItem[] {
+  const userProductIds = new Set(userInventoryProducts.map((p) => p.id))
+  const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
+
+  // Only consider products user doesn't have
+  const missingProducts = allProducts.filter((p) => !userProductIds.has(p.id))
+
+  const rankings: ShoppingItem[] = missingProducts
+    .map((product) => {
+      const unlockedRecipes: string[] = []
+
+      recipes.forEach((recipe) => {
+        // Check if user can't currently make it, but could with this product
+        if (!canMakeRecipe(userInventoryProducts, recipe)) {
+          if (canMakeRecipeWith(userInventoryProducts, product, recipe)) {
+            unlockedRecipes.push(recipe.id)
+          }
+        }
+      })
+
+      return {
+        product,
+        unlockedRecipes,
+        unlockedCount: unlockedRecipes.length,
+      }
+    })
+    .filter((item) => item.unlockedCount > 0) // Only show products that unlock recipes
+    .sort((a, b) => b.unlockedCount - a.unlockedCount) // Sort by count descending
+
+  return rankings
+}
+
+/**
+ * Get detailed info about what's needed for a specific recipe
+ */
+export function recipeRequirements(recipe: RecipeWithIngredients) {
+  return {
+    required: recipe.ingredients.filter((ing) => !ing.optional),
+    optional: recipe.ingredients.filter((ing) => ing.optional),
+  }
+}
+
+/**
+ * Find which ingredients are missing for a recipe
+ */
+export function missingIngredientsForRecipe(
+  userInventoryProducts: Product[],
+  recipe: RecipeWithIngredients
+): RecipeIngredient[] {
+  const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
+
+  return recipe.ingredients.filter(
+    (ing) => !ing.optional && !userGenericTypes.has(ing.generic_type)
+  )
+}

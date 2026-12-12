@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home bar recipe cards</title>
+<meta name="claude:search" content="A set of cocktail and mocktail recipe cards for a home bar, grouped into after-dinner, winter and peanut butter whiskey drinks. Each card shows the glass, ingredients, steps and garnish, with a toggle between ounces and millilitres and a multiplier for making several rounds. Each card opens with a photo of the drink. It looks like a bartender's recipe card box on a deep wine-red background, ending with a ranked list of bottles to buy next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday, a bartender's working reference at the counter
+   IDEA a back-bar recipe card box: one card per drink, tabbed by occasion
+   PICTURE the cards themselves, each with a drawn glass filled with that drink's colour
+   COLOUR oxblood band, white cards, citrus-orange accent; night is the same wine-dark room
+   TYPE Young Serif for drink names + Figtree for everything else
+   LAYOUT title and controls in the band, card grid below; one column of cards on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4ecea,#160a0e);--band:light-dark(#5b1426,#3a0c18);--card:light-dark(#ffffff,#24131a);--ink:light-dark(#22161a,#f3e7e3);--soft:light-dark(#6e5a60,#bba7a5);--line:light-dark(#e7dcd9,#3c2830);--acc:light-dark(#c8590f,#f2a33a);--chip:light-dark(#ffffff1f,#ffffff14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fbeee9}
+.top h1{font-size:clamp(32px,6vw,48px);text-wrap:balance}
+.top p{margin:8px 0 0;color:#f0d6cf;max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:22px}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff40;background:var(--chip);color:#fbeee9;font-weight:600;font-size:15px}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:#fbeee9;color:#5b1426;border-color:#fbeee9}
+.lab{font-size:14px;color:#f0d6cf;margin-right:4px}
+.grp{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#q{min-height:44px;font-size:16px;border-radius:999px;border:1px solid #ffffff40;background:var(--chip);color:#fbeee9;padding:0 16px;width:min(260px,100%)}
+#q::placeholder{color:#e9c9c1}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>Home bar recipe cards</h1>
+    <p>Every drink here uses bottles you already own, plus easy mixers and fresh citrus. No egg or dairy. Drink photos are AI-generated illustrations, not your actual pours.</p>
+    <div class="ctl">
+      <div class="chips" id="chips" role="group" aria-label="Filter drinks"></div>
+    </div>
+    <div class="ctl">
+      <div class="grp"><span class="lab">Make</span><div class="seg" id="mult" role="group" aria-label="Rounds"></div></div>
+      <div class="grp"><span class="lab">Units</span><div class="seg" id="units" role="group" aria-label="Units"></div></div>
+      <input id="q" type="search" placeholder="Search drink or bottle" aria-label="Search drinks">
+    </div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:grid;gap:12px}
+.ph{display:block;margin:-18px -18px 0;width:calc(100% + 36px);max-width:none;aspect-ratio:4/3;object-fit:cover;border-radius:15px 15px 0 0;background:#2a1218}
+.ai{font-size:13px;color:var(--soft);margin:-6px 0 0}
+.hd h3{font-size:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px;color:var(--soft)}
+.tag{font-weight:700;color:var(--acc)}
+.ing{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ing li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:6.2em}
+ol{margin:0;padding-left:20px}
+ol li{margin:3px 0}
+.gar{font-size:15px}
+.gar b{color:var(--acc)}
+.note{font-size:14px;color:var(--soft);margin:0}
+.made{justify-self:start;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:600}
+.made[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sec{font-size:clamp(26px,4vw,34px);margin:6px 0 14px}
+.empty{color:var(--soft);padding:30px 0}
+</style>
+<main class="band"><div class="wrap" id="out"></div></main>
+
+<style>
+.buy{border-top:1px solid var(--line)}
+.buy ol{list-style:none;padding:0;display:grid;gap:10px;margin-top:14px;max-width:820px}
+.buy li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.n{font-family:"Young Serif",Georgia,serif;font-size:28px;color:var(--acc);line-height:1}
+.buy p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tip{margin-top:16px;color:var(--soft);font-size:14px;max-width:70ch}
+</style>
+<section class="band buy"><div class="wrap">
+  <h2 class="sec">Bottles to buy next</h2>
+  <ol>
+    <li><span class="n">1</span><div><b>Cointreau (clear triple sec)</b><p>Unlocks right away: Cosmopolitan, Lemon Drop, Kamikaze, White Lady (no egg white). Later: Margarita, Sidecar.</p></div></li>
+    <li><span class="n">2</span><div><b>Sweet vermouth, 375 ml</b><p>Unlocks right away: Rob Roy, Perfect Martini. With bourbon or rye: Manhattan.</p></div></li>
+    <li><span class="n">3</span><div><b>Bourbon or rye</b><p>Manhattan (with #2), Whiskey Sour without egg, bourbon Hot Toddy. Rye + your Absente + Peychaud's bitters: Sazerac.</p></div></li>
+    <li><span class="n">4</span><div><b>Coffee liqueur</b><p>Espresso Martini, Black Russian, spiked winter coffee.</p></div></li>
+  </ol>
+  <p class="tip">Keep opened vermouth in the fridge. It's a wine and goes flat within a few weeks at room temperature.</p>
+</div></section>
+
+<script>
+{
+const D=[
+{id:'godfather',name:'Godfather',tag:'Classic',sets:['tonight'],glass:'rocks',col:'#b8692a',
+ ing:[[2,'oz','Monkey Shoulder'],[1,'oz','Mr. Stacks Amaretto']],
+ steps:['Add both to a rocks glass over one large ice cube.','Stir 15–20 seconds.'],gar:'None (orange peel optional)',
+ note:'Published specs range from equal parts to 4:1. Heavier amaretto here because yours is only 15%.'},
+{id:'absinthe-of',name:'Absinthe-Rinsed Scotch Old Fashioned',tag:'Twist',sets:['tonight'],glass:'rocks',col:'#a8601f',
+ ing:[[2,'oz','Monkey Shoulder'],[.25,'oz','simple syrup or agave'],[2,'dash','Angostura aromatic'],[1,'dash','Angostura orange'],[null,'text','A few drops Absente, for the rinse']],
+ steps:['Swirl the Absente in a chilled rocks glass; pour out the excess.','Stir the rest with ice 20–30 seconds.','Strain over one large cube.'],gar:'Expressed orange peel',
+ note:'Sazerac technique. The classic uses rye or cognac with Peychaud’s, so this is a twist.'},
+{id:'paan-of',name:'Paan Old Fashioned',tag:'Custom',sets:['tonight'],glass:'rocks',col:'#8c5a2a',
+ ing:[[2,'oz','Monkey Shoulder'],[.5,'oz','Jaan paan liqueur'],[1,'dash','Angostura aromatic'],[1,'dash','Angostura orange']],
+ steps:['Stir all with ice 20–30 seconds.','Strain over one large cube.','Taste; add ¼ oz more Jaan for more paan.'],gar:'Expressed orange peel',
+ note:'Untested. No syrup because the Jaan sweetens it.'},
+{id:'toki',name:'Toki Highball',tag:'Classic',sets:['tonight'],glass:'highball',col:'#e3c46a',
+ ing:[[1.5,'oz','Toki Black'],[[4,5],'oz','cold club soda']],
+ steps:['Fill a tall glass with ice.','Add whisky, then soda down the side.','Stir once, gently, to keep the bubbles.'],gar:'Lemon twist',
+ note:'Light and smoky. Chill the soda well.'},
+{id:'tomate',name:'Tomate',tag:'Classic',sets:['tonight'],glass:'highball',col:'#e88a8a',
+ ing:[[1,'oz','Henri Bardouin Pastis'],[.25,'oz','Rose’s grenadine'],[5,'oz','cold water']],
+ steps:['Pour pastis and grenadine into a tall glass.','Add the cold water last and watch it turn cloudy.','Add ice after, if you want it.'],gar:'None',
+ note:'French apéritif: anise, light and pink. Adjust the water to taste.'},
+{id:'mulled',name:'Mulled Wine',tag:'Classic',sets:['winter'],glass:'mug',col:'#7a1830',batch:'Serves 4–5',
+ ing:[[1,'bottle','Tuesday Night Red'],[1,'ea','orange, sliced'],[2,'ea','cinnamon sticks'],[5,'ea','cloves'],[2,'ea','star anise'],[[2,4],'tbsp','agave nectar'],[2,'oz','Havana Club 7 (optional)']],
+ steps:['Combine everything in a pot.','Warm on low about 20 minutes. Do not boil.','Ladle into mugs, leaving the spices behind.'],gar:'Orange slice or cinnamon stick',
+ note:'Boiling cooks off alcohol and turns the spices bitter.'},
+{id:'praline-of',name:'Praline Pecan Old Fashioned',tag:'Twist',sets:['winter'],glass:'rocks',col:'#9a5a26',
+ ing:[[2,'oz','Monkey Shoulder'],[.5,'oz','Evangeline’s Praline'],[2,'dash','Angostura aromatic']],
+ steps:['Stir all with ice 20–30 seconds.','Strain over one large cube.'],gar:'Expressed orange peel',
+ note:'Usually made with bourbon; Scotch makes it a twist. The praline replaces the sugar.'},
+{id:'empress',name:'Empress Winter Berry Fizz',tag:'Custom',sets:['winter'],glass:'highball',col:'#c23a5e',
+ ing:[[1,'oz','cranberry juice'],[.5,'oz','lemon juice'],[.25,'oz','agave nectar'],[2,'oz','club soda'],[1.5,'oz','Empress 1908 gin, poured last']],
+ steps:['Build everything except the gin over ice.','Pour the Empress slowly over the back of a spoon so it floats.','It shifts from indigo toward pink as it mixes in.'],gar:'Rosemary sprig',
+ note:'Untested. A good one to make in front of guests.'},
+{id:'toddy',name:'Hot Toddy',tag:'Classic',sets:['winter'],glass:'mug',col:'#c9893a',
+ ing:[[1.5,'oz','Monkey Shoulder or Glenlivet'],[.5,'oz','agave nectar'],[.5,'oz','lemon juice'],[4,'oz','hot water']],
+ steps:['Warm the mug with hot water, then empty it.','Add everything and stir.'],gar:'Lemon wheel studded with 3–4 cloves, cinnamon stick',
+ note:'Adjust agave and lemon to taste.'},
+{id:'caramel-cider',name:'Caramel Pecan Hot Cider',tag:'Custom',sets:['winter'],glass:'mug',col:'#b0702c',
+ ing:[[6,'oz','hot apple cider'],[1,'oz','Stoli Salted Karamel'],[.5,'oz','Evangeline’s Praline']],
+ steps:['Pour hot cider into a mug.','Stir in both liqueurs.','Taste before adding any sweetener.'],gar:'Cinnamon stick',
+ note:'Untested.'},
+{id:'cran-spritz',name:'Spiced Cranberry Spritz',tag:'Mocktail',sets:['winter','mocktail'],glass:'highball',col:'#b3203d',
+ ing:[[2,'oz','cranberry juice'],[.5,'oz','lemon juice'],[.5,'oz','agave nectar'],[3,'oz','club soda']],
+ steps:['Build the juices and agave over ice.','Top with soda and stir once.'],gar:'Rosemary sprig, orange wheel, cinnamon stick (optional)',
+ note:'Fully alcohol-free as written. Bitters would add trace alcohol.'},
+{id:'pb-of',name:'Peanut Butter Old Fashioned',tag:'Twist',sets:['pb'],glass:'rocks',col:'#a5682e',
+ ing:[[1,'oz','Ole Smoky Peanut Butter'],[1,'oz','Monkey Shoulder'],[2,'dash','Angostura aromatic']],
+ steps:['Stir all with ice 20–30 seconds.','Strain over one large cube.'],gar:'Expressed orange peel',
+ note:'The Scotch gives backbone to the sweet, 30% PB whiskey. No syrup needed.'},
+{id:'pbj',name:'PB&J Sour',tag:'Custom',sets:['pb'],glass:'rocks',col:'#6b2a5a',
+ ing:[[1.5,'oz','Ole Smoky Peanut Butter'],[2,'oz','Concord grape juice'],[.5,'oz','lemon juice']],
+ steps:['Shake hard with ice.','Strain over fresh ice.'],gar:'None',
+ note:'Untested. Grape juice stands in for the raspberry liqueur usually used.'},
+{id:'pb-coffee',name:'Salted Caramel PB Coffee',tag:'Custom',sets:['pb','winter'],glass:'mug',col:'#4a2c1c',
+ ing:[[1,'oz','Ole Smoky Peanut Butter'],[.5,'oz','Stoli Salted Karamel'],[6,'oz','hot black coffee']],
+ steps:['Pour the coffee into a mug.','Stir in both liqueurs; taste before sweetening.','For a cold version, pour over ice.'],gar:'None',
+ note:'Untested. Tastes like a candy bar.'},
+{id:'pb-cider',name:'PB & Apple Hot Cider',tag:'Custom',sets:['pb','winter'],glass:'mug',col:'#b97a34',
+ ing:[[1.5,'oz','Ole Smoky Peanut Butter'],[5,'oz','hot apple cider']],
+ steps:['Pour hot cider into a mug.','Stir in the whiskey.'],gar:'Cinnamon stick',
+ note:'Untested. Based on the classic snack of apple slices with peanut butter.'}
+];
+const SETS=[['all','All'],['tonight','After dinner'],['winter','Winter'],['pb','Peanut butter'],['mocktail','Mocktails']];
+const TITLES={tonight:'After dinner',winter:'Winter and Christmas',pb:'Peanut butter whiskey',mocktail:'Mocktails'};
+let st={set:'all',mult:1,units:'oz',q:''},made={};
+try{made=JSON.parse(localStorage.getItem('barcards-made')||'{}')}catch(e){made={}}
+try{const u=localStorage.getItem('barcards-units');if(u==='ml'||u==='oz')st.units=u}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const frac=v=>{let w=Math.floor(v+1e-9),f=Math.round((v-w)*4);if(f===4){w++;f=0}const fr=['','¼','½','¾'][f];return (w?String(w):'')+fr||'0'};
+const ml=v=>{const m=v*29.57;return v<1?Math.round(m):Math.round(m/5)*5};
+const one=(v,u)=>{
+  if(u==='oz')return st.units==='ml'?ml(v):frac(v);
+  if(u==='tbsp')return frac(v);
+  return String(Math.round(v*100)/100)};
+const amt=(a,u)=>{
+  if(u==='text')return '';
+  const m=st.mult,lo=Array.isArray(a)?a[0]*m:a*m,hi=Array.isArray(a)?a[1]*m:null;
+  let n=one(lo,u)+(hi!=null?'–'+one(hi,u):'');
+  const top=hi!=null?hi:lo;
+  if(u==='oz')return n+(st.units==='ml'?' ml':' oz');
+  if(u==='dash')return n+(top===1?' dash':' dashes');
+  if(u==='tbsp')return n+' tbsp';
+  if(u==='bottle')return n+(top===1?' bottle':' bottles')+(st.units==='ml'?' ('+(top*750)+' ml)':'');
+  return n};
+const G={
+ rocks:(c)=>`<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M11.4 44H48.6L46 75H14Z" fill="${c}"/><rect x="21" y="36" width="17" height="17" rx="3" fill="#fff" opacity=".45" transform="rotate(-12 29 44)"/><path d="M10 30H50L46 76H14Z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="M14 33 16 70" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg>`,
+ highball:(c)=>`<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M16.6 22H43.4L42 75H18Z" fill="${c}"/><circle cx="26" cy="50" r="1.6" fill="#fff" opacity=".6"/><circle cx="34" cy="40" r="1.3" fill="#fff" opacity=".6"/><circle cx="30" cy="62" r="1.2" fill="#fff" opacity=".6"/><path d="M16 8H44L42 76H18Z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="M20 12 21 70" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg>`,
+ mug:(c)=>`<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M22 18q-4-5 0-10M30 18q-4-5 0-10M38 18q-4-5 0-10" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><rect x="14" y="30" width="28" height="44" rx="3" fill="${c}"/><rect x="11" y="24" width="34" height="52" rx="5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/><path d="M45 34q11 0 11 12t-11 12" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/></svg>`};
+const card=d=>`<article class="card">
+  <img class="ph" src="img/${d.id}.jpg" alt="${esc(d.name)}" width="640" height="480" loading="lazy">
+  <div class="hd"><div><h3>${esc(d.name)}</h3><div class="meta"><span class="tag">${d.tag}</span><span>${d.glass==='mug'?'Mug':d.glass==='rocks'?'Rocks glass':'Tall glass'}</span>${d.batch?`<span>${d.batch}${st.mult>1?' ×'+st.mult:''}</span>`:''}</div></div></div>
+  <ul class="ing">${d.ing.map(([a,u,n])=>`<li><span class="amt">${amt(a,u)}</span><span>${esc(n)}</span></li>`).join('')}</ul>
+  <ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <div class="gar"><b>Garnish:</b> ${esc(d.gar)}</div>
+  ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+  <button class="made" data-id="${d.id}" aria-pressed="${!!made[d.id]}">${made[d.id]?'✓ Made it':'Mark as made'}</button>
+</article>`;
+const out=document.getElementById('out');
+function render(){
+  const q=st.q.trim().toLowerCase();
+  const hit=d=>!q||(d.name+' '+d.ing.map(i=>i[2]).join(' ')+' '+d.tag).toLowerCase().includes(q);
+  const groups=st.set==='all'?['tonight','winter','pb']:[st.set];
+  const seen=new Set();let h='';
+  groups.forEach(g=>{
+    const list=D.filter(d=>d.sets.includes(g)&&hit(d)&&(st.set!=='all'||!seen.has(d.id)));
+    list.forEach(d=>seen.add(d.id));
+    if(list.length)h+=`<h2 class="sec">${TITLES[g]}</h2><div class="grid">${list.map(card).join('')}</div><div style="height:28px"></div>`;
+  });
+  out.innerHTML=h||'<p class="empty">No drinks match. Try another bottle name.</p>';
+}
+function seg(el,opts,key,cb){
+  el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(st[key])===String(v)}">${l}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=key==='mult'?+b.dataset.v:b.dataset.v;cb&&cb();seg(el,opts,key,cb);render()};
+}
+const chips=document.getElementById('chips');
+chips.innerHTML=SETS.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${st.set===v}">${l}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;st.set=b.dataset.v;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+seg(document.getElementById('mult'),[[1,'×1'],[2,'×2'],[4,'×4'],[8,'×8']],'mult');
+seg(document.getElementById('units'),[['oz','oz'],['ml','ml']],'units',()=>{try{localStorage.setItem('barcards-units',st.units)}catch(e){}});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+out.addEventListener('click',e=>{const b=e.target.closest('.made');if(!b)return;const id=b.dataset.id;made[id]=!made[id];if(!made[id])delete made[id];try{localStorage.setItem('barcards-made',JSON.stringify(made))}catch(err){}b.setAttribute('aria-pressed',!!made[id]);b.textContent=made[id]?'✓ Made it':'Mark as made'});
+render();
+}
+</script>
+</body>
+</html>

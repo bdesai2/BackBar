@@ -1,0 +1,584 @@
+[
+  {
+    "id": "godfather",
+    "name": "Godfather",
+    "kind": "classic",
+    "sets": [
+      "tonight"
+    ],
+    "glass": "rocks",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "Monkey Shoulder"
+      },
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "Mr. Stacks Amaretto"
+      }
+    ],
+    "steps": [
+      "Add both to a rocks glass over one large ice cube.",
+      "Stir 15–20 seconds."
+    ],
+    "garnish": "None (orange peel optional)",
+    "note": "Published specs range from equal parts to 4:1. Heavier amaretto here because yours is only 15%.",
+    "image": "prototype/img/godfather.jpg",
+    "tested": false
+  },
+  {
+    "id": "absinthe-of",
+    "name": "Absinthe-Rinsed Scotch Old Fashioned",
+    "kind": "twist",
+    "sets": [
+      "tonight"
+    ],
+    "glass": "rocks",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "Monkey Shoulder"
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "item": "simple syrup or agave"
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "item": "Angostura aromatic"
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "item": "Angostura orange"
+      },
+      {
+        "amount": null,
+        "unit": "text",
+        "item": "A few drops Absente, for the rinse"
+      }
+    ],
+    "steps": [
+      "Swirl the Absente in a chilled rocks glass; pour out the excess.",
+      "Stir the rest with ice 20–30 seconds.",
+      "Strain over one large cube."
+    ],
+    "garnish": "Expressed orange peel",
+    "note": "Sazerac technique. The classic uses rye or cognac with Peychaud’s, so this is a twist.",
+    "image": "prototype/img/absinthe-of.jpg",
+    "tested": false
+  },
+  {
+    "id": "paan-of",
+    "name": "Paan Old Fashioned",
+    "kind": "custom",
+    "sets": [
+      "tonight"
+    ],
+    "glass": "rocks",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "Monkey Shoulder"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "Jaan paan liqueur"
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "item": "Angostura aromatic"
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "item": "Angostura orange"
+      }
+    ],
+    "steps": [
+      "Stir all with ice 20–30 seconds.",
+      "Strain over one large cube.",
+      "Taste; add ¼ oz more Jaan for more paan."
+    ],
+    "garnish": "Expressed orange peel",
+    "note": "Untested. No syrup because the Jaan sweetens it.",
+    "image": "prototype/img/paan-of.jpg",
+    "tested": false
+  },
+  {
+    "id": "toki",
+    "name": "Toki Highball",
+    "kind": "classic",
+    "sets": [
+      "tonight"
+    ],
+    "glass": "highball",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1.5,
+        "unit": "oz",
+        "item": "Toki Black"
+      },
+      {
+        "amount": [
+          4,
+          5
+        ],
+        "unit": "oz",
+        "item": "cold club soda"
+      }
+    ],
+    "steps": [
+      "Fill a tall glass with ice.",
+      "Add whisky, then soda down the side.",
+      "Stir once, gently, to keep the bubbles."
+    ],
+    "garnish": "Lemon twist",
+    "note": "Light and smoky. Chill the soda well.",
+    "image": "prototype/img/toki.jpg",
+    "tested": false
+  },
+  {
+    "id": "tomate",
+    "name": "Tomate",
+    "kind": "classic",
+    "sets": [
+      "tonight"
+    ],
+    "glass": "highball",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "Henri Bardouin Pastis"
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "item": "Rose’s grenadine"
+      },
+      {
+        "amount": 5,
+        "unit": "oz",
+        "item": "cold water"
+      }
+    ],
+    "steps": [
+      "Pour pastis and grenadine into a tall glass.",
+      "Add the cold water last and watch it turn cloudy.",
+      "Add ice after, if you want it."
+    ],
+    "garnish": "None",
+    "note": "French apéritif: anise, light and pink. Adjust the water to taste.",
+    "image": "prototype/img/tomate.jpg",
+    "tested": false
+  },
+  {
+    "id": "mulled",
+    "name": "Mulled Wine",
+    "kind": "classic",
+    "sets": [
+      "winter"
+    ],
+    "glass": "mug",
+    "serves": "Serves 4–5",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "bottle",
+        "item": "Tuesday Night Red"
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "item": "orange, sliced"
+      },
+      {
+        "amount": 2,
+        "unit": "ea",
+        "item": "cinnamon sticks"
+      },
+      {
+        "amount": 5,
+        "unit": "ea",
+        "item": "cloves"
+      },
+      {
+        "amount": 2,
+        "unit": "ea",
+        "item": "star anise"
+      },
+      {
+        "amount": [
+          2,
+          4
+        ],
+        "unit": "tbsp",
+        "item": "agave nectar"
+      },
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "Havana Club 7 (optional)"
+      }
+    ],
+    "steps": [
+      "Combine everything in a pot.",
+      "Warm on low about 20 minutes. Do not boil.",
+      "Ladle into mugs, leaving the spices behind."
+    ],
+    "garnish": "Orange slice or cinnamon stick",
+    "note": "Boiling cooks off alcohol and turns the spices bitter.",
+    "image": "prototype/img/mulled.jpg",
+    "tested": false
+  },
+  {
+    "id": "praline-of",
+    "name": "Praline Pecan Old Fashioned",
+    "kind": "twist",
+    "sets": [
+      "winter"
+    ],
+    "glass": "rocks",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "Monkey Shoulder"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "Evangeline’s Praline"
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "item": "Angostura aromatic"
+      }
+    ],
+    "steps": [
+      "Stir all with ice 20–30 seconds.",
+      "Strain over one large cube."
+    ],
+    "garnish": "Expressed orange peel",
+    "note": "Usually made with bourbon; Scotch makes it a twist. The praline replaces the sugar.",
+    "image": "prototype/img/praline-of.jpg",
+    "tested": false
+  },
+  {
+    "id": "empress",
+    "name": "Empress Winter Berry Fizz",
+    "kind": "custom",
+    "sets": [
+      "winter"
+    ],
+    "glass": "highball",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "cranberry juice"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "lemon juice"
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "item": "agave nectar"
+      },
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "club soda"
+      },
+      {
+        "amount": 1.5,
+        "unit": "oz",
+        "item": "Empress 1908 gin, poured last"
+      }
+    ],
+    "steps": [
+      "Build everything except the gin over ice.",
+      "Pour the Empress slowly over the back of a spoon so it floats.",
+      "It shifts from indigo toward pink as it mixes in."
+    ],
+    "garnish": "Rosemary sprig",
+    "note": "Untested. A good one to make in front of guests.",
+    "image": "prototype/img/empress.jpg",
+    "tested": false
+  },
+  {
+    "id": "toddy",
+    "name": "Hot Toddy",
+    "kind": "classic",
+    "sets": [
+      "winter"
+    ],
+    "glass": "mug",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1.5,
+        "unit": "oz",
+        "item": "Monkey Shoulder or Glenlivet"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "agave nectar"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "lemon juice"
+      },
+      {
+        "amount": 4,
+        "unit": "oz",
+        "item": "hot water"
+      }
+    ],
+    "steps": [
+      "Warm the mug with hot water, then empty it.",
+      "Add everything and stir."
+    ],
+    "garnish": "Lemon wheel studded with 3–4 cloves, cinnamon stick",
+    "note": "Adjust agave and lemon to taste.",
+    "image": "prototype/img/toddy.jpg",
+    "tested": false
+  },
+  {
+    "id": "caramel-cider",
+    "name": "Caramel Pecan Hot Cider",
+    "kind": "custom",
+    "sets": [
+      "winter"
+    ],
+    "glass": "mug",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 6,
+        "unit": "oz",
+        "item": "hot apple cider"
+      },
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "Stoli Salted Karamel"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "Evangeline’s Praline"
+      }
+    ],
+    "steps": [
+      "Pour hot cider into a mug.",
+      "Stir in both liqueurs.",
+      "Taste before adding any sweetener."
+    ],
+    "garnish": "Cinnamon stick",
+    "note": "Untested.",
+    "image": "prototype/img/caramel-cider.jpg",
+    "tested": false
+  },
+  {
+    "id": "cran-spritz",
+    "name": "Spiced Cranberry Spritz",
+    "kind": "mocktail",
+    "sets": [
+      "winter",
+      "mocktail"
+    ],
+    "glass": "highball",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "cranberry juice"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "lemon juice"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "agave nectar"
+      },
+      {
+        "amount": 3,
+        "unit": "oz",
+        "item": "club soda"
+      }
+    ],
+    "steps": [
+      "Build the juices and agave over ice.",
+      "Top with soda and stir once."
+    ],
+    "garnish": "Rosemary sprig, orange wheel, cinnamon stick (optional)",
+    "note": "Fully alcohol-free as written. Bitters would add trace alcohol.",
+    "image": "prototype/img/cran-spritz.jpg",
+    "tested": false
+  },
+  {
+    "id": "pb-of",
+    "name": "Peanut Butter Old Fashioned",
+    "kind": "twist",
+    "sets": [
+      "pb"
+    ],
+    "glass": "rocks",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "Ole Smoky Peanut Butter"
+      },
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "Monkey Shoulder"
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "item": "Angostura aromatic"
+      }
+    ],
+    "steps": [
+      "Stir all with ice 20–30 seconds.",
+      "Strain over one large cube."
+    ],
+    "garnish": "Expressed orange peel",
+    "note": "The Scotch gives backbone to the sweet, 30% PB whiskey. No syrup needed.",
+    "image": "prototype/img/pb-of.jpg",
+    "tested": false
+  },
+  {
+    "id": "pbj",
+    "name": "PB&J Sour",
+    "kind": "custom",
+    "sets": [
+      "pb"
+    ],
+    "glass": "rocks",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1.5,
+        "unit": "oz",
+        "item": "Ole Smoky Peanut Butter"
+      },
+      {
+        "amount": 2,
+        "unit": "oz",
+        "item": "Concord grape juice"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "lemon juice"
+      }
+    ],
+    "steps": [
+      "Shake hard with ice.",
+      "Strain over fresh ice."
+    ],
+    "garnish": "None",
+    "note": "Untested. Grape juice stands in for the raspberry liqueur usually used.",
+    "image": "prototype/img/pbj.jpg",
+    "tested": false
+  },
+  {
+    "id": "pb-coffee",
+    "name": "Salted Caramel PB Coffee",
+    "kind": "custom",
+    "sets": [
+      "pb",
+      "winter"
+    ],
+    "glass": "mug",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "oz",
+        "item": "Ole Smoky Peanut Butter"
+      },
+      {
+        "amount": 0.5,
+        "unit": "oz",
+        "item": "Stoli Salted Karamel"
+      },
+      {
+        "amount": 6,
+        "unit": "oz",
+        "item": "hot black coffee"
+      }
+    ],
+    "steps": [
+      "Pour the coffee into a mug.",
+      "Stir in both liqueurs; taste before sweetening.",
+      "For a cold version, pour over ice."
+    ],
+    "garnish": "None",
+    "note": "Untested. Tastes like a candy bar.",
+    "image": "prototype/img/pb-coffee.jpg",
+    "tested": false
+  },
+  {
+    "id": "pb-cider",
+    "name": "PB & Apple Hot Cider",
+    "kind": "custom",
+    "sets": [
+      "pb",
+      "winter"
+    ],
+    "glass": "mug",
+    "serves": "1",
+    "ingredients": [
+      {
+        "amount": 1.5,
+        "unit": "oz",
+        "item": "Ole Smoky Peanut Butter"
+      },
+      {
+        "amount": 5,
+        "unit": "oz",
+        "item": "hot apple cider"
+      }
+    ],
+    "steps": [
+      "Pour hot cider into a mug.",
+      "Stir in the whiskey."
+    ],
+    "garnish": "Cinnamon stick",
+    "note": "Untested. Based on the classic snack of apple slices with peanut butter.",
+    "image": "prototype/img/pb-cider.jpg",
+    "tested": false
+  }
+]

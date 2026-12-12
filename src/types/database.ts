@@ -1,0 +1,187 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export interface Database {
+  public: {
+    Tables: {
+      products: {
+        Row: {
+          id: string
+          created_at: string
+          brand: string
+          name: string
+          generic_type: string
+          category: 'spirit' | 'liqueur' | 'bitter' | 'syrup' | 'wine' | 'other'
+          abv: number | null
+          upc: string | null
+          confirmed: boolean
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          brand: string
+          name: string
+          generic_type: string
+          category: 'spirit' | 'liqueur' | 'bitter' | 'syrup' | 'wine' | 'other'
+          abv?: number | null
+          upc?: string | null
+          confirmed?: boolean
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          brand?: string
+          name?: string
+          generic_type?: string
+          category?: 'spirit' | 'liqueur' | 'bitter' | 'syrup' | 'wine' | 'other'
+          abv?: number | null
+          upc?: string | null
+          confirmed?: boolean
+        }
+      }
+      inventory: {
+        Row: {
+          id: string
+          created_at: string
+          user_id: string
+          product_id: string
+          fill_level: 'full' | 'partial' | 'low'
+          added_at: string
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          user_id: string
+          product_id: string
+          fill_level?: 'full' | 'partial' | 'low'
+          added_at?: string
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          user_id?: string
+          product_id?: string
+          fill_level?: 'full' | 'partial' | 'low'
+          added_at?: string
+        }
+      }
+      recipes: {
+        Row: {
+          id: string
+          created_at: string
+          user_id: string | null
+          name: string
+          kind: 'classic' | 'twist' | 'custom' | 'mocktail'
+          spec_hash: string | null
+          specs: Json
+          glass: string
+          garnish: string | null
+          steps: Json
+          note: string | null
+          tested: boolean
+          rating: number | null
+          image_path: string | null
+          source: string | null
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          user_id?: string | null
+          name: string
+          kind: 'classic' | 'twist' | 'custom' | 'mocktail'
+          spec_hash?: string | null
+          specs: Json
+          glass: string
+          garnish?: string | null
+          steps: Json
+          note?: string | null
+          tested?: boolean
+          rating?: number | null
+          image_path?: string | null
+          source?: string | null
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          user_id?: string | null
+          name?: string
+          kind?: 'classic' | 'twist' | 'custom' | 'mocktail'
+          spec_hash?: string | null
+          specs?: Json
+          glass?: string
+          garnish?: string | null
+          steps?: Json
+          note?: string | null
+          tested?: boolean
+          rating?: number | null
+          image_path?: string | null
+          source?: string | null
+        }
+      }
+      recipe_ingredients: {
+        Row: {
+          id: string
+          created_at: string
+          recipe_id: string
+          generic_type: string
+          amount: number
+          unit: string
+          optional: boolean
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          recipe_id: string
+          generic_type: string
+          amount: number
+          unit: string
+          optional?: boolean
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          recipe_id?: string
+          generic_type?: string
+          amount?: number
+          unit?: string
+          optional?: boolean
+        }
+      }
+      user_prefs: {
+        Row: {
+          id: string
+          created_at: string
+          user_id: string
+          no_egg: boolean
+          no_dairy: boolean
+          units: 'oz' | 'ml'
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          user_id: string
+          no_egg?: boolean
+          no_dairy?: boolean
+          units?: 'oz' | 'ml'
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          user_id?: string
+          no_egg?: boolean
+          no_dairy?: boolean
+          units?: 'oz' | 'ml'
+        }
+      }
+    }
+    Views: {}
+    Functions: {}
+    Enums: {}
+    CompositeTypes: {}
+  }
+}
