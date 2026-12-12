@@ -109,5 +109,42 @@ export function useInventory(userId: string | null) {
     return mutate(() => supabase.from('inventory').insert(rows))
   }, [catalog, items, mutate, userId])
 
-  return { items, catalog, loading, error, addProduct, createAndAdd, remove, setFill, importStarterBar }
+  /**
+   * Add confirmed scan results in one go. Each entry is an existing product id or a new product
+   * (created unconfirmed, or reused if an identical one already exists). Already-owned bottles are skipped.
+   */
+  const addScanned = useCallback(
+    async (entries: ({ productId: string } | { newProduct: NewProduct })[]) => {
+      const ids: string[] = []
+      for (const entry of entries) {
+        if ('productId' in entry) {
+          ids.push(entry.productId)
+          continue
+        }
+        const np = entry.newProduct
+        const created = await supabase.from('products').insert({ ...np, confirmed: false }).select().single()
+        if (!created.error) {
+          ids.push((created.data as Product).id)
+        } else if (created.error.code === UNIQUE_VIOLATION) {
+          let q = supabase.from('products').select('id').eq('brand', np.brand).eq('name', np.name)
+          q = np.abv == null ? q.is('abv', null) : q.eq('abv', np.abv)
+          const existing = await q.maybeSingle()
+          if (existing.data) ids.push((existing.data as { id: string }).id)
+          else return setError(created.error.message), created.error.message
+        } else {
+          setError(created.error.message)
+          return created.error.message
+        }
+      }
+
+      const rows = [...new Set(ids)].map((product_id) => ({ user_id: userId as string, product_id }))
+      if (rows.length === 0) return null
+      return mutate(() =>
+        supabase.from('inventory').upsert(rows, { onConflict: 'user_id,product_id', ignoreDuplicates: true })
+      )
+    },
+    [mutate, userId]
+  )
+
+  return { items, catalog, loading, error, addProduct, createAndAdd, remove, setFill, importStarterBar, addScanned }
 }
