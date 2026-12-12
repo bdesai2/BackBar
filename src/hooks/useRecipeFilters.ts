@@ -17,6 +17,8 @@ export function useRecipeFilters(recipes: RecipeWithIngredients[], makeableRecip
   })
 
   const filtered = useMemo(() => {
+    if (!recipes || recipes.length === 0) return []
+
     return recipes.filter((recipe) => {
       // Filter by kind
       if (!filters.kind.includes(recipe.kind as any)) return false
