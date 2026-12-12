@@ -1,0 +1,209 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext'
+import { useInventory, type FillLevel } from '../hooks/useInventory'
+import { Header } from '../components/Header'
+import {
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  groupByCategory,
+  normalizeGenericType,
+  searchProducts,
+  type Category,
+} from '../lib/inventory'
+
+const FILL_LEVELS: FillLevel[] = ['full', 'partial', 'low']
+
+export function InventoryPage() {
+  const { user } = useAuth()
+  const { items, catalog, loading, error, addProduct, createAndAdd, remove, setFill, importStarterBar } =
+    useInventory(user?.id ?? null)
+
+  const [query, setQuery] = useState('')
+  const [showNew, setShowNew] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [form, setForm] = useState({ brand: '', name: '', generic_type: '', category: 'spirit' as Category, abv: '' })
+
+  const ownedIds = useMemo(() => new Set(items.map((i) => i.product_id)), [items])
+  const results = useMemo(
+    () => searchProducts(catalog, query).filter((p) => !ownedIds.has(p.id)),
+    [catalog, query, ownedIds]
+  )
+  const genericTypes = useMemo(() => [...new Set(catalog.map((p) => p.generic_type))].sort(), [catalog])
+  const groups = useMemo(() => groupByCategory(items), [items])
+
+  const run = async (fn: () => Promise<string | null>) => {
+    setBusy(true)
+    await fn()
+    setBusy(false)
+  }
+
+  const submitNew = () =>
+    run(async () => {
+      const abv = form.abv.trim() === '' ? null : Number(form.abv)
+      const msg = await createAndAdd({
+        brand: form.brand.trim(),
+        name: form.name.trim(),
+        generic_type: normalizeGenericType(form.generic_type),
+        category: form.category,
+        abv: abv !== null && Number.isFinite(abv) ? abv : null,
+      })
+      if (!msg) {
+        setForm({ brand: '', name: '', generic_type: '', category: 'spirit', abv: '' })
+        setShowNew(false)
+        setQuery('')
+      }
+      return msg
+    })
+
+  const formValid = form.brand.trim() && form.name.trim() && normalizeGenericType(form.generic_type)
+
+  return (
+    <>
+      <Header />
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <div className="mb-8 flex items-end justify-between">
+          <div>
+            <h1 className="text-4xl font-bold mb-2">📦 My Inventory</h1>
+            <p className="text-gray-400">
+              {items.length} bottle{items.length !== 1 ? 's' : ''} ·{' '}
+              <Link to="/recipes" className="text-bar-gold hover:underline">
+                See what you can make
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        {error && <p className="text-red-400 mb-4">{error}</p>}
+
+        {/* Add */}
+        <div className="card mb-8">
+          <p className="font-bold mb-3">Add a bottle</p>
+          <input
+            type="text"
+            className="input w-full"
+            placeholder="Search the catalog by brand, name or type (e.g. cointreau, amaretto)…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+
+          {query.trim() && (
+            <ul className="mt-3 divide-y divide-gray-800">
+              {results.map((p) => (
+                <li key={p.id} className="flex items-center justify-between py-2">
+                  <span>
+                    <span className="font-medium">
+                      {p.brand} {p.name !== p.brand && p.name}
+                    </span>{' '}
+                    <span className="text-sm text-gray-400">
+                      · {p.generic_type.replace(/_/g, ' ')}
+                      {!p.confirmed && ' · unconfirmed'}
+                    </span>
+                  </span>
+                  <button className="btn btn-primary text-sm" disabled={busy} onClick={() => run(() => addProduct(p.id))}>
+                    Add
+                  </button>
+                </li>
+              ))}
+              {results.length === 0 && <li className="py-2 text-gray-400 text-sm">No matches in the catalog.</li>}
+            </ul>
+          )}
+
+          <button
+            className="text-sm text-bar-gold hover:underline mt-3"
+            onClick={() => {
+              setShowNew((v) => !v)
+              if (!showNew && query.trim() && !form.brand) setForm((f) => ({ ...f, brand: query.trim() }))
+            }}
+          >
+            {showNew ? 'Cancel' : "Can't find it? Add a new bottle"}
+          </button>
+
+          {showNew && (
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input className="input" placeholder="Brand (e.g. Cointreau)" value={form.brand}
+                onChange={(e) => setForm({ ...form, brand: e.target.value })} />
+              <input className="input" placeholder="Name (e.g. Orange Liqueur)" value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              <div>
+                <input className="input w-full" list="generic-types" placeholder="Generic type (e.g. triple sec)"
+                  value={form.generic_type} onChange={(e) => setForm({ ...form, generic_type: e.target.value })} />
+                <datalist id="generic-types">
+                  {genericTypes.map((t) => <option key={t} value={t.replace(/_/g, ' ')} />)}
+                </datalist>
+                <p className="text-xs text-gray-500 mt-1">
+                  Recipes match on this, so use the standard type (Cointreau → triple sec).
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <select className="input" value={form.category}
+                  onChange={(e) => setForm({ ...form, category: e.target.value as Category })}>
+                  {CATEGORY_ORDER.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
+                </select>
+                <input className="input" type="number" min="0" max="100" step="0.1" placeholder="ABV %"
+                  value={form.abv} onChange={(e) => setForm({ ...form, abv: e.target.value })} />
+              </div>
+              <button className="btn btn-primary md:col-span-2" disabled={busy || !formValid} onClick={submitNew}>
+                Add to my bar
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* List */}
+        {loading ? (
+          <p className="text-gray-400">Loading inventory…</p>
+        ) : items.length === 0 ? (
+          <div className="card text-center">
+            <p className="text-gray-400 mb-4">Your bar is empty.</p>
+            <button className="btn btn-primary" disabled={busy} onClick={() => run(importStarterBar)}>
+              Import the starter bar ({catalog.filter((p) => p.confirmed).length} bottles)
+            </button>
+            <p className="text-xs text-gray-500 mt-2">
+              The owner's current bottles from the shared catalog. You can remove any of them afterwards.
+            </p>
+          </div>
+        ) : (
+          groups.map((g) => (
+            <section key={g.category} className="mb-8">
+              <h2 className="text-lg font-bold text-bar-gold mb-2">{CATEGORY_LABELS[g.category]}</h2>
+              <ul className="card divide-y divide-gray-800 !p-0">
+                {g.items.map((i) => (
+                  <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="font-medium truncate">
+                        {i.product.brand} {i.product.name !== i.product.brand && i.product.name}
+                      </p>
+                      <p className="text-sm text-gray-400">
+                        {i.product.generic_type.replace(/_/g, ' ')}
+                        {i.product.abv != null && ` · ${i.product.abv}%`}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <select
+                        aria-label={`Fill level for ${i.product.brand} ${i.product.name}`}
+                        className="input !py-1 text-sm"
+                        value={i.fill_level}
+                        onChange={(e) => run(() => setFill(i.id, e.target.value as FillLevel))}
+                      >
+                        {FILL_LEVELS.map((f) => <option key={f} value={f}>{f}</option>)}
+                      </select>
+                      <button
+                        className="btn btn-secondary text-sm"
+                        disabled={busy}
+                        onClick={() => run(() => remove(i.id))}
+                        aria-label={`Remove ${i.product.brand} ${i.product.name}`}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        )}
+      </div>
+    </>
+  )
+}
