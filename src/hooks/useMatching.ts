@@ -50,11 +50,14 @@ export function useMatching(userId: string | null): UseMatchingResult {
         const { data: recipesData, error: recipesError } = await supabase
           .from('recipes')
           .select('*, recipe_ingredients(*)')
-          .not('user_id', 'is', null)
 
         if (recipesError) throw new Error(`Recipes fetch failed: ${recipesError.message}`)
 
-        const recipes = (recipesData || []) as RecipeWithIngredients[]
+        // Supabase nests ingredients under `recipe_ingredients`; the app expects `ingredients`
+        const recipes = (recipesData || []).map(({ recipe_ingredients, ...recipe }: any) => ({
+          ...recipe,
+          ingredients: recipe_ingredients ?? [],
+        })) as RecipeWithIngredients[]
 
         // Fetch all products (for shopping ranking)
         const { data: productsData, error: productsError } = await supabase
