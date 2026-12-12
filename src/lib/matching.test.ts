@@ -254,9 +254,9 @@ describe('Matching Logic', () => {
       const amarettoRank = result.find((r) => r.product.id === '2')
       expect(amarettoRank?.unlockedCount).toBe(1)
 
-      // Gin alone doesn't unlock Martini (also needs triple sec), so shouldn't appear or have 0
+      // Gin alone doesn't unlock Martini (also needs triple sec), so it is excluded from the ranking
       const ginRank = result.find((r) => r.product.id === '4')
-      expect(ginRank?.unlockedCount).toBe(0)
+      expect(ginRank).toBeUndefined()
     })
 
     it('excludes products already in inventory', () => {

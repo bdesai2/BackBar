@@ -1,0 +1,24 @@
+name: Enforce source branch
+
+# GitHub rulesets can't restrict a PR's source branch, so this check does.
+# Make "Only develop can merge into main" a required status check on main.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  source-branch:
+    name: Only develop can merge into main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check head branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ]; then
+            echo "::error::PRs into main must come from develop (got '$HEAD_REF'). Open your PR against develop instead."
+            exit 1
+          fi
