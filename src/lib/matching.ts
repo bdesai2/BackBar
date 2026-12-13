@@ -1,5 +1,5 @@
 import type { Database } from '../types/database'
-import { isTrackedType, ownedTypeSet } from './ingredients'
+import { isTrackedType, ownedTypeSet, violatesPrefs, type DietPrefs } from './ingredients'
 
 export type Product = Database['public']['Tables']['products']['Row']
 export type Recipe = Database['public']['Tables']['recipes']['Row']
@@ -144,5 +144,49 @@ export function missingIngredientsForRecipe(
 
   return recipe.ingredients.filter(
     (ing) => !ing.optional && isTrackedType(ing.generic_type) && !userGenericTypes.has(ing.generic_type)
+  )
+}
+
+export interface TypePurchase {
+  /** The ingredient type to buy (any bottle of this type works). */
+  genericType: string
+  /** Recipes you could make right after buying it. */
+  unlocks: RecipeWithIngredients[]
+  /** Recipes that would then be only one bottle away. */
+  closer: RecipeWithIngredients[]
+}
+
+/**
+ * What to buy next, by ingredient type (not brand): types ranked by how many drinks they unlock now,
+ * then by how many more they bring within one bottle. Recipes that break the diet prefs are ignored.
+ */
+export function rankPurchasesByType(
+  userInventoryProducts: Product[],
+  recipes: RecipeWithIngredients[],
+  diet: DietPrefs = { no_egg: false, no_dairy: false }
+): TypePurchase[] {
+  const owned = ownedTypeSet(userInventoryProducts.map((p) => p.generic_type))
+  const byType = new Map<string, TypePurchase>()
+
+  for (const recipe of recipes) {
+    if (violatesPrefs(recipe.ingredients, diet)) continue
+    const missing = new Set(
+      recipe.ingredients
+        .filter((ing) => !ing.optional && isTrackedType(ing.generic_type) && !owned.has(ing.generic_type))
+        .map((ing) => ing.generic_type)
+    )
+    if (missing.size === 0 || missing.size > 2) continue
+    for (const type of missing) {
+      const entry = byType.get(type) ?? { genericType: type, unlocks: [], closer: [] }
+      ;(missing.size === 1 ? entry.unlocks : entry.closer).push(recipe)
+      byType.set(type, entry)
+    }
+  }
+
+  return [...byType.values()].sort(
+    (a, b) =>
+      b.unlocks.length - a.unlocks.length ||
+      b.closer.length - a.closer.length ||
+      a.genericType.localeCompare(b.genericType)
   )
 }

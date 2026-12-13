@@ -12,6 +12,9 @@ import {
 export interface UseMatchingResult {
   matching: MatchingResult | null
   shopping: ShoppingItem[] | null
+  /** Everything fetched, for screens that rank or filter further. */
+  recipes: RecipeWithIngredients[]
+  ownedProducts: Product[]
   loading: boolean
   error: string | null
 }
@@ -22,6 +25,8 @@ export interface UseMatchingResult {
 export function useMatching(userId: string | null): UseMatchingResult {
   const [matching, setMatching] = useState<MatchingResult | null>(null)
   const [shopping, setShopping] = useState<ShoppingItem[] | null>(null)
+  const [recipes, setRecipes] = useState<RecipeWithIngredients[]>([])
+  const [ownedProducts, setOwnedProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -69,6 +74,8 @@ export function useMatching(userId: string | null): UseMatchingResult {
         const allProducts = (productsData || []) as Product[]
 
         // Run matching algorithm
+        setRecipes(recipes)
+        setOwnedProducts(userProducts)
         const matchingResult = matchRecipes(userProducts, recipes)
         setMatching(matchingResult)
 
@@ -85,5 +92,5 @@ export function useMatching(userId: string | null): UseMatchingResult {
     fetchAndMatch()
   }, [userId])
 
-  return { matching, shopping, loading, error }
+  return { matching, shopping, recipes, ownedProducts, loading, error }
 }
