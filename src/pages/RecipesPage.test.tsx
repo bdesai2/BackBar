@@ -1,0 +1,52 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { RecipesPage } from './RecipesPage'
+import type { RecipeWithIngredients } from '../lib/matching'
+
+const mocks = vi.hoisted(() => ({ matching: {} as any, prefs: {} as any, update: vi.fn() }))
+
+vi.mock('../hooks/useMatching', () => ({ useMatching: () => ({ matching: mocks.matching, loading: false, error: null }) }))
+vi.mock('../hooks/usePrefs', () => ({ usePrefs: () => ({ prefs: mocks.prefs, error: null, update: mocks.update }) }))
+vi.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }))
+vi.mock('../components/Header', () => ({ Header: () => null }))
+
+const mk = (id: string, name: string, types: string[], amount = 1.5): RecipeWithIngredients =>
+  ({
+    id, name, kind: 'classic', glass: 'coupe', garnish: null, image_path: null, steps: [],
+    ingredients: types.map((generic_type, i) => ({ id: `${id}${i}`, recipe_id: id, generic_type, amount, unit: 'oz', optional: false })),
+  }) as unknown as RecipeWithIngredients
+
+beforeEach(() => {
+  mocks.update.mockClear()
+  mocks.prefs = { no_egg: true, no_dairy: true, units: 'oz' }
+  mocks.matching = {
+    canMake: [mk('a', 'Negroni', ['gin', 'campari'])],
+    oneAwayFrom: [],
+    impossible: [mk('b', 'Ramos Fizz', ['gin', 'egg_white', 'cream'])],
+  }
+})
+
+describe('RecipesPage preferences', () => {
+  it('hides egg/dairy recipes by default and says how many', () => {
+    render(<RecipesPage />)
+    expect(screen.getByText('Negroni')).toBeInTheDocument()
+    expect(screen.queryByText('Ramos Fizz')).not.toBeInTheDocument()
+    expect(screen.getByText(/1 hidden by your egg\/dairy preferences/)).toBeInTheDocument()
+  })
+
+  it('shows egg recipes again when the filter is turned off, and saves the change', () => {
+    mocks.prefs = { no_egg: false, no_dairy: false, units: 'oz' }
+    render(<RecipesPage />)
+    expect(screen.getByText('Ramos Fizz')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'No egg' }))
+    expect(mocks.update).toHaveBeenCalledWith({ no_egg: true })
+  })
+
+  it('saves the unit choice and shows amounts in ml', () => {
+    mocks.prefs = { no_egg: true, no_dairy: true, units: 'ml' }
+    render(<RecipesPage />)
+    expect(screen.getAllByText(/45 ml/).length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('button', { name: 'oz' }))
+    expect(mocks.update).toHaveBeenCalledWith({ units: 'oz' })
+  })
+})
