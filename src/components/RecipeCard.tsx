@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
-import { scaleAmount } from '../hooks/useRecipeFilters'
+import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { RecipeImage } from './RecipeImage'
 
 interface RecipeCardProps {
   recipe: RecipeWithIngredients
   canMake: boolean
   oneAway: boolean
-  units: 'oz' | 'ml'
+  units: UnitSystem
   onRecipeClick: (recipe: RecipeWithIngredients) => void
 }
 
-export function RecipeCard({ recipe, canMake, oneAway, onRecipeClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
 
   const getStatusBadge = () => {
@@ -25,11 +26,9 @@ export function RecipeCard({ recipe, canMake, oneAway, onRecipeClick }: RecipeCa
       className="card cursor-pointer hover:border-bar-gold transition-all transform hover:scale-105"
     >
       {/* Image */}
-      {recipe.image_path && (
-        <div className="mb-4 h-40 bg-gray-800 rounded overflow-hidden">
-          <img src={recipe.image_path} alt={recipe.name} className="w-full h-full object-cover" />
-        </div>
-      )}
+      <div className="mb-4 h-40 bg-gray-800 rounded overflow-hidden">
+        <RecipeImage src={recipeImageUrl(recipe.image_path)} alt={recipe.name} />
+      </div>
 
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
@@ -50,19 +49,12 @@ export function RecipeCard({ recipe, canMake, oneAway, onRecipeClick }: RecipeCa
       <div className="mb-4 p-3 bg-gray-800/50 rounded text-sm">
         <p className="font-medium mb-2">Ingredients ({recipe.ingredients.length}):</p>
         <div className="space-y-1 text-gray-300">
-          {recipe.ingredients.slice(0, 3).map((ing, idx) => {
-            const scaledAmount = scaleAmount(ing.amount, scale)
-            const displayAmount =
-              scaledAmount !== null
-                ? `${scaledAmount.toFixed(1)} ${ing.unit}`
-                : `${ing.unit}`
-            return (
-              <div key={idx} className="text-xs">
-                • {ing.generic_type} - {displayAmount}
-                {ing.optional && ' (optional)'}
-              </div>
-            )
-          })}
+          {recipe.ingredients.slice(0, 3).map((ing, idx) => (
+            <div key={idx} className="text-xs">
+              • {ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
+              {ing.optional && ' (optional)'}
+            </div>
+          ))}
           {recipe.ingredients.length > 3 && (
             <div className="text-xs text-gray-500">+ {recipe.ingredients.length - 3} more...</div>
           )}

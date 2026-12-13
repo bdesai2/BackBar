@@ -1,25 +1,40 @@
 import { useState, useMemo } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
+import { violatesPrefs, type DietPrefs } from '../lib/ingredients'
 
 export interface FilterOptions {
   kind: ('classic' | 'twist' | 'custom' | 'mocktail')[]
   status: ('canMake' | 'oneAway' | 'impossible')[]
   search: string
-  units: 'oz' | 'ml'
 }
 
-export function useRecipeFilters(recipes: RecipeWithIngredients[], makeableRecipeIds: Set<string>, oneAwayRecipeIds: Set<string>) {
+const NO_DIET: DietPrefs = { no_egg: false, no_dairy: false }
+
+export function useRecipeFilters(
+  recipes: RecipeWithIngredients[],
+  makeableRecipeIds: Set<string>,
+  oneAwayRecipeIds: Set<string>,
+  diet: DietPrefs = NO_DIET
+) {
   const [filters, setFilters] = useState<FilterOptions>({
     kind: ['classic', 'twist', 'custom', 'mocktail'],
     status: ['canMake', 'oneAway', 'impossible'],
     search: '',
-    units: 'oz',
   })
 
-  const filtered = useMemo(() => {
-    if (!recipes || recipes.length === 0) return []
+  const { no_egg, no_dairy } = diet
 
-    return recipes.filter((recipe) => {
+  const { filtered, hiddenByPrefs } = useMemo(() => {
+    if (!recipes || recipes.length === 0) return { filtered: [], hiddenByPrefs: 0 }
+
+    let hidden = 0
+    const result = recipes.filter((recipe) => {
+      // Egg/dairy preferences
+      if (violatesPrefs(recipe.ingredients, { no_egg, no_dairy })) {
+        hidden++
+        return false
+      }
+
       // Filter by kind
       if (!filters.kind.includes(recipe.kind as any)) return false
 
@@ -46,23 +61,10 @@ export function useRecipeFilters(recipes: RecipeWithIngredients[], makeableRecip
 
       return true
     })
-  }, [recipes, filters, makeableRecipeIds, oneAwayRecipeIds])
+    return { filtered: result, hiddenByPrefs: hidden }
+  }, [recipes, filters, makeableRecipeIds, oneAwayRecipeIds, no_egg, no_dairy])
 
-  return { filters, setFilters, filtered }
-}
-
-export function convertAmount(amount: number | null, fromUnit: string, toUnit: 'oz' | 'ml'): string {
-  if (amount === null) return 'as needed'
-
-  const OZ_TO_ML = 29.5735
-
-  if (toUnit === 'ml' && fromUnit === 'oz') {
-    return (amount * OZ_TO_ML).toFixed(1)
-  } else if (toUnit === 'oz' && fromUnit === 'ml') {
-    return (amount / OZ_TO_ML).toFixed(2)
-  }
-
-  return amount.toString()
+  return { filters, setFilters, filtered, hiddenByPrefs }
 }
 
 export function scaleAmount(amount: number | null, scale: number): number | null {
