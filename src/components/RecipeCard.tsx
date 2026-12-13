@@ -11,10 +11,12 @@ interface RecipeCardProps {
   units: UnitSystem
   /** Generic types of required ingredients the user lacks. */
   missing?: string[]
+  /** Generic type -> name of the bottle the user owns for it. */
+  owned?: Record<string, string>
   onRecipeClick: (recipe: RecipeWithIngredients) => void
 }
 
-export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], onRecipeClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
   const missingSet = new Set(missing)
@@ -66,9 +68,8 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], onRe
                 data-missing={isMissing || undefined}
                 className={`text-xs ${isMissing ? 'rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-200 ring-1 ring-rose-400/50' : ''}`}
               >
-                • {ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
+                • {owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
                 {ing.optional && ' (optional)'}
-                {isMissing && <span className="ml-1 font-semibold uppercase tracking-wide">· missing</span>}
               </div>
             )
           })}

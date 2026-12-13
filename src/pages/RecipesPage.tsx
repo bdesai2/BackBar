@@ -7,7 +7,7 @@ import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
-import { missingIngredientsForRecipe, type RecipeWithIngredients } from '../lib/matching'
+import { missingIngredientsForRecipe, ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching'
 
 export function RecipesPage() {
   const { user } = useAuth()
@@ -229,6 +229,7 @@ export function RecipesPage() {
                 oneAway={oneAwayIds.has(recipe.id)}
                 units={prefs.units}
                 missing={missingFor(recipe)}
+                owned={ownedNamesForRecipe(ownedProducts, recipe)}
                 onRecipeClick={() => setSelectedRecipe(recipe)}
               />
             ))}
@@ -243,6 +244,7 @@ export function RecipesPage() {
           canMake={makeableIds.has(selectedRecipe.id)}
           units={prefs.units}
           missing={missingFor(selectedRecipe)}
+          owned={ownedNamesForRecipe(ownedProducts, selectedRecipe)}
           onClose={() => setSelectedRecipe(null)}
         />
       )}

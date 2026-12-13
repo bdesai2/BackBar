@@ -58,6 +58,10 @@ describe('RecipeCard', () => {
     renderCard(recipe())
     expect(screen.queryByText(/Also need on hand/)).toBeNull()
   })
+  it('shows the name of the bottle you own instead of the generic type', () => {
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" owned={{ blended_malt_scotch: 'Monkey Shoulder' }} onRecipeClick={vi.fn()} />)
+    expect(screen.getByText(/Monkey Shoulder/)).toBeInTheDocument()
+  })
   it('highlights missing ingredients and keeps them visible past the first three', () => {
     const r = recipe({
       ingredients: [
@@ -70,7 +74,7 @@ describe('RecipeCard', () => {
     render(<RecipeCard recipe={r} canMake={false} oneAway={false} units="oz" missing={['orange_bitters']} onRecipeClick={vi.fn()} />)
     const row = screen.getByText(/orange bitters/i).closest('[data-missing]')
     expect(row).not.toBeNull()
-    expect(row).toHaveTextContent(/missing/i)
+    expect(row).not.toHaveTextContent(/missing/i)
     expect(document.querySelectorAll('[data-missing]')).toHaveLength(1)
   })
 })

@@ -147,6 +147,24 @@ export function missingIngredientsForRecipe(
   )
 }
 
+/**
+ * For each ingredient type in the recipe that the user covers, the name of the bottle they own
+ * (e.g. rum -> "Bacardi Superior"). Types they lack are left out.
+ */
+export function ownedNamesForRecipe(
+  userInventoryProducts: Product[],
+  recipe: RecipeWithIngredients
+): Record<string, string> {
+  const names: Record<string, string> = {}
+  for (const ing of recipe.ingredients) {
+    if (names[ing.generic_type]) continue
+    const direct = userInventoryProducts.find((p) => p.generic_type === ing.generic_type)
+    const stand = direct ?? userInventoryProducts.find((p) => ownedTypeSet([p.generic_type]).has(ing.generic_type))
+    if (stand) names[ing.generic_type] = stand.brand === 'Mixer' ? stand.name : `${stand.brand} ${stand.name}`
+  }
+  return names
+}
+
 export interface TypePurchase {
   /** The ingredient type to buy (any bottle of this type works). */
   genericType: string

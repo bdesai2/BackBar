@@ -10,11 +10,13 @@ interface RecipeModalProps {
   units: UnitSystem
   /** Generic types of required ingredients the user lacks. */
   missing?: string[]
+  /** Generic type -> name of the bottle the user owns for it. */
+  owned?: Record<string, string>
   onClose: () => void
   onMakeDrink?: () => void
 }
 
-export function RecipeModal({ recipe, canMake, units, missing = [], onClose, onMakeDrink }: RecipeModalProps) {
+export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, onClose, onMakeDrink }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
   const missingSet = new Set(missing)
@@ -94,12 +96,7 @@ export function RecipeModal({ recipe, canMake, units, missing = [], onClose, onM
                   }`}
                 >
                   <div>
-                    <p>
-                      {ingredientLabel(ing.generic_type)}
-                      {missingSet.has(ing.generic_type) && (
-                        <span className="ml-2 text-xs font-semibold uppercase tracking-wide">missing</span>
-                      )}
-                    </p>
+                    <p>{owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)}</p>
                     {ing.optional && <p className="text-xs text-gray-500">optional</p>}
                   </div>
                   <p className="font-mono font-bold neon-text">{formatAmount(ing.amount, ing.unit, units, scale)}</p>
