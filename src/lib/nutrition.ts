@@ -19,7 +19,7 @@ const ABV: Record<string, number> = {
 
 /** Calories per oz from everything except alcohol (sugar, juice, cream...). */
 const KCAL_PER_OZ: Record<string, number> = {
-  simple_syrup: 65, honey: 85, agave_nectar: 85, orgeat: 80, grenadine: 70, falernum: 55,
+  simple_syrup: 65, maple_syrup: 80, marmalade: 55, honey: 85, agave_nectar: 85, orgeat: 80, grenadine: 70, falernum: 55,
   passion_fruit_syrup: 65, raspberry_syrup: 65, sugar: 96, elderflower_cordial: 60,
   orange_juice: 13, grapefruit_juice: 11, cranberry_juice: 17, pineapple_juice: 16, lemon_juice: 7, lime_juice: 7,
   tomato_juice: 5, concord_grape_juice: 20, sugar_cane_juice: 22, hot_apple_cider: 14, fruit_puree: 18,

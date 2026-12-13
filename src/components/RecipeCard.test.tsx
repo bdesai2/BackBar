@@ -73,6 +73,13 @@ describe('RecipeCard', () => {
     expect(tags).toHaveTextContent('Herbal')
     expect(tags).toHaveTextContent('Italy')
   })
+  it('credits the creator on modern drinks only', () => {
+    const { unmount } = renderCard(recipe({ kind: 'modern', source: 'Phil Ward · Death & Co, New York · 2007' } as never))
+    expect(screen.getByTestId('recipe-credit')).toHaveTextContent('Created by Phil Ward · Death & Co, New York · 2007')
+    unmount()
+    renderCard(recipe({ kind: 'classic', source: 'IBA' } as never))
+    expect(screen.queryByTestId('recipe-credit')).not.toBeInTheDocument()
+  })
   it('shows the name of the bottle you own instead of the generic type', () => {
     render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" owned={{ blended_malt_scotch: 'Monkey Shoulder' }} onRecipeClick={vi.fn()} />)
     expect(screen.getByText(/Monkey Shoulder/)).toBeInTheDocument()

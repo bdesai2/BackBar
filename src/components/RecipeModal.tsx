@@ -36,6 +36,9 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
               <span className="text-sm bg-gray-700 px-2 py-1 rounded capitalize">{recipe.kind}</span>
               {canMake && <span className="text-sm bg-green-900/50 text-green-200 px-2 py-1 rounded">✓ You can make this</span>}
             </div>
+            {recipe.kind === 'modern' && recipe.source && (
+              <p className="mt-2 text-sm text-gray-400" data-testid="recipe-credit">Created by {recipe.source}</p>
+            )}
           </div>
           <button onClick={onClose} className="text-2xl text-gray-400 hover:text-white">
             ✕

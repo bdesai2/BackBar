@@ -106,7 +106,7 @@ export function RecipesPage() {
             <div>
               <p className="font-bold mb-3">Recipe Type</p>
               <div className="flex flex-wrap gap-2">
-                {(['classic', 'twist', 'custom', 'mocktail'] as const).map((kind) => (
+                {(['classic', 'modern', 'twist', 'custom', 'mocktail'] as const).map((kind) => (
                   <button
                     key={kind}
                     onClick={() => {
@@ -308,7 +308,7 @@ export function RecipesPage() {
             <button
               onClick={() =>
                 setFilters({
-                  kind: ['classic', 'twist', 'custom', 'mocktail'],
+                  kind: ['classic', 'modern', 'twist', 'custom', 'mocktail'],
                   status: ['canMake', 'oneAway', 'impossible'],
                   search: '',
                   strengths: [],

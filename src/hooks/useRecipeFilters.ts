@@ -5,7 +5,7 @@ import { matchesTags, type TagFilters } from '../lib/recipeTags'
 import { drinkStats, type StrengthLabel } from '../lib/nutrition'
 
 export interface FilterOptions extends TagFilters {
-  kind: ('classic' | 'twist' | 'custom' | 'mocktail')[]
+  kind: ('classic' | 'modern' | 'twist' | 'custom' | 'mocktail')[]
   status: ('canMake' | 'oneAway' | 'impossible')[]
   search: string
   /** Empty = any strength. */
@@ -21,7 +21,7 @@ export function useRecipeFilters(
   diet: DietPrefs = NO_DIET
 ) {
   const [filters, setFilters] = useState<FilterOptions>({
-    kind: ['classic', 'twist', 'custom', 'mocktail'],
+    kind: ['classic', 'modern', 'twist', 'custom', 'mocktail'],
     status: ['canMake', 'oneAway', 'impossible'],
     search: '',
     strengths: [],
