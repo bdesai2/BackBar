@@ -14,22 +14,104 @@
 
 @layer components {
   .btn {
-    @apply px-4 py-2 rounded-lg font-medium transition-colors;
+    @apply px-4 py-2 rounded-lg font-medium transition-all;
   }
 
+  /* Neon-tube buttons: coloured border + glow, tinted glass inside */
   .btn-primary {
-    @apply btn bg-bar-gold text-bar-dark hover:bg-bar-amber;
+    @apply btn border-2 disabled:opacity-40 disabled:shadow-none;
+    color: rgb(var(--neon-rgb));
+    border-color: rgb(var(--neon-rgb));
+    background: rgb(var(--neon-rgb) / 0.12);
+    box-shadow: 0 0 8px rgb(var(--neon-rgb) / 0.55), inset 0 0 8px rgb(var(--neon-rgb) / 0.2);
+    text-shadow: 0 0 8px rgb(var(--neon-rgb) / 0.8);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: rgb(var(--neon-rgb) / 0.24);
+    box-shadow: 0 0 16px rgb(var(--neon-rgb) / 0.8), inset 0 0 12px rgb(var(--neon-rgb) / 0.3);
   }
 
   .btn-secondary {
-    @apply btn bg-gray-700 hover:bg-gray-600;
+    @apply btn border-2 disabled:opacity-40 disabled:shadow-none;
+    color: rgb(var(--neon2-rgb));
+    border-color: rgb(var(--neon2-rgb) / 0.8);
+    background: rgb(var(--neon2-rgb) / 0.08);
+    box-shadow: 0 0 6px rgb(var(--neon2-rgb) / 0.4);
+    text-shadow: 0 0 8px rgb(var(--neon2-rgb) / 0.7);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: rgb(var(--neon2-rgb) / 0.18);
+    box-shadow: 0 0 14px rgb(var(--neon2-rgb) / 0.7);
   }
 
+  /* Small toggle chips (filters, scale, units) */
+  .neon-chip {
+    @apply transition-all;
+    color: rgb(255 255 255 / 0.8);
+    border: 1px solid rgb(var(--neon-rgb) / 0.3);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .neon-chip:hover {
+    border-color: rgb(var(--neon-rgb) / 0.8);
+    color: #fff;
+  }
+  .neon-chip-on {
+    @apply transition-all font-bold;
+    color: rgb(var(--neon-rgb));
+    border: 1px solid rgb(var(--neon-rgb));
+    background: rgb(var(--neon-rgb) / 0.18);
+    box-shadow: 0 0 8px rgb(var(--neon-rgb) / 0.6), inset 0 0 6px rgb(var(--neon-rgb) / 0.2);
+    text-shadow: 0 0 6px rgb(var(--neon-rgb) / 0.8);
+  }
+
+  /* Glowing glass panels */
   .card {
-    @apply bg-gray-900 rounded-lg p-6 border border-gray-800;
+    @apply rounded-lg p-6 backdrop-blur-sm transition-all;
+    background: rgb(10 14 36 / 0.65);
+    border: 1px solid rgb(var(--neon-rgb) / 0.45);
+    box-shadow: 0 0 10px rgb(var(--neon-rgb) / 0.18), inset 0 0 12px rgb(var(--neon-rgb) / 0.05);
+  }
+  .card:hover {
+    border-color: rgb(var(--neon-rgb) / 0.9);
+    box-shadow: 0 0 18px rgb(var(--neon-rgb) / 0.4), inset 0 0 14px rgb(var(--neon-rgb) / 0.08);
+  }
+  .neon-panel {
+    background: #0a0e24;
+    border: 1px solid rgb(var(--neon-rgb) / 0.7);
+    box-shadow: 0 0 28px rgb(var(--neon-rgb) / 0.35);
+  }
+
+  .neon-text {
+    color: rgb(var(--neon-rgb));
+    text-shadow: 0 0 6px rgb(var(--neon-rgb) / 0.9), 0 0 16px rgb(var(--neon-rgb) / 0.5);
+  }
+  .neon-header {
+    background: rgb(10 14 36 / 0.8);
+    border-bottom: 1px solid rgb(var(--neon-rgb) / 0.5);
+    box-shadow: 0 2px 16px rgb(var(--neon-rgb) / 0.25);
+  }
+  .neon-footer {
+    background: rgb(10 14 36 / 0.92);
+    border-top: 1px solid rgb(var(--neon-rgb) / 0.5);
+    box-shadow: 0 -2px 16px rgb(var(--neon-rgb) / 0.25);
   }
 
   .input {
-    @apply bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-bar-gold transition-colors;
+    @apply rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none transition-all;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(var(--neon-rgb) / 0.3);
+  }
+  .input:focus {
+    border-color: rgb(var(--neon-rgb));
+    box-shadow: 0 0 10px rgb(var(--neon-rgb) / 0.5);
+  }
+
+  /* Dark brick wall lit by the page's neon colours */
+  .neon-backdrop {
+    background-color: #0a0e24;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -8%, rgb(var(--neon-rgb) / 0.3), transparent 70%),
+      radial-gradient(ellipse 65% 45% at 100% 100%, rgb(var(--neon2-rgb) / 0.22), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20'%3E%3Cpath d='M0 .5H48M0 10.5H48M.5 0V10M24.5 10V20' stroke='%23ffffff' stroke-opacity='.045' fill='none'/%3E%3C/svg%3E");
   }
 }

@@ -96,6 +96,11 @@ const SCENES: Record<NeonKind, Scene> = {
   },
 }
 
+/** Main tube colour of each scene (hex). */
+export const NEON_MAIN: Record<NeonKind, string> = Object.fromEntries(
+  (Object.keys(SCENES) as NeonKind[]).map((k) => [k, SCENES[k].main])
+) as Record<NeonKind, string>
+
 /**
  * Neon-sign illustration on a dark brick wall, drawn as SVG (no image files).
  * Fills its parent and is decorative only.

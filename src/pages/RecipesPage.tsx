@@ -46,7 +46,7 @@ export function RecipesPage() {
     return (
       <>
         <Header />
-        <div className="min-h-screen bg-bar-dark flex items-center justify-center">
+        <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bar-gold mb-4"></div>
             <p className="text-gray-400">Loading recipes...</p>
@@ -60,7 +60,7 @@ export function RecipesPage() {
     return (
       <>
         <Header />
-        <div className="min-h-screen bg-bar-dark flex items-center justify-center">
+        <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <p className="text-red-400 mb-4">Error loading recipes</p>
             <p className="text-gray-400">{error}</p>
@@ -85,7 +85,7 @@ export function RecipesPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-gray-900 border border-gray-800 rounded-lg p-6 mb-8">
+        <div className="card mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Kind Filter */}
             <div>
@@ -104,8 +104,8 @@ export function RecipesPage() {
                     }}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
                       filters.kind.includes(kind)
-                        ? 'bg-bar-gold text-bar-dark font-bold'
-                        : 'bg-gray-700 hover:bg-gray-600'
+                        ? 'neon-chip-on'
+                        : 'neon-chip'
                     }`}
                   >
                     {kind.charAt(0).toUpperCase() + kind.slice(1)}
@@ -137,8 +137,8 @@ export function RecipesPage() {
                       }}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         filters.status.includes(status)
-                          ? 'bg-bar-gold text-bar-dark font-bold'
-                          : 'bg-gray-700 hover:bg-gray-600'
+                          ? 'neon-chip-on'
+                          : 'neon-chip'
                       }`}
                     >
                       {labels[status]}
@@ -158,7 +158,7 @@ export function RecipesPage() {
                     aria-pressed={prefs[key]}
                     onClick={() => updatePrefs({ [key]: !prefs[key] })}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
-                      prefs[key] ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+                      prefs[key] ? 'neon-chip-on' : 'neon-chip'
                     }`}
                   >
                     {label}
@@ -177,7 +177,7 @@ export function RecipesPage() {
                     aria-pressed={prefs.units === u}
                     onClick={() => updatePrefs({ units: u })}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
-                      prefs.units === u ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+                      prefs.units === u ? 'neon-chip-on' : 'neon-chip'
                     }`}
                   >
                     {u}

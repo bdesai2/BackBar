@@ -18,9 +18,9 @@ export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: Re
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-gray-900 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-gray-800">
+      <div className="neon-panel rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-gray-900 border-b border-gray-800 p-6 flex justify-between items-start">
+        <div className="sticky top-0 bg-[#0a0e24] border-b border-white/10 p-6 flex justify-between items-start">
           <div>
             <h2 className="text-3xl font-bold mb-2">{recipe.name}</h2>
             <div className="flex gap-2 items-center">
@@ -62,7 +62,7 @@ export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: Re
                   key={s}
                   onClick={() => setScale(s)}
                   className={`px-4 py-2 rounded font-bold transition-colors ${
-                    scale === s ? 'bg-bar-gold text-bar-dark' : 'bg-gray-700 hover:bg-gray-600'
+                    scale === s ? 'neon-chip-on' : 'neon-chip'
                   }`}
                 >
                   ×{s}
@@ -81,7 +81,7 @@ export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: Re
                     <p>{ingredientLabel(ing.generic_type)}</p>
                     {ing.optional && <p className="text-xs text-gray-500">optional</p>}
                   </div>
-                  <p className="font-mono font-bold text-bar-gold">{formatAmount(ing.amount, ing.unit, units, scale)}</p>
+                  <p className="font-mono font-bold neon-text">{formatAmount(ing.amount, ing.unit, units, scale)}</p>
                 </div>
               ))}
             </div>
@@ -94,7 +94,7 @@ export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: Re
               <ol className="space-y-3 bg-gray-800/30 p-4 rounded">
                 {steps.map((step: any, idx: number) => (
                   <li key={idx} className="flex gap-3">
-                    <span className="text-bar-gold font-bold">{idx + 1}.</span>
+                    <span className="neon-text font-bold">{idx + 1}.</span>
                     <span>{String(step)}</span>
                   </li>
                 ))}

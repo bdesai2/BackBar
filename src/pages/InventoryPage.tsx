@@ -67,7 +67,7 @@ export function InventoryPage() {
             <h1 className="text-4xl font-bold mb-2">📦 My Inventory</h1>
             <p className="text-gray-400">
               {items.length} bottle{items.length !== 1 ? 's' : ''} ·{' '}
-              <Link to="/recipes" className="text-bar-gold hover:underline">
+              <Link to="/recipes" className="neon-text hover:underline">
                 See what you can make
               </Link>
             </p>
@@ -113,7 +113,7 @@ export function InventoryPage() {
           )}
 
           <button
-            className="text-sm text-bar-gold hover:underline mt-3"
+            className="text-sm neon-text hover:underline mt-3"
             onClick={() => {
               setShowNew((v) => !v)
               if (!showNew && query.trim() && !form.brand) setForm((f) => ({ ...f, brand: query.trim() }))
@@ -169,7 +169,7 @@ export function InventoryPage() {
         ) : (
           groups.map((g) => (
             <section key={g.category} className="mb-8">
-              <h2 className="text-lg font-bold text-bar-gold mb-2">{CATEGORY_LABELS[g.category]}</h2>
+              <h2 className="text-lg font-bold neon-text mb-2">{CATEGORY_LABELS[g.category]}</h2>
               <ul className="card divide-y divide-gray-800 !p-0">
                 {g.items.map((i) => (
                   <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">

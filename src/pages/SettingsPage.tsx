@@ -4,7 +4,7 @@ import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 
 const chip = (on: boolean) =>
-  `px-3 py-2 rounded text-sm transition-colors ${on ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'}`
+  `px-3 py-2 rounded text-sm transition-colors ${on ? 'neon-chip-on' : 'neon-chip'}`
 
 export function SettingsPage() {
   const { user, signOut } = useAuth()
