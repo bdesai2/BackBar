@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
-import { scaleAmount } from '../hooks/useRecipeFilters'
+import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { RecipeImage } from './RecipeImage'
 
 interface RecipeModalProps {
   recipe: RecipeWithIngredients
   canMake: boolean
-  units: 'oz' | 'ml'
+  units: UnitSystem
   onClose: () => void
   onMakeDrink?: () => void
 }
 
-export function RecipeModal({ recipe, canMake, onClose, onMakeDrink }: RecipeModalProps) {
+export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
 
   const steps = Array.isArray(recipe.steps) ? recipe.steps : []
@@ -34,11 +35,9 @@ export function RecipeModal({ recipe, canMake, onClose, onMakeDrink }: RecipeMod
 
         <div className="p-6 space-y-6">
           {/* Image */}
-          {recipe.image_path && (
-            <div className="h-64 bg-gray-800 rounded overflow-hidden">
-              <img src={recipe.image_path} alt={recipe.name} className="w-full h-full object-cover" />
-            </div>
-          )}
+          <div className="h-64 bg-gray-800 rounded overflow-hidden">
+            <RecipeImage src={recipeImageUrl(recipe.image_path)} alt={recipe.name} large />
+          </div>
 
           {/* Quick Info */}
           <div className="grid grid-cols-2 gap-4">
@@ -76,23 +75,15 @@ export function RecipeModal({ recipe, canMake, onClose, onMakeDrink }: RecipeMod
           <div>
             <p className="font-bold mb-3">Ingredients</p>
             <div className="space-y-2 bg-gray-800/30 p-4 rounded">
-              {recipe.ingredients.map((ing, idx) => {
-                const scaledAmount = scaleAmount(ing.amount, scale)
-                const displayAmount =
-                  scaledAmount !== null
-                    ? `${scaledAmount.toFixed(1)} ${ing.unit}`
-                    : `${ing.unit}`
-
-                return (
-                  <div key={idx} className="flex justify-between items-center py-2 border-b border-gray-700 last:border-0">
-                    <div>
-                      <p className="capitalize">{ing.generic_type}</p>
-                      {ing.optional && <p className="text-xs text-gray-500">optional</p>}
-                    </div>
-                    <p className="font-mono font-bold text-bar-gold">{displayAmount}</p>
+              {recipe.ingredients.map((ing, idx) => (
+                <div key={idx} className="flex justify-between items-center py-2 border-b border-gray-700 last:border-0">
+                  <div>
+                    <p>{ingredientLabel(ing.generic_type)}</p>
+                    {ing.optional && <p className="text-xs text-gray-500">optional</p>}
                   </div>
-                )
-              })}
+                  <p className="font-mono font-bold text-bar-gold">{formatAmount(ing.amount, ing.unit, units, scale)}</p>
+                </div>
+              ))}
             </div>
           </div>
 

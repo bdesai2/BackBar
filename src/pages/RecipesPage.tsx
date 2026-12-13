@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
+import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
@@ -10,6 +11,7 @@ import type { RecipeWithIngredients } from '../lib/matching'
 export function RecipesPage() {
   const { user } = useAuth()
   const { matching, loading, error } = useMatching(user?.id ?? null)
+  const { prefs, error: prefsError, update: updatePrefs } = usePrefs(user?.id ?? null)
   const [selectedRecipe, setSelectedRecipe] = useState<RecipeWithIngredients | null>(null)
   const [allRecipes, setAllRecipes] = useState<RecipeWithIngredients[]>([])
 
@@ -27,7 +29,7 @@ export function RecipesPage() {
   const makeableIds: Set<string> = new Set(matching?.canMake.map((r: RecipeWithIngredients) => r.id) ?? [])
   const oneAwayIds: Set<string> = new Set(matching?.oneAwayFrom.map((r: RecipeWithIngredients) => r.id) ?? [])
 
-  const { filters, setFilters, filtered } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds)
+  const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs)
 
   if (loading) {
     return (
@@ -66,7 +68,9 @@ export function RecipesPage() {
           <h1 className="text-4xl font-bold mb-2">🍸 Recipes</h1>
           <p className="text-gray-400">
             {filtered.length} recipe{filtered.length !== 1 ? 's' : ''} found
+            {hiddenByPrefs > 0 && ` · ${hiddenByPrefs} hidden by your egg/dairy preferences`}
           </p>
+          {prefsError && <p className="text-red-400 text-sm mt-2">{prefsError}</p>}
         </div>
 
         {/* Filters */}
@@ -133,6 +137,44 @@ export function RecipesPage() {
               </div>
             </div>
 
+            {/* Preferences */}
+            <div>
+              <p className="font-bold mb-3">Diet</p>
+              <div className="flex flex-wrap gap-2">
+                {([['no_egg', 'No egg'], ['no_dairy', 'No dairy']] as const).map(([key, label]) => (
+                  <button
+                    key={key}
+                    aria-pressed={prefs[key]}
+                    onClick={() => updatePrefs({ [key]: !prefs[key] })}
+                    className={`px-3 py-1 rounded text-sm transition-colors ${
+                      prefs[key] ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Units */}
+            <div>
+              <p className="font-bold mb-3">Units</p>
+              <div className="flex gap-2">
+                {(['oz', 'ml'] as const).map((u) => (
+                  <button
+                    key={u}
+                    aria-pressed={prefs.units === u}
+                    onClick={() => updatePrefs({ units: u })}
+                    className={`px-3 py-1 rounded text-sm transition-colors ${
+                      prefs.units === u ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+                    }`}
+                  >
+                    {u}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Search */}
             <div className="md:col-span-2">
               <input
@@ -156,7 +198,6 @@ export function RecipesPage() {
                   kind: ['classic', 'twist', 'custom', 'mocktail'],
                   status: ['canMake', 'oneAway', 'impossible'],
                   search: '',
-                  units: 'oz',
                 })
               }
               className="btn btn-secondary"
@@ -172,7 +213,7 @@ export function RecipesPage() {
                 recipe={recipe}
                 canMake={makeableIds.has(recipe.id)}
                 oneAway={oneAwayIds.has(recipe.id)}
-                units={filters.units}
+                units={prefs.units}
                 onRecipeClick={() => setSelectedRecipe(recipe)}
               />
             ))}
@@ -185,7 +226,7 @@ export function RecipesPage() {
         <RecipeModal
           recipe={selectedRecipe}
           canMake={makeableIds.has(selectedRecipe.id)}
-          units={filters.units}
+          units={prefs.units}
           onClose={() => setSelectedRecipe(null)}
         />
       )}
