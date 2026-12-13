@@ -31,3 +31,5 @@ coverage
 
 # Build
 build
+
+supabase/.temp/

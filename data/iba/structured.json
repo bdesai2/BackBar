@@ -1,0 +1,4868 @@
+[
+  {
+    "slug": "alexander",
+    "name": "Alexander",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/alexander/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "30 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Crème de Cacao (Brown)",
+        "source": "30 ml Crème de Cacao (Brown)",
+        "generic_type": "creme_de_cacao",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Cream",
+        "source": "30 ml Fresh Cream",
+        "generic_type": "cream",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "Sprinkle fresh ground nutmeg on top."
+    ]
+  },
+  {
+    "slug": "americano",
+    "name": "Americano",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/americano/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Bitter Campari",
+        "source": "30 ml Bitter Campari",
+        "generic_type": "campari",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "30 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "A splash of Soda Water",
+        "source": "A splash of Soda Water",
+        "generic_type": "club_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Mix the ingredients directly in an old fashioned glass filled with ice cubes.",
+      "Add a splash of Soda Water. Stir gently."
+    ],
+    "garnish": [
+      "Garnish with half orange slice and a lemon zest."
+    ]
+  },
+  {
+    "slug": "angel-face",
+    "name": "Angel Face",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/angel-face/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Apricot Brandy",
+        "source": "30 ml Apricot Brandy",
+        "generic_type": "apricot_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Calvados",
+        "source": "30 ml Calvados",
+        "generic_type": "calvados",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "aviation",
+    "name": "Aviation",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/aviation/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "45 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Maraschino",
+        "source": "15 ml Maraschino",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "barspoon",
+        "text": "Crème de Violette",
+        "source": "1 Bar Spoon Crème de Violette",
+        "generic_type": "creme_de_violette",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into a cocktail shaker.",
+      "Shake with cracked ice and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "Optional Maraschino Cherry."
+    ]
+  },
+  {
+    "slug": "bees-knees",
+    "name": "Bee’s Knees",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/bees-knees/",
+    "ingredients": [
+      {
+        "amount": 1.78,
+        "unit": "oz",
+        "text": "Dry Gin",
+        "source": "52.5 ml Dry Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "tsp",
+        "text": "s Honey Syrup",
+        "source": "2 teaspoons Honey Syrup",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "22.5 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Orange Juice",
+        "source": "22.5 ml Fresh Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Stir honey with lemon and orange juices until it dissolves, add gin and shake with ice. Strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "Optionally garnish with a lemon or orange zest."
+    ]
+  },
+  {
+    "slug": "bellini",
+    "name": "Bellini",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/bellini/",
+    "ingredients": [
+      {
+        "amount": 3.38,
+        "unit": "oz",
+        "text": "Prosecco",
+        "source": "100 ml Prosecco",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      },
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "White Peach Puree",
+        "source": "50 ml White Peach Puree",
+        "generic_type": "fruit_puree",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour peach puree into the mixing glass with ice, add the Prosecco wine.",
+      "Stir gently and pour in a chilled flute glass.",
+      "NOTE:",
+      "Puccini – Fresh Mandarin Orange Juice;",
+      "Rossini – Fresh Strawberry Puree;",
+      "Tintoretto –  Fresh Pomegranate Juice."
+    ],
+    "garnish": [
+      "N/A."
+    ]
+  },
+  {
+    "slug": "between-the-sheets",
+    "name": "Between the Sheets",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/between-the-sheets/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "White Rum",
+        "source": "30 ml White Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "30 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Triple Sec",
+        "source": "30 ml Triple Sec",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "20 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into a cocktail shaker.",
+      "Shake with ice and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "black-russian",
+    "name": "Black Russian",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/black-russian/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "50 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Coffee Liqueur",
+        "source": "20 ml Coffee Liqueur",
+        "generic_type": "coffee_liqueur",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour the ingredients into the old fashioned glass filled with ice cubes.",
+      "Stir gently. strain ingredients into old fashioned glass filled with ice.",
+      "NOTE:",
+      "WHITE RUSSIAN – Float fresh cream on the top and stir in slowly."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "bloody-mary",
+    "name": "Bloody Mary",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/bloody-mary/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "45 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 3.04,
+        "unit": "oz",
+        "text": "Tomato Juice",
+        "source": "90 ml Tomato Juice",
+        "generic_type": "tomato_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Worcestershire Sauce",
+        "source": "2 dashes Worcestershire Sauce",
+        "generic_type": "worcestershire_sauce",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Tabasco, Celery Salt, Pepper (Up to taste)",
+        "source": "Tabasco, Celery Salt, Pepper (Up to taste)",
+        "generic_type": "worcestershire_sauce",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Stir gently all the ingredients in a mixing glass with ice, pour into rocks glass.",
+      "NOTE:",
+      "If requested served with ice, pour into highball glass."
+    ],
+    "garnish": [
+      "Celery, lemon wedge (Optional)."
+    ]
+  },
+  {
+    "slug": "boulevardier",
+    "name": "Boulevardier",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/boulevardier/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Bourbon or Rye Whiskey",
+        "source": "45 ml Bourbon or Rye Whiskey",
+        "generic_type": "bourbon_or_rye",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Bitter Campari",
+        "source": "30 ml Bitter Campari",
+        "generic_type": "campari",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "30 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with a orange zest, optionally a lemon zest."
+    ]
+  },
+  {
+    "slug": "bramble",
+    "name": "Bramble",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/bramble/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "50 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "25 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.42,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "12.5 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Crème de Mûre",
+        "source": "15 ml Crème de Mûre",
+        "generic_type": "creme_de_mure",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker except the Crème de Mûre, shake well with ice, strain into chilled old fashioned glass filled with crushed ice, then pour the blackberry liqueur (Crème de Mûre) over the top of the drink, in a circular motion."
+    ],
+    "garnish": [
+      "Garnish optionally with a lemon slice and blackberries."
+    ]
+  },
+  {
+    "slug": "brandy-crusta",
+    "name": "Brandy Crusta",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/brandy-crusta/",
+    "ingredients": [
+      {
+        "amount": 1.78,
+        "unit": "oz",
+        "text": "Brandy",
+        "source": "52.5 ml Brandy",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Maraschino",
+        "source": "7.5 ml Maraschino",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "barspoon",
+        "text": "Curacao",
+        "source": "1 Bar Spoon Curacao",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "barspoon",
+        "text": "Simple Syrup",
+        "source": "1 Bar Spoon Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Aromatic Bitters",
+        "source": "2 Dashes Aromatic Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Mix together all ingredients with ice cubes in a mixing",
+      "glass and strain into a prepared slim cocktail glass."
+    ],
+    "garnish": [
+      "Rub a slice of orange (or lemon) around the rim of the glass and dip it in",
+      "pulverized white sugar, so that the sugar will adhere to the edge of the glass.",
+      "Carefully curling place the orange/lemon peel around the inside of the glass."
+    ]
+  },
+  {
+    "slug": "caipirinha",
+    "name": "Caipirinha",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/caipirinha/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Cachaça",
+        "source": "60 ml Cachaça",
+        "generic_type": "cachaca",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Lime cut into small wedges",
+        "source": "1 Lime cut into small wedges",
+        "generic_type": "garnish_fruit",
+        "optional": false
+      },
+      {
+        "amount": 4,
+        "unit": "tsp",
+        "text": "s White Cane Sugar",
+        "source": "4 Teaspoons White Cane Sugar",
+        "generic_type": "sugar",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Place lime and sugar into a double old fashioned glass and muddle gently.",
+      "Fill the glass with cracked ice and add Cachaça. Stir gently to involve ingredients.",
+      "Note:",
+      "Caipiroska – Instead of Cachaça use Vodka;",
+      "Caipirissima – Instead of Cachaça use Rum.",
+      "Caipirão – Instead of Cachaça use Licor Beirão."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "canchanchara",
+    "name": "Canchanchara",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/canchanchara/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Cuban Aguardiente",
+        "source": "60 ml Cuban Aguardiente",
+        "generic_type": "aguardiente",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Raw Honey",
+        "source": "15 ml Raw Honey",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Water",
+        "source": "50 ml Water",
+        "generic_type": "water",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Mix honey with water and lime juice and spread the mixture on the bottom and sides of the glass.",
+      "Add cracked ice, and then the rum.",
+      "End by energetically stirring from bottom to top."
+    ],
+    "garnish": [
+      "Garnish with a lime wedge."
+    ]
+  },
+  {
+    "slug": "cardinale",
+    "name": "Cardinale",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/cardinale/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "40 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Dry Vermouth",
+        "source": "20 ml Dry Vermouth",
+        "generic_type": "dry_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Bitter Campari",
+        "source": "10 ml Bitter Campari",
+        "generic_type": "campari",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with a lemon zest."
+    ]
+  },
+  {
+    "slug": "casino",
+    "name": "Casino",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/casino/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Old Tom Gin",
+        "source": "40 ml Old Tom Gin",
+        "generic_type": "old_tom_gin",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Maraschino",
+        "source": "10 ml Maraschino",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "10 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Orange Bitters",
+        "source": "2 Dashes Orange Bitters",
+        "generic_type": "angostura_orange",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktails shaker, shake well with ice, strain",
+      "into chilled rocks glass with ice."
+    ],
+    "garnish": [
+      "Garnish with a lemon zest and a maraschino cherry."
+    ]
+  },
+  {
+    "slug": "champagne-cocktail",
+    "name": "Champagne Cocktail",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/champagne-cocktail/",
+    "ingredients": [
+      {
+        "amount": 3.04,
+        "unit": "oz",
+        "text": "Chilled Champagne",
+        "source": "90 ml Chilled Champagne",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "10 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Angostura bitters",
+        "source": "2 dashes Angostura bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few drops of Grand Marnier (optional)",
+        "source": "Few drops of Grand Marnier (optional)",
+        "generic_type": "grand_marnier",
+        "optional": true
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "sugar cube",
+        "source": "1 sugar cube",
+        "generic_type": "sugar",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Place the sugar cube with 2 dashes of bitters in a large Champagne glass, add the cognac.",
+      "Pour gently chilled Champagne."
+    ],
+    "garnish": [
+      "Garnish with orange zest and maraschino cherry."
+    ]
+  },
+  {
+    "slug": "chartreuse-swizzle",
+    "name": "Chartreuse Swizzle",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/chartreuse-swizzle/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Green Chartreuse",
+        "source": "45 ml Green Chartreuse",
+        "generic_type": "green_chartreuse",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "30 ml Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "22.5 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Falernum",
+        "source": "15 ml Falernum",
+        "generic_type": "falernum",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a tall glass, add pebble ice.",
+      "With the help of a swizzle stick (or cocktail spoon) mix vigorously, complete by filling the glass with more pebble ice."
+    ],
+    "garnish": [
+      "Garnish with mint leaves and grated nutmeg."
+    ]
+  },
+  {
+    "slug": "clover-club",
+    "name": "Clover Club",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/clover-club/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "45 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Raspberry Syrup",
+        "source": "15 ml Raspberry Syrup",
+        "generic_type": "raspberry_syrup",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few Drops of Egg White",
+        "source": "Few Drops of Egg White",
+        "generic_type": "egg_white",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktails shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Fresh raspberries."
+    ]
+  },
+  {
+    "slug": "corpse-reviver-2",
+    "name": "Corpse Reviver #2",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/corpse-reviver-2/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Cointreau",
+        "source": "30 ml Cointreau",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Lillet Blanc",
+        "source": "30 ml Lillet Blanc",
+        "generic_type": "lillet_blanc",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "30 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "Absinthe",
+        "source": "1 dash Absinthe",
+        "generic_type": "absinthe",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into shaker with ice.",
+      "Shake well and strain in chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with an orange zest."
+    ]
+  },
+  {
+    "slug": "cosmopolitan",
+    "name": "Cosmopolitan",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/cosmopolitan/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Vodka Citron",
+        "source": "40 ml Vodka Citron",
+        "generic_type": "citron_vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Cointreau",
+        "source": "15 ml Cointreau",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Cranberry Juice",
+        "source": "30 ml Cranberry Juice",
+        "generic_type": "cranberry_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into cocktail shaker filled with ice.",
+      "Shake well and strain into large cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with lemon twist."
+    ]
+  },
+  {
+    "slug": "cuba-libre",
+    "name": "Cuba Libre",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/cuba-libre/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "White Rum",
+        "source": "50 ml White Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Cola",
+        "source": "120 ml Cola",
+        "generic_type": "cola",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "10 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "garnish": [
+      "Garnish with lime wedge."
+    ]
+  },
+  {
+    "slug": "daiquiri",
+    "name": "Daiquiri",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/daiquiri/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "White Cuban Ron",
+        "source": "60 ml White Cuban Ron",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "20 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "barspoon",
+        "text": "s Superfine Sugar",
+        "source": "2 Bar Spoons Superfine Sugar",
+        "generic_type": "sugar",
+        "optional": false
+      }
+    ],
+    "method": [
+      "In a cocktail shaker add all ingredients. Stir well to dissolve the sugar.",
+      "Add ice and shake. Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "dark-n-stormy",
+    "name": "Dark ‘N’ Stormy",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/dark-n-stormy/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Goslings Rum",
+        "source": "60 ml Goslings Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 3.38,
+        "unit": "oz",
+        "text": "Ginger Beer",
+        "source": "100 ml Ginger Beer",
+        "generic_type": "ginger_beer",
+        "optional": false
+      }
+    ],
+    "method": [
+      "In a highball glass filled with ice pour the ginger beer and top floating with the Rum."
+    ],
+    "garnish": [
+      "Garnish with a lime wedge or slice."
+    ]
+  },
+  {
+    "slug": "dons-special-daiquiri",
+    "name": "Don's Special Daiquiri",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/dons-special-daiquiri/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gold Jamaican Rum",
+        "source": "30 ml Gold Jamaican Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Cuban Rum",
+        "source": "15 ml Cuban Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Passion Fruit Syrup",
+        "source": "15 ml Passion Fruit Syrup",
+        "generic_type": "passion_fruit_syrup",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh lime juice",
+        "source": "15 ml Fresh lime juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Honey Syrup",
+        "source": "15 ml Honey Syrup",
+        "generic_type": "honey",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Blend for a few seconds in a milkshake mixer with  crushed ice and pour into a footed copo glass.",
+      "Fill the glass with more crushed ice."
+    ],
+    "garnish": [
+      "Garnish with 1/2 passion fruit"
+    ]
+  },
+  {
+    "slug": "dry-martini",
+    "name": "Dry Martini",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/dry-martini/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "60 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Dry Vermouth",
+        "source": "10 ml Dry Vermouth",
+        "generic_type": "dry_vermouth",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled martini cocktail glass."
+    ],
+    "garnish": [
+      "Squeeze oil from lemon peel onto the drink, or garnish with a green olives if requested."
+    ]
+  },
+  {
+    "slug": "espresso-martini",
+    "name": "Espresso Martini",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/espresso-martini/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "50 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Kahlúa",
+        "source": "30 ml Kahlúa",
+        "generic_type": "coffee_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "10 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "strong Espresso",
+        "source": "1 strong Espresso",
+        "generic_type": "espresso",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "3 coffee beans"
+    ]
+  },
+  {
+    "slug": "fernandito",
+    "name": "Fernandito",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/fernandito/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Fernet Branca",
+        "source": "50 ml Fernet Branca",
+        "generic_type": "fernet",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "Fill up with Cola",
+        "source": "Fill up with Cola",
+        "generic_type": "cola",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour the Fernet Branca into a double old fashioned glass with ice, fill the glass up with Cola. Gently stir."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "french-75",
+    "name": "French 75",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/french-75/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "15 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Champagne",
+        "source": "60 ml Champagne",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all the ingredients, except Champagne, into a shaker.",
+      "Shake well and strain into a Champagne flute.",
+      "Top up with Champagne.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "french-connection",
+    "name": "French Connection",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/french-connection/",
+    "ingredients": [
+      {
+        "amount": 1.18,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "35 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.18,
+        "unit": "oz",
+        "text": "Amaretto",
+        "source": "35 ml Amaretto",
+        "generic_type": "amaretto",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients directly into old fashioned glass filled with ice cubes.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "french-martini",
+    "name": "French Martini",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/french-martini/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "45 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Raspberry Liqueur",
+        "source": "15 ml Raspberry Liqueur",
+        "generic_type": "raspberry_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "15 ml Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Squeeze oil from lemon peel onto the drink."
+    ]
+  },
+  {
+    "slug": "garibaldi",
+    "name": "Garibaldi",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/garibaldi/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Bitter Campari",
+        "source": "45 ml Bitter Campari",
+        "generic_type": "campari",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Freshly Squeezed Orange Juice",
+        "source": "120 ml Freshly Squeezed Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "garnish": [
+      "Garnish with an orange wedge."
+    ]
+  },
+  {
+    "slug": "gin-basil-smash",
+    "name": "Gin Basil Smash",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/gin-basil-smash/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "60ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Freshly Squeezed Lemon Juice",
+        "source": "22.5 ml Freshly Squeezed Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "22.5 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 10,
+        "unit": "ea",
+        "text": "Italian Basil leaves",
+        "source": "10 pcs Italian Basil leaves",
+        "generic_type": "mint",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into shaker with ice.",
+      "Shake vigorously and pour into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "gin-fizz",
+    "name": "Gin Fizz",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/gin-fizz/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "45 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "30 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "10 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "Splash of Soda Water",
+        "source": "Splash of Soda Water",
+        "generic_type": "club_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Shake all ingredients with ice except soda water.",
+      "Pour into thin tall Tumbler glass , top with a splash soda water.",
+      "NOTE:",
+      "Serve without ice."
+    ],
+    "garnish": [
+      "Garnish with lemon slice, optional lemon zest."
+    ]
+  },
+  {
+    "slug": "grand-margarita",
+    "name": "Grand Margarita",
+    "category": null,
+    "url": "https://iba-world.com/iba-cocktail/grand-margarita/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Tequila 100% agave",
+        "source": "45 ml Tequila 100% agave",
+        "generic_type": "tequila",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Grand Marnier",
+        "source": "30 ml Grand Marnier",
+        "generic_type": "grand_marnier",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Rim the rock glass with good quality sea salt. Pour the ingredients into the  shaker.",
+      "Add ice to both glass and shaker.",
+      "Shake hard for 10 seconds. Strain the drink into the glass."
+    ],
+    "garnish": [
+      "Garnish with a lime slice."
+    ]
+  },
+  {
+    "slug": "grasshopper",
+    "name": "Grasshopper",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/grasshopper/",
+    "ingredients": [
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Crème de Cacao (White)",
+        "source": "20 ml Crème de Cacao (White)",
+        "generic_type": "white_creme_de_cacao",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Crème de Menthe (Green)",
+        "source": "20 ml Crème de Menthe (Green)",
+        "generic_type": "creme_de_menthe",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh Cream",
+        "source": "20 ml Fresh Cream",
+        "generic_type": "cream",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into shaker filled with ice.",
+      "Shake briskly for few seconds. Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A, optional mint leave."
+    ]
+  },
+  {
+    "slug": "hanky-panky",
+    "name": "Hanky Panky",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/hanky-panky/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "London Dry Gin",
+        "source": "45 ml London Dry Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "45 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Fernet",
+        "source": "7.5 ml Fernet",
+        "generic_type": "fernet",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Orange zest."
+    ]
+  },
+  {
+    "slug": "hemingway-special",
+    "name": "Hemingway Special",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/hemingway-special/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Rum",
+        "source": "60 ml Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Grapefruit Juice",
+        "source": "40 ml Grapefruit Juice",
+        "generic_type": "grapefruit_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Maraschino Luxardo",
+        "source": "15 ml Maraschino Luxardo",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime",
+        "source": "15 ml Fresh Lime",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a shaker with ice.",
+      "Shake well and strain into a large cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "horses-neck",
+    "name": "Horse’s Neck",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/horses-neck/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "40 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Ginger Ale",
+        "source": "120 ml Ginger Ale",
+        "generic_type": "ginger_ale",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "of Angostura Bitters (optional)",
+        "source": "Dash of Angostura Bitters (optional)",
+        "generic_type": "angostura_aromatic",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Pour Cognac and ginger ale directly into highball glass with ice cubes.",
+      "Stir gently.",
+      "If preferred, add dashes of Angostura Bitter."
+    ],
+    "garnish": [
+      "Garnish with rind of one lemon spiral."
+    ]
+  },
+  {
+    "slug": "iba-tiki",
+    "name": "IBA Tiki",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/iba-tiki/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Ron Profundo Havana Club",
+        "source": "30 ml Ron Profundo Havana Club",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Ron Smoky Havana Club",
+        "source": "30 ml Ron Smoky Havana Club",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Licor Amaretto",
+        "source": "15 ml Licor Amaretto",
+        "generic_type": "amaretto",
+        "optional": false
+      },
+      {
+        "amount": 0.17,
+        "unit": "oz",
+        "text": "Licor Frangelico",
+        "source": "5 ml Licor Frangelico",
+        "generic_type": "hazelnut_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 5,
+        "unit": "drop",
+        "text": "Maraschino Luxardo",
+        "source": "5 drops Maraschino Luxardo",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Passion Fruit Puree",
+        "source": "30 ml Passion Fruit Puree",
+        "generic_type": "fruit_puree",
+        "optional": false
+      },
+      {
+        "amount": 3.04,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "90 Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "30 Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Gengibre Slice",
+        "source": "1 pc Gengibre Slice",
+        "generic_type": "fresh_ginger",
+        "optional": false
+      }
+    ],
+    "method": [
+      "In a cocktail shaker muddle a thin slice of Gengibre, Pour all other ingredients.",
+      "Shake vigorously with ice.",
+      "Strain into a chilled Tiki glass filled with pebbled ice."
+    ],
+    "garnish": [
+      "Garnish with citruses and dehydrated pineapple slice."
+    ]
+  },
+  {
+    "slug": "illegal",
+    "name": "Illegal",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/illegal/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Espadin Mezcal",
+        "source": "30 ml Espadin Mezcal",
+        "generic_type": "mezcal",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Jamaica Overproof White Rum",
+        "source": "15 ml Jamaica Overproof White Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Falernum",
+        "source": "15 ml Falernum",
+        "generic_type": "falernum",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "barspoon",
+        "text": "Maraschino Luxardo",
+        "source": "1 Bar Spoon Maraschino Luxardo",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "22.5 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "15 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few Drops of Egg White (Optional)",
+        "source": "Few Drops of Egg White (Optional)",
+        "generic_type": "egg_white",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Pour all ingredients into the shaker. Shake vigorously with ice.",
+      "Strain into a chilled cocktail glass, or \"on the rocks\" in a traditional clay or terracotta mug."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "irish-coffee",
+    "name": "Irish Coffee",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/irish-coffee/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Irish Whiskey",
+        "source": "50 ml Irish Whiskey",
+        "generic_type": "irish_whiskey",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Hot coffee",
+        "source": "120 ml Hot coffee",
+        "generic_type": "espresso",
+        "optional": false
+      },
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Fresh cream (Chilled)",
+        "source": "50 ml Fresh cream (Chilled)",
+        "generic_type": "cream",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "tsp",
+        "text": "Sugar",
+        "source": "1 teaspoon Sugar",
+        "generic_type": "sugar",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Warm black coffee is poured into a preheated Irish coffee glass.",
+      "Whiskey and at least one teaspoon of sugar is added and stirred until dissolved.",
+      "Fresh thick chilled cream is carefully poured over the back of a spoon held just above the surface of the coffee.",
+      "The layer of cream will float on the coffee without mixing.",
+      "Plain sugar can be replaced with sugar syrup"
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "john-collins",
+    "name": "John Collins",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/john-collins/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "45 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "30 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "15 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Soda Water",
+        "source": "60 ml Soda Water",
+        "generic_type": "club_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients directly into highball filled with ice. Stir gently.",
+      "NOTE:",
+      "Use ‘Old Tom' Gin for Tom Collins."
+    ],
+    "garnish": [
+      "Garnish with lemon slice and maraschino cherry."
+    ]
+  },
+  {
+    "slug": "jungle-bird",
+    "name": "Jungle Bird",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/jungle-bird/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Blackstrap rum",
+        "source": "45 ml Blackstrap rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Campari",
+        "source": "22.5 ml Campari",
+        "generic_type": "campari",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Pineapple juice",
+        "source": "45 ml Pineapple juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Freshly Squeezed Lime juice",
+        "source": "15 ml Freshly Squeezed Lime juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Demerara sugar syrup",
+        "source": "15 ml Demerara sugar syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a shaker with ice and shake.",
+      "Strain into a rocks glass filled with ice."
+    ],
+    "garnish": [
+      "Garnish with a pineapple wedge."
+    ]
+  },
+  {
+    "slug": "kir",
+    "name": "Kir",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/kir/",
+    "ingredients": [
+      {
+        "amount": 3.04,
+        "unit": "oz",
+        "text": "Dry White Wine",
+        "source": "90 ml Dry White Wine",
+        "generic_type": "white_wine",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Crème de Cassis",
+        "source": "10 ml Crème de Cassis",
+        "generic_type": "creme_de_cassis",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour Crème de Cassis into glass, top up with white wine.",
+      "NOTE:",
+      "Kir Royal – Use Champagne instead of white wine"
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "last-word",
+    "name": "Last Word",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/last-word/",
+    "ingredients": [
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "22.5 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Green Chartreuse",
+        "source": "22.5 ml Green Chartreuse",
+        "generic_type": "green_chartreuse",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Maraschino",
+        "source": "22.5 ml Maraschino",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "22.5 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into a cocktail shaker.",
+      "Shake with ice and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "lemon-drop-martini",
+    "name": "Lemon Drop Martini",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/lemon-drop-martini/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "30 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Triple Sec",
+        "source": "20 ml Triple Sec",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Squeezed Lemon Juice",
+        "source": "15 ml Fresh Squeezed Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a shaker with ice.",
+      "Shake well and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "long-island-iced-tea",
+    "name": "Long Island Iced Tea",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/long-island-iced-tea/",
+    "ingredients": [
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "15 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Tequila",
+        "source": "15 ml Tequila",
+        "generic_type": "tequila",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "White rum",
+        "source": "15 ml White rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "15 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Cointreau",
+        "source": "15 ml Cointreau",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Lemon juice",
+        "source": "25 ml Lemon juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Simple syrup",
+        "source": "30 ml Simple syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "Top with Cola",
+        "source": "Top with Cola",
+        "generic_type": "cola",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into highball glass filled with ice.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "Garnish with lemon slice (Optional)."
+    ]
+  },
+  {
+    "slug": "mai-tai",
+    "name": "Mai-Tai",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/mai-tai/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Amber Jamaican Rum",
+        "source": "30 ml Amber Jamaican Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Martinique Molasses Rhum*",
+        "source": "30 ml Martinique Molasses Rhum*",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Orange Curacao",
+        "source": "15 ml Orange Curacao",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Orgeat Syrup (Almond)",
+        "source": "15 ml Orgeat Syrup (Almond)",
+        "generic_type": "orgeat",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Squeezed Lime Juice",
+        "source": "30 ml Fresh Squeezed Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "7.5 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into a shaker with ice.",
+      "Shake and pour into a double rocks glass or an highball glass.",
+      "* The Martinique molasses rum used by Trader Vic was not an Agricole Rhum but a type of \"rummy\" from molasses."
+    ],
+    "garnish": [
+      "Garnish with pineapple spear, mint leaves and lime peel."
+    ]
+  },
+  {
+    "slug": "manhattan",
+    "name": "Manhattan",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/manhattan/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Rye Whiskey",
+        "source": "50 ml Rye Whiskey",
+        "generic_type": "rye_whiskey",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "20 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "Angostura Bitters",
+        "source": "1 dash Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with cocktail cherry."
+    ]
+  },
+  {
+    "slug": "margarita",
+    "name": "Margarita",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/margarita/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Tequila 100% Agave",
+        "source": "50 ml Tequila 100% Agave",
+        "generic_type": "tequila",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Triple Sec",
+        "source": "20 ml Triple Sec",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Freshly Squeezed Lime Juice",
+        "source": "15 ml Freshly Squeezed Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into a shaker with ice.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "Half salt rim (Optional)."
+    ]
+  },
+  {
+    "slug": "martinez",
+    "name": "Martinez",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/martinez/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "London Dry Gin",
+        "source": "45 ml London Dry Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "45 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "barspoon",
+        "text": "Maraschino",
+        "source": "1 Bar Spoon Maraschino",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Orange Bitters",
+        "source": "2 Dashes Orange Bitters",
+        "generic_type": "angostura_orange",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Lemon zest."
+    ]
+  },
+  {
+    "slug": "mary-pickford",
+    "name": "Mary Pickford",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/mary-pickford/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "White Rum",
+        "source": "45 ml White Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "45 ml Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Maraschino Luxardo",
+        "source": "7.5 ml Maraschino Luxardo",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.17,
+        "unit": "oz",
+        "text": "Grenadine Syrup",
+        "source": "5 ml Grenadine Syrup",
+        "generic_type": "grenadine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "mimosa",
+    "name": "Mimosa",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/mimosa/",
+    "ingredients": [
+      {
+        "amount": 2.54,
+        "unit": "oz",
+        "text": "Freshly Squeezed Orange Juice",
+        "source": "75 ml Freshly Squeezed Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      },
+      {
+        "amount": 2.54,
+        "unit": "oz",
+        "text": "Prosecco",
+        "source": "75 ml Prosecco",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour orange juice into flute glass and gently pour the sparkling wine.",
+      "Stir gently.",
+      "NOTE:",
+      "Also known as Buck’s Fizz."
+    ],
+    "garnish": [
+      "Garnish with orange twist (optional)."
+    ]
+  },
+  {
+    "slug": "mint-julep",
+    "name": "Mint Julep",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/mint-julep/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Bourbon Whiskey",
+        "source": "60 ml Bourbon Whiskey",
+        "generic_type": "bourbon",
+        "optional": false
+      },
+      {
+        "amount": 4,
+        "unit": "ea",
+        "text": "fresh Mint sprigs",
+        "source": "4 fresh Mint sprigs",
+        "generic_type": "mint",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "tsp",
+        "text": "Powdered Sugar",
+        "source": "1 tsp Powdered Sugar",
+        "generic_type": "sugar",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "tsp",
+        "text": "Water",
+        "source": "2 tsp Water",
+        "generic_type": "water",
+        "optional": false
+      }
+    ],
+    "method": [
+      "In Julep Stainless Steel Cup gently muddle the mint with sugar and water.",
+      "Fill the glass with cracked ice, add the Bourbon and stir well until the cup frosts."
+    ],
+    "garnish": [
+      "Garnish with a mint sprig."
+    ]
+  },
+  {
+    "slug": "missionarys-downfall",
+    "name": "Missionary's Downfall",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/missionarys-downfall/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "White rum",
+        "source": "30 ml White rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Peach Brandy",
+        "source": "15 ml Peach Brandy",
+        "generic_type": "peach_brandy",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh lime juice",
+        "source": "15 ml Fresh lime juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Honey Mix",
+        "source": "30 ml Honey Mix",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 10,
+        "unit": "ea",
+        "text": "Mint Leaves",
+        "source": "10 pcs Mint Leaves",
+        "generic_type": "mint",
+        "optional": false
+      },
+      {
+        "amount": 3,
+        "unit": "ea",
+        "text": "Pineapple Chunks",
+        "source": "3 to 4 pcs Pineapple Chunks",
+        "generic_type": "garnish_fruit",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Blend all the ingredients with half cup of crushed ice.",
+      "Serve it in a Coppa grande."
+    ],
+    "garnish": [
+      "Garnish with mint sprig and a slice of pineapple."
+    ]
+  },
+  {
+    "slug": "mojito",
+    "name": "Mojito",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/mojito/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "White Cuban Ron",
+        "source": "45 ml White Cuban Ron",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "20 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 6,
+        "unit": "ea",
+        "text": "Mint Sprigs",
+        "source": "6 pcs Mint Sprigs",
+        "generic_type": "mint",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "tsp",
+        "text": "White Cane Sugar",
+        "source": "2 tsp White Cane Sugar",
+        "generic_type": "sugar",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Soda Water",
+        "source": "Soda Water",
+        "generic_type": "club_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Mix mint springs with sugar and lime juice.",
+      "Add splash of soda water and fill the glass with ice.",
+      "Pour the rum and top with soda water. Light stir to involve all ingredients."
+    ],
+    "garnish": [
+      "Garnish with sprigs of mint and slice of lime."
+    ]
+  },
+  {
+    "slug": "monkey-gland",
+    "name": "Monkey Gland",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/monkey-gland/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Dry Gin",
+        "source": "45 ml Dry Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Fresh Orange Juice",
+        "source": "45 ml Fresh Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "tbsp",
+        "text": "Absinthe",
+        "source": "1 Tablespoon Absinthe",
+        "generic_type": "absinthe",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "tbsp",
+        "text": "Grenadine Syrup",
+        "source": "1 Tablespoon Grenadine Syrup",
+        "generic_type": "grenadine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "moscow-mule",
+    "name": "Moscow Mule",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/moscow-mule/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Smirnoff Vodka",
+        "source": "45 ml Smirnoff Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Ginger Beer",
+        "source": "120 ml Ginger Beer",
+        "generic_type": "ginger_beer",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Fresh lime juice",
+        "source": "10 ml Fresh lime juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "In an Mule Cup or rocks glass, combine the vodka and ginger beer.",
+      "Add lime juice and gently stir to involve all ingredients."
+    ],
+    "garnish": [
+      "Garnish with a lime slice."
+    ]
+  },
+  {
+    "slug": "naked-and-famous",
+    "name": "Naked and Famous",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/naked-and-famous/",
+    "ingredients": [
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Mezcal",
+        "source": "22.5 ml Mezcal",
+        "generic_type": "mezcal",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Yellow Chartreuse",
+        "source": "22.5 ml Yellow Chartreuse",
+        "generic_type": "yellow_chartreuse",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Aperol",
+        "source": "22.5 ml Aperol",
+        "generic_type": "aperol",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "22.5 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "negroni",
+    "name": "Negroni",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/negroni/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Bitter Campari",
+        "source": "30 ml Bitter Campari",
+        "generic_type": "campari",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "30 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients directly into chilled old fashioned glass filled with ice.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "Garnish with half orange slice."
+    ]
+  },
+  {
+    "slug": "new-york-sour",
+    "name": "New York Sour",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/new-york-sour/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Rye Whiskey or Bourbon",
+        "source": "60 ml Rye Whiskey or Bourbon",
+        "generic_type": "bourbon_or_rye",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Simple syrup",
+        "source": "22.5 ml Simple syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh lemon juice",
+        "source": "30 ml Fresh lemon juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few Drops of Egg White",
+        "source": "Few Drops of Egg White",
+        "generic_type": "egg_white",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Red wine (Shiraz or Malbech)",
+        "source": "15 ml Red wine (Shiraz or Malbech)",
+        "generic_type": "red_wine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into the shaker. Shake vigorously with ice.",
+      "Strain into a chilled rocks glass filled with ice. Float the wine on top."
+    ],
+    "garnish": [
+      "Garnish with lemon or orange zest with cherry."
+    ]
+  },
+  {
+    "slug": "old-cuban",
+    "name": "Old Cuban",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/old-cuban/",
+    "ingredients": [
+      {
+        "amount": 6,
+        "unit": "ea",
+        "text": "/8 pcs Mint Leaves",
+        "source": "6/8 pcs Mint Leaves",
+        "generic_type": "mint",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Aged Rum",
+        "source": "45 ml Aged Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "22.5 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "30 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Angostura Bitters",
+        "source": "2 Dashes Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      },
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Brut Champagne or Prosecco",
+        "source": "60 ml Brut Champagne or Prosecco",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker except the wine, shake well with ice, strain into chilled elegant cocktail glass.",
+      "Top up with the sparkling wine."
+    ],
+    "garnish": [
+      "Garnish with mint springs."
+    ]
+  },
+  {
+    "slug": "old-fashioned",
+    "name": "Old Fashioned",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/old-fashioned/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Bourbon or Rye Whiskey",
+        "source": "45 ml Bourbon or Rye Whiskey",
+        "generic_type": "bourbon_or_rye",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Sugar Cube",
+        "source": "1 Sugar Cube",
+        "generic_type": "sugar",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "Few Dashes Angostura Bitters",
+        "source": "Few Dashes Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "Few Dashes Plain Water",
+        "source": "Few Dashes Plain Water",
+        "generic_type": "water",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Place sugar cube in old fashioned glass and saturate with bitter, add few dashes of plain water. Muddle until dissolved. Fill the glass with ice cubes and add whiskey.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "Garnish with orange slice or zest, and a cocktail cherry."
+    ]
+  },
+  {
+    "slug": "paloma",
+    "name": "Paloma",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/paloma/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "100% Agave Tequila",
+        "source": "50 ml 100% Agave Tequila",
+        "generic_type": "tequila",
+        "optional": false
+      },
+      {
+        "amount": 0.17,
+        "unit": "oz",
+        "text": "Fresh lime",
+        "source": "5 ml Fresh lime",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "A pinch of Salt",
+        "source": "A pinch of Salt",
+        "generic_type": "salt",
+        "optional": false
+      },
+      {
+        "amount": 3.38,
+        "unit": "oz",
+        "text": "Pink Grapefruit Soda",
+        "source": "100 ml Pink Grapefruit Soda",
+        "generic_type": "grapefruit_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Poor the tequila into a highball glass, squeeze the lime juice.",
+      "Add ice and salt, fill up pink grapefruit soda.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "Garnish with a slice of lime."
+    ]
+  },
+  {
+    "slug": "paper-plane",
+    "name": "Paper Plane",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/paper-plane/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Bourbon Whiskey",
+        "source": "30 ml Bourbon Whiskey",
+        "generic_type": "bourbon",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Amaro Nonino",
+        "source": "30 ml Amaro Nonino",
+        "generic_type": "amaro",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Aperol",
+        "source": "30 ml Aperol",
+        "generic_type": "aperol",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "30 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "paradise",
+    "name": "Paradise",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/paradise/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Apricot Brandy",
+        "source": "20 ml Apricot Brandy",
+        "generic_type": "apricot_brandy",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Orange Juice",
+        "source": "15 ml Fresh Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "penicillin",
+    "name": "Penicillin",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/penicillin/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Blended scotch whisky",
+        "source": "60 ml Blended scotch whisky",
+        "generic_type": "scotch_whisky",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Lagavulin 16y",
+        "source": "7.5 ml Lagavulin 16y",
+        "generic_type": "scotch_whisky",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh lemon juice",
+        "source": "22.5 ml Fresh lemon juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Honey syrup",
+        "source": "22.5 ml Honey syrup",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "ea",
+        "text": "-3 quarter size sliced fresh ginger",
+        "source": "2-3 quarter size sliced fresh ginger",
+        "generic_type": "fresh_ginger",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Muddle fresh ginger in a shaker and add the remaining ingredients except for the Islay single malt whisky.",
+      "Fill the shaker with ice and shake.",
+      "Fine train into a chilled Old Fashioned glass with ice.",
+      "Float the single malt whisky on top."
+    ],
+    "garnish": [
+      "Garnish with candied ginger slices."
+    ]
+  },
+  {
+    "slug": "pina-colada",
+    "name": "Pina Colada",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/pina-colada/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "White Rum",
+        "source": "50 ml White Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Coconut Cream",
+        "source": "30 ml Coconut Cream",
+        "generic_type": "coconut_cream",
+        "optional": false
+      },
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "50 ml Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Blend all the ingredients with ice in a electric blender,",
+      "pour into a large glass and serve with straws.",
+      "Note:",
+      "Historically a few drops of fresh lime juice was added to taste. 4 slices of fresh pineapple can be used instead of juice"
+    ],
+    "garnish": [
+      "Garnish with a slice of pineapple with a cocktail cherry."
+    ]
+  },
+  {
+    "slug": "pisco-punch",
+    "name": "Pisco Punch",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/pisco-punch/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Pisco",
+        "source": "60 ml Pisco",
+        "generic_type": "pisco",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "22.5 ml Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "15 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Dry White Wine",
+        "source": "30 ml Dry White Wine",
+        "generic_type": "white_wine",
+        "optional": false
+      },
+      {
+        "amount": 3,
+        "unit": "ea",
+        "text": "Cloves",
+        "source": "3 pcs Cloves",
+        "generic_type": "clove",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Gentle mash the simple syrup with the cloves, add the remaining ingredients except the wine.",
+      "Shake vigorously and double strain into a large goblet.",
+      "Add the wine on top and gently stir."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "pisco-sour",
+    "name": "Pisco Sour",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/pisco-sour/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Pisco",
+        "source": "60 ml Pisco",
+        "generic_type": "pisco",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "30 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Simple Syrup",
+        "source": "20 ml Simple Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Raw whole Egg White",
+        "source": "1 Raw whole Egg White",
+        "generic_type": "egg_white",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into a shaker with ice.",
+      "Shake and strain into a chilled goblet glass."
+    ],
+    "garnish": [
+      "Few dashes of Amargo bitters on top as an aromatic garnish."
+    ]
+  },
+  {
+    "slug": "planters-punch",
+    "name": "Planters Punch",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/planters-punch/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Jamaican Rum",
+        "source": "45 ml Jamaican Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Lime Juice",
+        "source": "15 ml Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Sugar Cane Juice",
+        "source": "30 ml Sugar Cane Juice",
+        "generic_type": "sugar_cane_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients directly in a small tumbler or a typical terracotta glass.",
+      "NOTE:",
+      "Add dilution up to taste, it can be given by water, ice or fresh juices."
+    ],
+    "garnish": [
+      "Garnish with orange zest."
+    ]
+  },
+  {
+    "slug": "porn-star-martini",
+    "name": "Porn Star Martini",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/porn-star-martini/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Vanilla Vodka",
+        "source": "50 ml Vanilla Vodka",
+        "generic_type": "vanilla_vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Passion Fruit Liqueur",
+        "source": "20 ml Passion Fruit Liqueur",
+        "generic_type": "passion_fruit_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Passion Fruit Puree",
+        "source": "50 ml Passion Fruit Puree",
+        "generic_type": "fruit_puree",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "barspoon",
+        "text": "s Vanilla Sugar",
+        "source": "2 Bar Spoons Vanilla Sugar",
+        "generic_type": "sugar",
+        "optional": false
+      },
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Champagne to serve on the side",
+        "source": "50 ml Champagne to serve on the side",
+        "generic_type": "sparkling_wine",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, double strain into a large chilled cocktail glass.",
+      "Accompany with a shot of champagne."
+    ],
+    "garnish": [
+      "Garnish with passion fruit cup and sugar."
+    ]
+  },
+  {
+    "slug": "porto-flip",
+    "name": "Porto Flip",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/porto-flip/",
+    "ingredients": [
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Brandy",
+        "source": "15 ml Brandy",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Red Tawny Port Wine",
+        "source": "45 ml Red Tawny Port Wine",
+        "generic_type": "port",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Egg Yolk",
+        "source": "10 ml Egg Yolk",
+        "generic_type": "egg_yolk",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Sprinkle with fresh ground nutmeg."
+    ]
+  },
+  {
+    "slug": "rabo-de-galo",
+    "name": "Rabo de Galo",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/rabo-de-galo/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Cachaca",
+        "source": "60 ml Cachaca",
+        "generic_type": "cachaca",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Sweet Vermouth Cinzano Rosso",
+        "source": "20 ml Sweet Vermouth Cinzano Rosso",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Cynar",
+        "source": "15 ml Cynar",
+        "generic_type": "cynar",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "drop",
+        "text": "Angostura (Optional)",
+        "source": "2 Drops Angostura (Optional)",
+        "generic_type": "angostura_aromatic",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Combine all the ingredients into a rocks glass, add ice and stir briefly."
+    ],
+    "garnish": [
+      "Garnish with a orange twist."
+    ]
+  },
+  {
+    "slug": "ramos-fizz",
+    "name": "Ramos Fizz",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/ramos-fizz/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "45 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "15 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "30 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Cream",
+        "source": "60 ml Cream",
+        "generic_type": "cream",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Egg white",
+        "source": "30ml Egg white",
+        "generic_type": "egg_white",
+        "optional": false
+      },
+      {
+        "amount": 3,
+        "unit": "dash",
+        "text": "Orange Flower Water",
+        "source": "3 Dashes Orange Flower Water",
+        "generic_type": "orange_flower_water",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "drop",
+        "text": "Vanilla Extract",
+        "source": "2 Drops Vanilla Extract",
+        "generic_type": "vanilla_extract",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Soda Water",
+        "source": "Soda Water",
+        "generic_type": "club_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients except soda water in a cocktail shaker with ice.",
+      "Shake for two minutes, double strain in a glass, pour the drink back in the shaker and hard shake without ice for one minute.",
+      "Strain into a highball glass, top up with soda.",
+      "NOTE:",
+      "The drink was invented by Henry Ramos in 1888, at his bar Meyer’s Table d’Hôtel Internationale in New Orleans.",
+      "The Ramos Fizz was originally shaken for 12 minutes by a crew of 30 bartenders who passed the shaker from one to another."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "remember-the-maine",
+    "name": "Remember the Maine",
+    "category": null,
+    "url": "https://iba-world.com/iba-cocktail/remember-the-maine/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Rye Whiskey",
+        "source": "60 ml Rye Whiskey",
+        "generic_type": "rye_whiskey",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Sweet Vermouth",
+        "source": "22.5 ml Sweet Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Cherry Brandy Luxardo",
+        "source": "15 ml Cherry Brandy Luxardo",
+        "generic_type": "cherry_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Absinthe",
+        "source": "7.5 ml Absinthe",
+        "generic_type": "absinthe",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour the absinthe into a coupe glass and swirl to completely coat the inside.",
+      "Discard the absinthe and set the glass aside. Add the other ingredients to a mixing glass and fill it 3/4 full with ice. Stir until chilled, then strain into the glass rinsed with the absinthe."
+    ],
+    "garnish": [
+      "Garnish with lemon zest."
+    ]
+  },
+  {
+    "slug": "russian-spring-punch",
+    "name": "Russian Spring Punch",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/russian-spring-punch/",
+    "ingredients": [
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "25 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "25 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Creme de Cassis",
+        "source": "15 ml Creme de Cassis",
+        "generic_type": "creme_de_cassis",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "10 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "Top up with Sparkling Wine",
+        "source": "Top up with Sparkling Wine",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker except the sparkling wine, shake well with ice, strain into chilled tall tumbler glass filled with ice",
+      "and top up with sparkling wine."
+    ],
+    "garnish": [
+      "Garnish with blackberries and optionally a lemon slice as well."
+    ]
+  },
+  {
+    "slug": "rusty-nail",
+    "name": "Rusty Nail",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/rusty-nail/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Scotch Whisky",
+        "source": "45 ml Scotch Whisky",
+        "generic_type": "scotch_whisky",
+        "optional": false
+      },
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Drambuie",
+        "source": "25 ml Drambuie",
+        "generic_type": "drambuie",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients directly into an old fashioned glass filled with ice.",
+      "Stir gently."
+    ],
+    "garnish": [
+      "Garnish with lemon zest."
+    ]
+  },
+  {
+    "slug": "sazerac",
+    "name": "Sazerac",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/sazerac/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "50 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Absinthe",
+        "source": "10 ml Absinthe",
+        "generic_type": "absinthe",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "Sugar Cube",
+        "source": "1 Sugar Cube",
+        "generic_type": "sugar",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Peychaud's Bitters",
+        "source": "2 Dashes Peychaud's Bitters",
+        "generic_type": "peychauds_bitters",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Rinse a chilled old-fashioned glass with the absinthe, add crushed ice and set it aside. Stir the remaining ingredients over ice in a mixing glass.",
+      "Discard the ice and any excess absinthe from the prepared glass, strain the mixed drink into the glass.",
+      "NOTE:",
+      "The original recipe changed after the American Civil War, Rye Whiskey substituted Cognac as it became hard to obtain."
+    ],
+    "garnish": [
+      "Garnish with lemon zest."
+    ]
+  },
+  {
+    "slug": "sea-breeze",
+    "name": "Sea Breeze",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/sea-breeze/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "40 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Cranberry Juice",
+        "source": "120 ml Cranberry Juice",
+        "generic_type": "cranberry_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Grapefruit Juice",
+        "source": "30 ml Grapefruit Juice",
+        "generic_type": "grapefruit_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "garnish": [
+      "Garnish with an orange zest and cherry."
+    ]
+  },
+  {
+    "slug": "sex-on-the-beach",
+    "name": "Sex on the Beach",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/sex-on-the-beach/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "40 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Peach Schnapps",
+        "source": "20 ml Peach Schnapps",
+        "generic_type": "peach_schnapps",
+        "optional": false
+      },
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Fresh Orange Juice",
+        "source": "40 ml Fresh Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Cranberry Juice",
+        "source": "40 ml Cranberry Juice",
+        "generic_type": "cranberry_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "garnish": [
+      "Garnish with half orange slice."
+    ]
+  },
+  {
+    "slug": "sherry-cobbler",
+    "name": "Sherry Cobbler",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/sherry-cobbler/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Amontillado sherry",
+        "source": "45 ml Amontillado sherry",
+        "generic_type": "sherry",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Palo Cortado",
+        "source": "45 ml Palo Cortado",
+        "generic_type": "sherry",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "tsp",
+        "text": "Superfine Sugar (or granulated)",
+        "source": "1 tsp Superfine Sugar (or granulated)",
+        "generic_type": "sugar",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "/2 Orange Wheel",
+        "source": "1/2 Orange Wheel",
+        "generic_type": "garnish_fruit",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "/2 Lemon Wheel",
+        "source": "1/2 Lemon Wheel",
+        "generic_type": "garnish_fruit",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Combine sherry, sugar and 2 quarter wheels each of orange and lemon in a shaker with ice, shake briskly, strain into a Julep cocktail cup filled with crushed ice."
+    ],
+    "garnish": [
+      "Garnish with fresh berries, ¼ wheel each orange and lemon. Serve with straws."
+    ]
+  },
+  {
+    "slug": "sidecar",
+    "name": "Sidecar",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/sidecar/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "50 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Triple Sec",
+        "source": "20 ml Triple Sec",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "20 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "singapore-sling",
+    "name": "Singapore Sling",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/singapore-sling/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Cherry Sangue Morlacco",
+        "source": "15 ml Cherry Sangue Morlacco",
+        "generic_type": "cherry_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Cointreau",
+        "source": "7.5 ml Cointreau",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "DOM Bénédictine",
+        "source": "7.5 ml DOM Bénédictine",
+        "generic_type": "benedictine",
+        "optional": false
+      },
+      {
+        "amount": 4.06,
+        "unit": "oz",
+        "text": "Fresh Pineapple Juice",
+        "source": "120 ml Fresh Pineapple Juice",
+        "generic_type": "pineapple_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Grenadine Syrup",
+        "source": "10 ml Grenadine Syrup",
+        "generic_type": "grenadine",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "A dash of Angostura bitters",
+        "source": "A dash of Angostura bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake well.",
+      "Strain into Hurricane glass."
+    ],
+    "garnish": [
+      "Garnish with pineapple and maraschino cherry."
+    ]
+  },
+  {
+    "slug": "south-side",
+    "name": "South Side",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/south-side/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "London dry Gin",
+        "source": "60 ml London dry Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "30 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Simple syrup",
+        "source": "15 ml Simple syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 5,
+        "unit": "ea",
+        "text": "/6 Mint leaves",
+        "source": "5/6 Mint leaves",
+        "generic_type": "mint",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few drops Egg white (Optional)",
+        "source": "Few drops Egg white (Optional)",
+        "generic_type": "egg_white",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice, double-strain into chilled cocktail glass.",
+      "Note:",
+      "If egg white is used shake vigorously."
+    ],
+    "garnish": [
+      "Garnish with mint springs."
+    ]
+  },
+  {
+    "slug": "spicy-fifty",
+    "name": "Spicy Fifty",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/spicy-fifty/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Vodka Vanilla",
+        "source": "50 ml Vodka Vanilla",
+        "generic_type": "vanilla_vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Elderflower Cordial",
+        "source": "15 ml Elderflower Cordial",
+        "generic_type": "elderflower_cordial",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.34,
+        "unit": "oz",
+        "text": "Monin Honey Syrup",
+        "source": "10 ml Monin Honey Syrup",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "ea",
+        "text": "thin Slices Red Chili Pepper",
+        "source": "2 thin Slices Red Chili Pepper",
+        "generic_type": "hot_chili_pepper",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice, double-strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with a red chili pepper."
+    ]
+  },
+  {
+    "slug": "spritz",
+    "name": "Spritz",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/spritz/",
+    "ingredients": [
+      {
+        "amount": 3.04,
+        "unit": "oz",
+        "text": "Prosecco",
+        "source": "90 ml Prosecco",
+        "generic_type": "sparkling_wine",
+        "optional": false
+      },
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Aperol",
+        "source": "60 ml Aperol",
+        "generic_type": "aperol",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "Splash of Soda water",
+        "source": "Splash of Soda water",
+        "generic_type": "club_soda",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Build all ingredients into a wine glass filled with ice.",
+      "Stir gently.",
+      "NOTE:",
+      "There are other versions of the Spritz that use Campari, Cynar or Select instead of Aperol."
+    ],
+    "garnish": [
+      "Garnish with a slice of orange."
+    ]
+  },
+  {
+    "slug": "stinger",
+    "name": "Stinger",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/stinger/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "50 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "White Crème de Menthe",
+        "source": "20 ml White Crème de Menthe",
+        "generic_type": "creme_de_menthe",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled martini cocktail glass."
+    ],
+    "garnish": [
+      "Optional mint leave."
+    ]
+  },
+  {
+    "slug": "suffering-bastard",
+    "name": "Suffering Bastard",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/suffering-bastard/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Cognac or Brandy",
+        "source": "30 ml Cognac or Brandy",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "30 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Angostura Bitters",
+        "source": "2 Dashes Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "top",
+        "text": "Top up Ginger beer",
+        "source": "Top up Ginger beer",
+        "generic_type": "ginger_beer",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker except the ginger beer, shake well with ice.",
+      "Pour unstrained into a Collins glass or in the original.",
+      "S. Bastard mug and top up with ginger beer."
+    ],
+    "garnish": [
+      "Garnish with mint spring and optionally an orange slice as well."
+    ]
+  },
+  {
+    "slug": "tequila-sunrise",
+    "name": "Tequila Sunrise",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/tequila-sunrise/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Tequila",
+        "source": "45 ml Tequila",
+        "generic_type": "tequila",
+        "optional": false
+      },
+      {
+        "amount": 3.04,
+        "unit": "oz",
+        "text": "Fresh Orange Juice",
+        "source": "90 ml Fresh Orange Juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Grenadine Syrup",
+        "source": "15 ml Grenadine Syrup",
+        "generic_type": "grenadine",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour tequila and orange juice directly into highball glass filled with ice cubes.",
+      "Add the grenadine syrup to create chromatic effect (sunrise), do not stir."
+    ],
+    "garnish": [
+      "Garnish with half orange slice or an orange zest."
+    ]
+  },
+  {
+    "slug": "three-dots-and-a-dash",
+    "name": "Three Dots and a Dash",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/three-dots-and-a-dash/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Rhum Martinique Agricole",
+        "source": "45 ml Rhum Martinique Agricole",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Blended Aged Rum",
+        "source": "15 ml Blended Aged Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Falernum",
+        "source": "7.5 ml Falernum",
+        "generic_type": "falernum",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Allspice Saint Elizabeth15 ml Fresh Lime Juice",
+        "source": "7.5 ml Allspice Saint Elizabeth15 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Fresh Orange juice",
+        "source": "15 ml Fresh Orange juice",
+        "generic_type": "orange_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Honey Syrup",
+        "source": "15 ml Honey Syrup",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Angostura Bitters",
+        "source": "2 Dashes Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients in a Blender with 12 ounces of crushed ice, flash blend, pour the drink into a footed copo glass.",
+      "Fill the glass with more crushed ice."
+    ],
+    "garnish": [
+      "Garnish with three cherries and a rectangular chunk of pineapple."
+    ]
+  },
+  {
+    "slug": "tipperary",
+    "name": "Tipperary",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/tipperary/",
+    "ingredients": [
+      {
+        "amount": 1.69,
+        "unit": "oz",
+        "text": "Irish Whiskey",
+        "source": "50 ml Irish Whiskey",
+        "generic_type": "irish_whiskey",
+        "optional": false
+      },
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Sweet Red Vermouth",
+        "source": "25 ml Sweet Red Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Green Chartreuse",
+        "source": "15 ml Green Chartreuse",
+        "generic_type": "green_chartreuse",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Angostura Bitters",
+        "source": "2 Dashes Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled martini cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with a slice of orange."
+    ]
+  },
+  {
+    "slug": "tommys-margarita",
+    "name": "Tommy's Margarita",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/tommys-margarita/",
+    "ingredients": [
+      {
+        "amount": 2.03,
+        "unit": "oz",
+        "text": "Tequila 100% agave",
+        "source": "60 ml Tequila 100% agave",
+        "generic_type": "tequila",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Fresh Lime Juice",
+        "source": "30 ml Fresh Lime Juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Agave Nectar",
+        "source": "30 ml Agave Nectar",
+        "generic_type": "agave_nectar",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice, strain into chilled rocks glass filled with ice."
+    ],
+    "garnish": [
+      "Garnish with a lime slice."
+    ]
+  },
+  {
+    "slug": "trinidad-sour",
+    "name": "Trinidad Sour",
+    "category": "new-era",
+    "url": "https://iba-world.com/iba-cocktail/trinidad-sour/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Angostura Bitters",
+        "source": "45 ml Angostura Bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Orgeat Syrup",
+        "source": "30 ml Orgeat Syrup",
+        "generic_type": "orgeat",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "22.5 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Rye Whiskey",
+        "source": "15 ml Rye Whiskey",
+        "generic_type": "rye_whiskey",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice.",
+      "Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "tuxedo",
+    "name": "Tuxedo",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/tuxedo/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Old Tom Gin",
+        "source": "30 ml Old Tom Gin",
+        "generic_type": "old_tom_gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Dry Vermouth",
+        "source": "30 ml Dry Vermouth",
+        "generic_type": "dry_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "/2 Bar Spoon Maraschino Luxardo",
+        "source": "1/2 Bar Spoon Maraschino Luxardo",
+        "generic_type": "maraschino_liqueur",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "ea",
+        "text": "/4 Bar Spoon of Absinthe",
+        "source": "1/4 Bar Spoon of Absinthe",
+        "generic_type": "absinthe",
+        "optional": false
+      },
+      {
+        "amount": 3,
+        "unit": "dash",
+        "text": "Orange Bitters",
+        "source": "3 Dashes Orange Bitters",
+        "generic_type": "angostura_orange",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled martini cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with cherry and lemon zest."
+    ]
+  },
+  {
+    "slug": "ve-n-to",
+    "name": "Ve.N.To",
+    "category": null,
+    "url": "https://iba-world.com/iba-cocktail/ve-n-to/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "White Smooth Grappa",
+        "source": "45 ml White Smooth Grappa",
+        "generic_type": "grappa",
+        "optional": false
+      },
+      {
+        "amount": 0.76,
+        "unit": "oz",
+        "text": "Fresh lemon Juice",
+        "source": "22.5 ml Fresh lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Honey mix (replace water with chamomile)*",
+        "source": "15 ml Honey mix (replace water with chamomile)*",
+        "generic_type": "honey",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Chamomile cordial",
+        "source": "15 ml Chamomile cordial",
+        "generic_type": "chamomile_cordial",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few Drops of Egg White (Optional)",
+        "source": "Few Drops of Egg White (Optional)",
+        "generic_type": "egg_white",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Pour all ingredients into the shaker. Shake vigorously with ice.",
+      "Strain into a chilled small tumbler glass filled with ice.",
+      "NOTE:",
+      "*If desired water can be replaced by chamomile infusion in the honey mix."
+    ],
+    "garnish": [
+      "Garnish with lemon zest and white grapes."
+    ]
+  },
+  {
+    "slug": "vesper",
+    "name": "Vesper",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/vesper/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "45 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Vodka",
+        "source": "15 ml Vodka",
+        "generic_type": "vodka",
+        "optional": false
+      },
+      {
+        "amount": 0.25,
+        "unit": "oz",
+        "text": "Lillet Blanc",
+        "source": "7.5 ml Lillet Blanc",
+        "generic_type": "lillet_blanc",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with lemon zest."
+    ]
+  },
+  {
+    "slug": "vieux-carre",
+    "name": "Vieux Carré",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/vieux-carre/",
+    "ingredients": [
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Rye Whiskey",
+        "source": "30 ml Rye Whiskey",
+        "generic_type": "rye_whiskey",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Cognac",
+        "source": "30 ml Cognac",
+        "generic_type": "cognac_or_brandy",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Sweet Vermouth",
+        "source": "30 ml Sweet Vermouth",
+        "generic_type": "sweet_vermouth",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "barspoon",
+        "text": "Bénédictine",
+        "source": "1 Bar Spoon Bénédictine",
+        "generic_type": "benedictine",
+        "optional": false
+      },
+      {
+        "amount": 2,
+        "unit": "dash",
+        "text": "Peychaud's Bitters",
+        "source": "2 Dashes Peychaud's Bitters",
+        "generic_type": "peychauds_bitters",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "Garnish with orange zest and maraschino cherry."
+    ]
+  },
+  {
+    "slug": "whiskey-sour",
+    "name": "Whiskey Sour",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/whiskey-sour/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Bourbon Whiskey",
+        "source": "45 ml Bourbon Whiskey",
+        "generic_type": "bourbon",
+        "optional": false
+      },
+      {
+        "amount": 0.85,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "25 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Sugar Syrup",
+        "source": "20 ml Sugar Syrup",
+        "generic_type": "simple_syrup",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "drop",
+        "text": "Few Drops of Egg White (Optional)",
+        "source": "Few Drops of Egg White (Optional)",
+        "generic_type": "egg_white",
+        "optional": true
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker filled with ice. Shake well.",
+      "Strain into cobbler glass. If served \"On the rocks\", strain ingredients",
+      "into old fashioned glass filled with ice.",
+      "NOTE:",
+      "If egg white is used shake little harder to release and incorporate the foam from the egg white."
+    ],
+    "garnish": [
+      "Garnish with half orange slice and maraschino cherry, optionally use orange zest."
+    ]
+  },
+  {
+    "slug": "white-lady",
+    "name": "White Lady",
+    "category": "the-unforgettables",
+    "url": "https://iba-world.com/iba-cocktail/white-lady/",
+    "ingredients": [
+      {
+        "amount": 1.35,
+        "unit": "oz",
+        "text": "Gin",
+        "source": "40 ml Gin",
+        "generic_type": "gin",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Triple Sec",
+        "source": "30 ml Triple Sec",
+        "generic_type": "triple_sec",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh Lemon Juice",
+        "source": "20 ml Fresh Lemon Juice",
+        "generic_type": "lemon_juice",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "garnish": [
+      "N/A"
+    ]
+  },
+  {
+    "slug": "zombie",
+    "name": "Zombie",
+    "category": "contemporary-classics",
+    "url": "https://iba-world.com/iba-cocktail/zombie/",
+    "ingredients": [
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Jamaican dark rum",
+        "source": "45 ml Jamaican dark rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.52,
+        "unit": "oz",
+        "text": "Gold Puerto Rican rum",
+        "source": "45 ml Gold Puerto Rican rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 1.01,
+        "unit": "oz",
+        "text": "Demerara Rum",
+        "source": "30 ml Demerara Rum",
+        "generic_type": "rum",
+        "optional": false
+      },
+      {
+        "amount": 0.68,
+        "unit": "oz",
+        "text": "Fresh lime juice",
+        "source": "20 ml Fresh lime juice",
+        "generic_type": "lime_juice",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Falernum",
+        "source": "15 ml Falernum",
+        "generic_type": "falernum",
+        "optional": false
+      },
+      {
+        "amount": 0.51,
+        "unit": "oz",
+        "text": "Donn’s Mix*",
+        "source": "15 ml Donn’s Mix*",
+        "generic_type": "donns_mix",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "tsp",
+        "text": "Grenadine syrup",
+        "source": "1 tsp Grenadine syrup",
+        "generic_type": "grenadine",
+        "optional": false
+      },
+      {
+        "amount": 1,
+        "unit": "dash",
+        "text": "Angostura bitters",
+        "source": "1 dash Angostura bitters",
+        "generic_type": "angostura_aromatic",
+        "optional": false
+      },
+      {
+        "amount": 6,
+        "unit": "drop",
+        "text": "Pernod",
+        "source": "6 drops Pernod",
+        "generic_type": "absinthe",
+        "optional": false
+      }
+    ],
+    "method": [
+      "Add all ingredients into an electric blender with 170 grams of cracked ice.",
+      "With pulse bottom blend for a few seconds. Serve in a tall tumbler glass.",
+      "Note:",
+      "*Donn’s Mix: 2 parts of fresh yellow grapefruit and 1 part of cinnamon syrup"
+    ],
+    "garnish": [
+      "Garnish with mint leaves."
+    ]
+  }
+]
