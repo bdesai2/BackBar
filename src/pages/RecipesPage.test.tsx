@@ -43,12 +43,17 @@ describe('RecipesPage preferences', () => {
     expect(mocks.update).toHaveBeenCalledWith({ no_egg: true })
   })
 
-  it('saves the unit choice and shows amounts in ml', () => {
+  it('shows amounts in the unit chosen in Settings; the page has no Units filter', () => {
     mocks.prefs = { no_egg: true, no_dairy: true, units: 'ml' }
     render(<MemoryRouter><RecipesPage /></MemoryRouter>)
     expect(screen.getAllByText(/45 ml/).length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole('button', { name: 'oz' }))
-    expect(mocks.update).toHaveBeenCalledWith({ units: 'oz' })
+    expect(screen.queryByText('Units')).not.toBeInTheDocument()
+  })
+  it('filters by strength', () => {
+    mocks.prefs = { no_egg: false, no_dairy: false, units: 'oz' }
+    render(<MemoryRouter><RecipesPage /></MemoryRouter>)
+    fireEvent.click(screen.getByRole('button', { name: 'Non-alcoholic' }))
+    expect(screen.queryByText('Negroni')).not.toBeInTheDocument()
   })
 })
 

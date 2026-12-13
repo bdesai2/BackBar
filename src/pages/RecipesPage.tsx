@@ -5,6 +5,7 @@ import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
 import { usePrefs } from '../hooks/usePrefs'
 import { COLORS, FLAVORS, countriesIn, flavorLabel } from '../lib/recipeTags'
+import { STRENGTHS } from '../lib/nutrition'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
@@ -181,20 +182,27 @@ export function RecipesPage() {
               </div>
             </div>
 
-            {/* Units */}
+            {/* Strength */}
             <div>
-              <p className="font-bold mb-3">Units</p>
-              <div className="flex gap-2">
-                {(['oz', 'ml'] as const).map((u) => (
+              <p className="font-bold mb-3">Strength</p>
+              <div className="flex flex-wrap gap-2">
+                {STRENGTHS.map((strength) => (
                   <button
-                    key={u}
-                    aria-pressed={prefs.units === u}
-                    onClick={() => updatePrefs({ units: u })}
+                    key={strength}
+                    aria-pressed={filters.strengths.includes(strength)}
+                    onClick={() =>
+                      setFilters((f) => ({
+                        ...f,
+                        strengths: f.strengths.includes(strength)
+                          ? f.strengths.filter((x) => x !== strength)
+                          : [...f.strengths, strength],
+                      }))
+                    }
                     className={`px-3 py-1 rounded text-sm transition-colors ${
-                      prefs.units === u ? 'neon-chip-on' : 'neon-chip'
+                      filters.strengths.includes(strength) ? 'neon-chip-on' : 'neon-chip'
                     }`}
                   >
-                    {u}
+                    {strength}
                   </button>
                 ))}
               </div>
@@ -303,6 +311,7 @@ export function RecipesPage() {
                   kind: ['classic', 'twist', 'custom', 'mocktail'],
                   status: ['canMake', 'oneAway', 'impossible'],
                   search: '',
+                  strengths: [],
                   flavors: [],
                   colors: [],
                   countries: [],

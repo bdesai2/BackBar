@@ -60,6 +60,9 @@ function ounces(ing: IngredientAmount): number {
 
 export type StrengthLabel = 'Non-alcoholic' | 'Light' | 'Medium' | 'Strong'
 
+/** In filter-chip order, mildest first. */
+export const STRENGTHS: readonly StrengthLabel[] = ['Non-alcoholic', 'Light', 'Medium', 'Strong']
+
 export interface DrinkStats {
   abv: number
   strength: StrengthLabel

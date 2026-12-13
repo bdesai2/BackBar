@@ -29,6 +29,24 @@ describe('useRecipeFilters diet prefs', () => {
   })
 })
 
+describe('useRecipeFilters strength', () => {
+  const ing = (generic_type: string, amount: number) => ({ generic_type, amount, unit: 'oz', optional: false })
+  const drinks = [
+    { ...mk('Martini', []), ingredients: [ing('gin', 2.5), ing('dry_vermouth', 0.5)] },
+    { ...mk('Mimosa', []), ingredients: [ing('orange_juice', 2), ing('sparkling_wine', 2)] },
+    { ...mk('Virgin', []), ingredients: [ing('cranberry_juice', 3)] },
+  ] as unknown as RecipeWithIngredients[]
+
+  it('shows only the selected strengths', () => {
+    const r = renderHook(() => useRecipeFilters(drinks, none, none))
+    expect(r.result.current.filtered).toHaveLength(3)
+    act(() => r.result.current.setFilters((f) => ({ ...f, strengths: ['Strong'] })))
+    expect(r.result.current.filtered.map((x) => x.name)).toEqual(['Martini'])
+    act(() => r.result.current.setFilters((f) => ({ ...f, strengths: ['Light', 'Non-alcoholic'] })))
+    expect(r.result.current.filtered.map((x) => x.name)).toEqual(['Mimosa', 'Virgin'])
+  })
+})
+
 describe('useRecipeFilters flavor, colour and country', () => {
   const tagged = [
     { ...mk('Negroni', ['gin']), flavors: ['bitter'], color: 'red', origin_country: 'Italy' },
