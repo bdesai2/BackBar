@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ShoppingPage } from './ShoppingPage'
 
@@ -23,7 +23,17 @@ describe('ShoppingPage', () => {
     go()
     expect(screen.getByRole('heading', { name: 'Sweet vermouth' })).toBeInTheDocument()
     expect(screen.getByText(/Unlocks/)).toHaveTextContent('Unlocks 2 drinks right away')
-    expect(screen.getByText('Negroni, Americano')).toBeInTheDocument()
+    const cards = within(screen.getByTestId('unlock-cards'))
+    expect(cards.getByRole('button', { name: 'Open Negroni' })).toBeInTheDocument()
+    expect(cards.getByRole('button', { name: 'Open Americano' })).toBeInTheDocument()
+  })
+  it('shows mini cards for drinks that get closer, with what they still need, and opens the recipe on click', () => {
+    mocks.state = { ...mocks.state, ownedProducts: [prod('gin')], recipes: [rec('n', 'Negroni', ['gin', 'campari', 'sweet_vermouth'])] }
+    go()
+    const sections = screen.getAllByTestId('closer-cards')
+    expect(within(sections[0]).getByText(/Still needs (Campari|Sweet vermouth)/)).toBeInTheDocument()
+    fireEvent.click(within(sections[0]).getByRole('button', { name: 'Open Negroni' }))
+    expect(screen.getByRole('heading', { name: 'Negroni', level: 2 })).toBeInTheDocument()
   })
   it('asks you to add bottles when the bar is empty', () => {
     mocks.state = { ...mocks.state, ownedProducts: [] }

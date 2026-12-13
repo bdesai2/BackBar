@@ -101,6 +101,9 @@
     background: rgb(255 255 255 / 0.06);
     border: 1px solid rgb(var(--neon-rgb) / 0.3);
   }
+  /* Native dropdown lists ignore the glass background, so give them a dark one or the options are white on white. */
+  select.input { color-scheme: dark; }
+  select.input option { background-color: #0a0e24; color: #fff; }
   .input:focus {
     border-color: rgb(var(--neon-rgb));
     box-shadow: 0 0 10px rgb(var(--neon-rgb) / 0.5);

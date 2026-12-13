@@ -1,14 +1,14 @@
 # Google OAuth Setup Guide
 
 ## Overview
-The Home Bar app now supports Google Sign-In. This guide walks you through the setup process.
+The Neon Bar app now supports Google Sign-In. This guide walks you through the setup process.
 
 ## Step 1: Create a Google Cloud Project
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com)
 2. Click the project dropdown at the top
 3. Click **NEW PROJECT**
-4. Name: `Home Bar` (or your preference)
+4. Name: `Neon Bar` (or your preference)
 5. Click **CREATE**
 6. Wait for the project to be created, then select it
 
@@ -26,7 +26,7 @@ The Home Bar app now supports Google Sign-In. This guide walks you through the s
    - Choose **External** as User Type
    - Click **CREATE**
    - Fill in:
-     - **App name**: Home Bar
+     - **App name**: Neon Bar
      - **User support email**: Your email
      - **Developer contact**: Your email
    - Click **SAVE AND CONTINUE**
@@ -35,7 +35,7 @@ The Home Bar app now supports Google Sign-In. This guide walks you through the s
 
 4. Click **+ CREATE CREDENTIALS** → **OAuth client ID** again
 5. Choose **Web application**
-6. Name: `Home Bar Web Client`
+6. Name: `Neon Bar Web Client`
 7. Add **Authorized redirect URIs**:
    - `http://localhost:5173/auth/callback` (for local development)
    - `https://your-project-id.supabase.co/auth/v1/callback` (replace with your actual Supabase project ID)

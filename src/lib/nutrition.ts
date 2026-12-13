@@ -42,6 +42,9 @@ const UNIT_OZ: Record<string, number> = { dash: 0.03, drop: 0.002, barspoon: 0.1
 const BATCH_SERVING_OZ = 6
 const TOP_OZ = 2
 
+/** True for any ingredient type that contains alcohol (spirits, liqueurs, wine, beer, bitters...). */
+export const isAlcoholic = (genericType: string): boolean => (ABV[genericType] ?? 0) > 0
+
 export interface IngredientAmount {
   generic_type: string
   amount: number | null
