@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { renderHook } from '@testing-library/react'
+import { renderHook, act } from '@testing-library/react'
 import { useRecipeFilters } from './useRecipeFilters'
 import type { RecipeWithIngredients } from '../lib/matching'
 
@@ -26,5 +26,43 @@ describe('useRecipeFilters diet prefs', () => {
     const { result } = renderHook(() => useRecipeFilters(recipes, none, none, { no_egg: false, no_dairy: false }))
     expect(result.current.filtered).toHaveLength(3)
     expect(result.current.hiddenByPrefs).toBe(0)
+  })
+})
+
+describe('useRecipeFilters strength', () => {
+  const ing = (generic_type: string, amount: number) => ({ generic_type, amount, unit: 'oz', optional: false })
+  const drinks = [
+    { ...mk('Martini', []), ingredients: [ing('gin', 2.5), ing('dry_vermouth', 0.5)] },
+    { ...mk('Mimosa', []), ingredients: [ing('orange_juice', 2), ing('sparkling_wine', 2)] },
+    { ...mk('Virgin', []), ingredients: [ing('cranberry_juice', 3)] },
+  ] as unknown as RecipeWithIngredients[]
+
+  it('shows only the selected strengths', () => {
+    const r = renderHook(() => useRecipeFilters(drinks, none, none))
+    expect(r.result.current.filtered).toHaveLength(3)
+    act(() => r.result.current.setFilters((f) => ({ ...f, strengths: ['Strong'] })))
+    expect(r.result.current.filtered.map((x) => x.name)).toEqual(['Martini'])
+    act(() => r.result.current.setFilters((f) => ({ ...f, strengths: ['Light', 'Non-alcoholic'] })))
+    expect(r.result.current.filtered.map((x) => x.name)).toEqual(['Mimosa', 'Virgin'])
+  })
+})
+
+describe('useRecipeFilters flavor, colour and country', () => {
+  const tagged = [
+    { ...mk('Negroni', ['gin']), flavors: ['bitter'], color: 'red', origin_country: 'Italy' },
+    { ...mk('Mojito', ['rum']), flavors: ['herbal', 'citrus'], color: 'green', origin_country: 'Cuba' },
+    { ...mk('Daiquiri', ['rum']), flavors: ['citrus'], color: 'clear', origin_country: 'Cuba' },
+  ] as unknown as RecipeWithIngredients[]
+  const names = (r: { result: { current: { filtered: RecipeWithIngredients[] } } }) => r.result.current.filtered.map((x) => x.name)
+
+  it('narrows by flavor, colour and country together', () => {
+    const r = renderHook(() => useRecipeFilters(tagged, none, none))
+    expect(names(r)).toHaveLength(3)
+    act(() => r.result.current.setFilters((f) => ({ ...f, countries: ['Cuba'] })))
+    expect(names(r)).toEqual(['Mojito', 'Daiquiri'])
+    act(() => r.result.current.setFilters((f) => ({ ...f, flavors: ['herbal'] })))
+    expect(names(r)).toEqual(['Mojito'])
+    act(() => r.result.current.setFilters((f) => ({ ...f, colors: ['clear'] })))
+    expect(names(r)).toEqual([])
   })
 })

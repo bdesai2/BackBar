@@ -29,6 +29,7 @@ const KEYWORDS: Record<string, string[]> = {
   triple_sec: ['orange', 'curacao', 'liqueur', 'cointreau'], grand_marnier: ['orange', 'curacao'],
   sparkling_wine: ['champagne', 'prosecco', 'cava', 'bubbly'], dry_vermouth: ['white'], sweet_vermouth: ['red', 'rosso'],
   coffee_liqueur: ['kahlua', 'coffee'], club_soda: ['seltzer', 'sparkling', 'water'], tonic_water: ['tonic'],
+  rhum_agricole: ['rum', 'rhum', 'agricole'], suze: ['gentian'], chocolate_bitters: ['cacao', 'chocolate'],
   cachaca: ['cachaça'], agave_nectar: ['agave', 'syrup'], simple_syrup: ['sugar'], hot_apple_cider: ['cider'], tea: ['tea'],
 }
 

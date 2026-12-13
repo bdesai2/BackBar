@@ -78,7 +78,7 @@ export interface Database {
           created_at: string
           user_id: string | null
           name: string
-          kind: 'classic' | 'twist' | 'custom' | 'mocktail'
+          kind: 'classic' | 'modern' | 'twist' | 'custom' | 'mocktail'
           spec_hash: string | null
           specs: Json
           glass: string
@@ -89,13 +89,16 @@ export interface Database {
           rating: number | null
           image_path: string | null
           source: string | null
+          flavors: string[]
+          color: string | null
+          origin_country: string | null
         }
         Insert: {
           id?: string
           created_at?: string
           user_id?: string | null
           name: string
-          kind: 'classic' | 'twist' | 'custom' | 'mocktail'
+          kind: 'classic' | 'modern' | 'twist' | 'custom' | 'mocktail'
           spec_hash?: string | null
           specs: Json
           glass: string
@@ -106,13 +109,16 @@ export interface Database {
           rating?: number | null
           image_path?: string | null
           source?: string | null
+          flavors?: string[]
+          color?: string | null
+          origin_country?: string | null
         }
         Update: {
           id?: string
           created_at?: string
           user_id?: string | null
           name?: string
-          kind?: 'classic' | 'twist' | 'custom' | 'mocktail'
+          kind?: 'classic' | 'modern' | 'twist' | 'custom' | 'mocktail'
           spec_hash?: string | null
           specs?: Json
           glass?: string
@@ -123,6 +129,9 @@ export interface Database {
           rating?: number | null
           image_path?: string | null
           source?: string | null
+          flavors?: string[]
+          color?: string | null
+          origin_country?: string | null
         }
         Relationships: []
       }
