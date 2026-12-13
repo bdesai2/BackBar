@@ -24,6 +24,13 @@ describe('drinkStats', () => {
   it('ignores optional ingredients', () => {
     expect(drinkStats([i('gin', 2), { ...i('cream', 2), optional: true }])!.calories).toBe(drinkStats([i('gin', 2)])!.calories)
   })
+  it('counts a bottle of wine, and gives calories for one glass of a batch', () => {
+    const mulled = drinkStats([i('red_wine', 1, 'bottle'), i('agave_nectar', 3, 'tbsp'), { generic_type: 'clove', amount: 5, unit: 'ea' }])!
+    expect(mulled.strength).toBe('Medium')
+    expect(mulled.abv).toBeGreaterThan(9)
+    expect(mulled.calories).toBeGreaterThan(100)
+    expect(mulled.calories).toBeLessThan(250)
+  })
   it('labels by strength band', () => {
     expect([0, 5, 12, 25].map(strengthLabel)).toEqual(['Non-alcoholic', 'Light', 'Medium', 'Strong'])
   })

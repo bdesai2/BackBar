@@ -37,7 +37,9 @@ const CATEGORY = new Map(GENERIC_PRODUCTS.map(([type, , category]) => [type, cat
 
 /** How much liquid one counted piece adds, in oz (0 for garnishes and herbs). */
 const EA_OZ: Record<string, number> = { egg_white: 1, egg_yolk: 0.6, espresso: 1, sugar: 0.167 }
-const UNIT_OZ: Record<string, number> = { dash: 0.03, drop: 0.002, barspoon: 0.125, tsp: 0.167, tbsp: 0.5 }
+const UNIT_OZ: Record<string, number> = { dash: 0.03, drop: 0.002, barspoon: 0.125, tsp: 0.167, tbsp: 0.5, bottle: 25.36 }
+/** Recipes made from a whole bottle (mulled wine) are batches; calories are given for one glass of this size. */
+const BATCH_SERVING_OZ = 6
 const TOP_OZ = 2
 
 export interface IngredientAmount {
@@ -81,8 +83,10 @@ export function drinkStats(ingredients: IngredientAmount[]): DrinkStats | null {
   let volume = 0
   let alcoholOz = 0
   let kcal = 0
+  let batch = false
   for (const ing of ingredients) {
     if (ing.optional) continue
+    if (ing.unit === 'bottle') batch = true
     const oz = ounces(ing)
     if (oz <= 0) continue
     volume += oz
@@ -91,7 +95,10 @@ export function drinkStats(ingredients: IngredientAmount[]): DrinkStats | null {
     kcal += oz * perOz
   }
   if (volume <= 0) return null
-  const abv = (alcoholOz / (volume * (1 + DILUTION))) * 100
+  // Batches are served warm or from the pot, not shaken over ice, so no ice melt is added.
+  const total = batch ? volume : volume * (1 + DILUTION)
+  const abv = (alcoholOz / total) * 100
   kcal += alcoholOz * ML_PER_OZ * ETHANOL_G_PER_ML * KCAL_PER_G_ETHANOL
+  if (batch) kcal *= BATCH_SERVING_OZ / volume
   return { abv: Math.round(abv), strength: strengthLabel(abv), calories: Math.round(kcal / 5) * 5 }
 }
