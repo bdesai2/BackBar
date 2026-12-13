@@ -70,6 +70,8 @@ const LABELS: Record<string, string> = {
   hot_apple_cider: 'Apple cider',
   scotch_whisky: 'Scotch whisky',
   sparkling_wine: 'Sparkling wine',
+  suze: 'Suze',
+  rhum_agricole: 'Rhum agricole',
 }
 
 /** "bourbon_or_rye" -> "Bourbon or rye" */

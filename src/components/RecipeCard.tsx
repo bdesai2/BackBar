@@ -50,6 +50,9 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owne
         <div>
           <h3 className="text-lg font-bold">{recipe.name}</h3>
           <p className="text-xs text-gray-400 capitalize">{recipe.kind}</p>
+          {recipe.kind === 'modern' && recipe.source && (
+            <p className="text-xs text-gray-400" data-testid="recipe-credit">Created by {recipe.source}</p>
+          )}
           {(flavors.length > 0 || recipe.origin_country) && (
             <div className="mt-2 flex flex-wrap gap-1.5" data-testid="recipe-tags">
               {flavors.map((f) => (

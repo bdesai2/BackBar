@@ -78,7 +78,7 @@ export interface Database {
           created_at: string
           user_id: string | null
           name: string
-          kind: 'classic' | 'twist' | 'custom' | 'mocktail'
+          kind: 'classic' | 'modern' | 'twist' | 'custom' | 'mocktail'
           spec_hash: string | null
           specs: Json
           glass: string
@@ -98,7 +98,7 @@ export interface Database {
           created_at?: string
           user_id?: string | null
           name: string
-          kind: 'classic' | 'twist' | 'custom' | 'mocktail'
+          kind: 'classic' | 'modern' | 'twist' | 'custom' | 'mocktail'
           spec_hash?: string | null
           specs: Json
           glass: string
@@ -118,7 +118,7 @@ export interface Database {
           created_at?: string
           user_id?: string | null
           name?: string
-          kind?: 'classic' | 'twist' | 'custom' | 'mocktail'
+          kind?: 'classic' | 'modern' | 'twist' | 'custom' | 'mocktail'
           spec_hash?: string | null
           specs?: Json
           glass?: string

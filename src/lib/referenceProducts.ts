@@ -34,6 +34,10 @@ export const REFERENCE_PRODUCTS: readonly Ref[] = [
   ["Myers's", 'Original Dark Rum', 'rum', 'spirit', 40], ['Kraken', 'Black Spiced Rum', 'spiced_rum', 'spirit', 47],
   ['Captain Morgan', 'Original Spiced Rum', 'spiced_rum', 'spirit', 35], ['Sailor Jerry', 'Spiced Rum', 'spiced_rum', 'spirit', 46],
   ['Malibu', 'Original Coconut Rum', 'coconut_rum', 'spirit', 21],
+  ['Clément', 'Rhum Agricole Blanc', 'rhum_agricole', 'spirit', 40], ['Rhum JM', 'Blanc', 'rhum_agricole', 'spirit', 50],
+  ['Neisson', 'Blanc', 'rhum_agricole', 'spirit', 52.5],
+  ['Bittermens', 'Xocolatl Mole Bitters', 'chocolate_bitters', 'bitter', 36], ['Fee Brothers', 'Aztec Chocolate Bitters', 'chocolate_bitters', 'bitter', 40],
+  ['Fee Brothers', 'Peach Bitters', 'peach_bitters', 'bitter', 40],
   ['Leblon', 'Cachaça', 'cachaca', 'spirit', 40], ['Ypióca', 'Ouro Cachaça', 'cachaca', 'spirit', 39],
   ['Cachaça 51', 'Cachaça', 'cachaca', 'spirit', 40],
   // tequila & mezcal
@@ -167,6 +171,8 @@ export const GENERIC_PRODUCTS: readonly (readonly [string, string, Category, num
   ['red_wine', 'Red wine', 'wine', 13], ['rose_wine', 'Rosé wine', 'wine', 12.5],
   ['angostura_aromatic', 'Angostura aromatic bitters', 'bitter', 44.7], ['angostura_orange', 'Orange bitters', 'bitter', 28],
   ['peychauds_bitters', "Peychaud's bitters", 'bitter', 35],
+  ['chocolate_bitters', 'Chocolate bitters', 'bitter', 40], ['peach_bitters', 'Peach bitters', 'bitter', 40],
+  ['suze', 'Suze (gentian liqueur)', 'liqueur', 15], ['rhum_agricole', 'Rhum agricole', 'spirit', 50],
   ['grenadine', 'Grenadine', 'syrup', 0], ['orgeat', 'Orgeat', 'syrup', 0], ['falernum', 'Falernum', 'syrup', 0], ['agave_nectar', 'Agave nectar', 'syrup', 0],
   ['raspberry_syrup', 'Raspberry syrup', 'syrup', 0], ['passion_fruit_syrup', 'Passion fruit syrup', 'syrup', 0],
 ]
