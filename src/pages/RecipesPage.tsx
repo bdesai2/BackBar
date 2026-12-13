@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
@@ -91,7 +91,10 @@ export function RecipesPage() {
       <div className="max-w-7xl mx-auto px-4 py-12">
         {/* Title */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">🍸 Recipes</h1>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <h1 className="text-4xl font-bold">🍸 Recipes</h1>
+            <Link to="/create" className="btn btn-primary text-sm">✨ Create a drink</Link>
+          </div>
           <p className="text-gray-400">
             {filtered.length} recipe{filtered.length !== 1 ? 's' : ''} found
             {hiddenByPrefs > 0 && ` · ${hiddenByPrefs} hidden by your egg/dairy preferences`}

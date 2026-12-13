@@ -1,0 +1,99 @@
+import { describe, it, expect } from 'vitest'
+import { checkResult, sanitizeDrink, specHash, missingTypes, stapleTypes, recipeRow, ingredientRows } from './customDrink'
+
+const diet = { no_egg: false, no_dairy: false }
+const drink = (ingredients: unknown[], over: object = {}) => ({
+  name: 'Copper Hour', glass: 'coupe', garnish: 'Lemon twist', steps: ['Shake.', 'Strain.'], note: 'Bright and dry.',
+  flavors: ['citrus'], color: 'yellow', ingredients, ...over,
+})
+const ing = (generic_type: string, amount = 1, unit = 'oz', optional = false) => ({ generic_type, amount, unit, optional })
+
+describe('sanitizeDrink', () => {
+  it('accepts a well-formed drink', () => {
+    const d = sanitizeDrink(drink([ing('gin', 2), ing('lemon_juice', 0.75)]))
+    expect(d?.name).toBe('Copper Hour')
+    expect(d?.ingredients).toHaveLength(2)
+  })
+  it('rejects bad shapes, units, amounts and types', () => {
+    expect(sanitizeDrink(null)).toBeNull()
+    expect(sanitizeDrink(drink([ing('gin')]))).toBeNull() // one ingredient
+    expect(sanitizeDrink(drink([ing('gin'), ing('lemon_juice', 1, 'cup')]))).toBeNull()
+    expect(sanitizeDrink(drink([ing('gin'), ing('lemon_juice', -1)]))).toBeNull()
+    expect(sanitizeDrink(drink([ing('gin'), ing('Lemon Juice')]))).toBeNull()
+    expect(sanitizeDrink(drink([ing('gin'), ing('lemon_juice')], { steps: [] }))).toBeNull()
+  })
+  it('falls back to safe values for unknown glass, colour and flavors', () => {
+    const d = sanitizeDrink(drink([ing('gin'), ing('lemon_juice')], { glass: 'bucket', color: 'plaid', flavors: ['citrus', 'weird'] }))!
+    expect(d.glass).toBe('coupe')
+    expect(d.color).toBe('amber')
+    expect(d.flavors).toEqual(['citrus'])
+  })
+})
+
+describe('missingTypes and checkResult', () => {
+  const owned = ['gin', 'sweet_vermouth']
+
+  it('ignores pantry staples and optional ingredients', () => {
+    const d = sanitizeDrink(drink([ing('gin', 2), ing('lemon_juice'), ing('simple_syrup', 0.5), ing('campari', 0.5, 'oz', true)]))!
+    expect(missingTypes(d, owned)).toEqual([])
+  })
+  it('accepts a drink made only from owned bottles and staples', () => {
+    const r = checkResult({ drink: drink([ing('gin', 2), ing('sweet_vermouth'), ing('lemon_juice', 0.25)]), upgrade: null }, owned, diet)
+    expect(r.drink.name).toBe('Copper Hour')
+    expect(r.upgrade).toBeNull()
+  })
+  it('rejects a main drink that needs a bottle you do not own', () => {
+    expect(() => checkResult({ drink: drink([ing('gin'), ing('campari')]), upgrade: null }, owned, diet)).toThrow(/something you do not have/)
+  })
+  it('accepts an upgrade that lacks exactly the bottle it names', () => {
+    const r = checkResult(
+      { drink: drink([ing('gin'), ing('sweet_vermouth')]), upgrade: { bottle_type: 'campari', reason: 'Bitter', drink: drink([ing('gin'), ing('campari'), ing('sweet_vermouth')], { name: 'Ember' }) } },
+      owned, diet
+    )
+    expect(r.upgrade?.bottle_type).toBe('campari')
+  })
+  it('drops an upgrade that needs two new bottles or names the wrong one', () => {
+    const two = { bottle_type: 'campari', reason: '', drink: drink([ing('gin'), ing('campari'), ing('aperol')], { name: 'Two' }) }
+    const wrong = { bottle_type: 'aperol', reason: '', drink: drink([ing('gin'), ing('campari')], { name: 'Wrong' }) }
+    const main = drink([ing('gin'), ing('sweet_vermouth')])
+    expect(checkResult({ drink: main, upgrade: two }, owned, diet).upgrade).toBeNull()
+    expect(checkResult({ drink: main, upgrade: wrong }, owned, diet).upgrade).toBeNull()
+  })
+  it('rejects egg and dairy when the user avoids them', () => {
+    const egg = { drink: drink([ing('gin'), ing('egg_white', 1, 'ea')]), upgrade: null }
+    expect(() => checkResult(egg, owned, { no_egg: true, no_dairy: false })).toThrow()
+    expect(checkResult(egg, owned, diet).drink.name).toBe('Copper Hour')
+  })
+  it('counts a stand-in bottle, e.g. any scotch for scotch whisky', () => {
+    const d = sanitizeDrink(drink([ing('scotch_whisky', 2), ing('lemon_juice')]))!
+    expect(missingTypes(d, ['single_malt_scotch'])).toEqual([])
+  })
+})
+
+describe('stapleTypes', () => {
+  it('leaves out egg and dairy when avoided', () => {
+    expect(stapleTypes({ no_egg: true, no_dairy: true })).not.toContain('egg_white')
+    expect(stapleTypes({ no_egg: true, no_dairy: true })).not.toContain('cream')
+    expect(stapleTypes(diet)).toContain('egg_white')
+    expect(stapleTypes(diet)).toContain('lemon_juice')
+  })
+})
+
+describe('saving', () => {
+  const d = sanitizeDrink(drink([ing('gin', 2), ing('lemon_juice', 0.75)]))!
+  it('hashes per user and per spec', async () => {
+    const a = await specHash('u1', d)
+    expect(a).toMatch(/^[0-9a-f]{64}$/)
+    expect(await specHash('u1', d)).toBe(a)
+    expect(await specHash('u2', d)).not.toBe(a)
+    expect(await specHash('u1', { ...d, ingredients: [...d.ingredients, ing('simple_syrup', 0.5) as never] })).not.toBe(a)
+  })
+  it('builds a private custom recipe row and ingredient rows', () => {
+    const row = recipeRow('u1', d, 'h', { flavors: ['citrus'], strength: null, base: null })
+    expect(row).toMatchObject({ user_id: 'u1', kind: 'custom', tested: false, source: 'AI', spec_hash: 'h' })
+    expect(ingredientRows('r1', d)).toEqual([
+      { recipe_id: 'r1', generic_type: 'gin', amount: 2, unit: 'oz', optional: false },
+      { recipe_id: 'r1', generic_type: 'lemon_juice', amount: 0.75, unit: 'oz', optional: false },
+    ])
+  })
+})
