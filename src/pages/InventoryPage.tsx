@@ -78,7 +78,10 @@ export function InventoryPage() {
 
         {/* Add */}
         <div className="card mb-8">
-          <p className="font-bold mb-3">Add a bottle</p>
+          <div className="flex items-center justify-between mb-3">
+            <p className="font-bold">Add a bottle</p>
+            <Link to="/scan" className="btn btn-secondary text-sm">📸 Scan a photo</Link>
+          </div>
           <input
             type="text"
             className="input w-full"
