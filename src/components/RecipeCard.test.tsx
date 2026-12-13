@@ -58,6 +58,21 @@ describe('RecipeCard', () => {
     renderCard(recipe())
     expect(screen.queryByText(/Also need on hand/)).toBeNull()
   })
+  it('shows strength and calories, and flavor and origin tags under the name', () => {
+    const r = recipe({
+      flavors: ['bitter', 'herbal'], origin_country: 'Italy',
+      ingredients: [
+        { id: 'a', recipe_id: 'r1', generic_type: 'gin', amount: 2.5, unit: 'oz', optional: false },
+        { id: 'b', recipe_id: 'r1', generic_type: 'dry_vermouth', amount: 0.5, unit: 'oz', optional: false },
+      ],
+    } as never)
+    renderCard(r)
+    expect(screen.getByTestId('recipe-stats')).toHaveTextContent(/Strong · ~\d+% ABV · .*~\d+ kcal/)
+    const tags = screen.getByTestId('recipe-tags')
+    expect(tags).toHaveTextContent('Bitter')
+    expect(tags).toHaveTextContent('Herbal')
+    expect(tags).toHaveTextContent('Italy')
+  })
   it('shows the name of the bottle you own instead of the generic type', () => {
     render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" owned={{ blended_malt_scotch: 'Monkey Shoulder' }} onRecipeClick={vi.fn()} />)
     expect(screen.getByText(/Monkey Shoulder/)).toBeInTheDocument()

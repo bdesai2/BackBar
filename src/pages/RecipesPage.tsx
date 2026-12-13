@@ -46,6 +46,8 @@ export function RecipesPage() {
     }))
   }, [statusParam, setFilters])
 
+  // Controlled so picking and un-picking chips never collapses the section.
+  const [tagsOpen, setTagsOpen] = useState(false)
   const countries = countriesIn(allRecipes)
   const activeTagCount = filters.flavors.length + filters.colors.length + filters.countries.length
   const toggle = (key: 'flavors' | 'colors' | 'countries', value: string) =>
@@ -199,14 +201,18 @@ export function RecipesPage() {
             </div>
 
             {/* Flavor, colour, country */}
-            <details className="md:col-span-2 group" open={activeTagCount > 0 || undefined}>
+            <details
+              className="md:col-span-2 group"
+              open={tagsOpen}
+              onToggle={(e) => setTagsOpen((e.currentTarget as HTMLDetailsElement).open)}
+            >
               <summary className="cursor-pointer font-bold select-none">
-                Flavor, color &amp; origin
+                Flavor, Color &amp; Origin
                 {activeTagCount > 0 && <span className="ml-2 text-sm neon-text">{activeTagCount} selected</span>}
               </summary>
               <div className="mt-4 space-y-5">
                 <div>
-                  <p className="text-sm text-gray-400 mb-2">Flavor profile</p>
+                  <p className="text-sm text-gray-400 mb-2">Flavor Profile</p>
                   <div className="flex flex-wrap gap-2">
                     {FLAVORS.map((flavor) => (
                       <button
@@ -246,7 +252,7 @@ export function RecipesPage() {
                 </div>
                 {countries.length > 0 && (
                   <div>
-                    <p className="text-sm text-gray-400 mb-2">Country of origin</p>
+                    <p className="text-sm text-gray-400 mb-2">Country of Origin</p>
                     <div className="flex flex-wrap gap-2">
                       {countries.map((country) => (
                         <button

@@ -3,6 +3,8 @@ import type { RecipeWithIngredients } from '../lib/matching'
 import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
 import { extraIngredients } from '../lib/ingredients'
 import { RecipeImage } from './RecipeImage'
+import { drinkStats } from '../lib/nutrition'
+import { flavorLabel } from '../lib/recipeTags'
 
 interface RecipeCardProps {
   recipe: RecipeWithIngredients
@@ -19,6 +21,8 @@ interface RecipeCardProps {
 export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
+  const stats = drinkStats(recipe.ingredients)
+  const flavors = recipe.flavors ?? []
   const missingSet = new Set(missing)
   // Show what you lack first, so it is visible even in the short preview.
   const preview = [...recipe.ingredients].sort(
@@ -46,12 +50,30 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owne
         <div>
           <h3 className="text-lg font-bold">{recipe.name}</h3>
           <p className="text-xs text-gray-400 capitalize">{recipe.kind}</p>
+          {(flavors.length > 0 || recipe.origin_country) && (
+            <div className="mt-2 flex flex-wrap gap-1.5" data-testid="recipe-tags">
+              {flavors.map((f) => (
+                <span key={f} className="neon-chip rounded-full px-2 py-0.5 text-[11px]">{flavorLabel(f)}</span>
+              ))}
+              {recipe.origin_country && (
+                <span className="rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-gray-300">
+                  📍 {recipe.origin_country}
+                </span>
+              )}
+            </div>
+          )}
         </div>
         {getStatusBadge()}
       </div>
 
       {/* Glass & Garnish */}
       <div className="text-sm text-gray-300 mb-3 space-y-1">
+        {stats && (
+          <p data-testid="recipe-stats">
+            💪 {stats.strength}
+            {stats.strength !== 'Non-alcoholic' && ` · ~${stats.abv}% ABV`} · 🔥 ~{stats.calories} kcal
+          </p>
+        )}
         <p>🥃 {recipe.glass}</p>
         {recipe.garnish && <p>✨ {recipe.garnish}</p>}
       </div>
