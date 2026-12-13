@@ -4,17 +4,16 @@
  *  - untracked: mixers, juices, citrus, sugar, garnish and pantry items. We never ask the user to
  *    "own" these, so matching ignores them (CLAUDE.md: do not track sodas, juices, citrus, simple syrup).
  *
+ * Sodas and juices are tracked like bottles (some recipes need a specific one), so they are NOT listed here.
+ *
  * Any generic_type NOT listed here is treated as tracked, so an unknown bottle type still has to be
  * in the user's bar. Add new mixers/pantry slugs here when seeding recipes.
  */
 export const UNTRACKED_TYPES: ReadonlySet<string> = new Set([
   // water & ice
   'water', 'hot_water', 'ice',
-  // sodas & mixers
-  'club_soda', 'soda_water', 'tonic_water', 'ginger_beer', 'ginger_ale', 'cola', 'lemon_lime_soda',
-  // juices & citrus
-  'lemon_juice', 'lime_juice', 'orange_juice', 'grapefruit_juice', 'cranberry_juice', 'pineapple_juice',
-  'tomato_juice', 'apple_juice', 'concord_grape_juice', 'peach_puree', 'olive_juice',
+  // purees (sodas and juices are tracked now, see SODA_TYPES / JUICE_TYPES)
+  'peach_puree',
   // hot drinks
   'hot_apple_cider', 'hot_black_coffee', 'espresso',
   // sugar & sweeteners
@@ -22,12 +21,26 @@ export const UNTRACKED_TYPES: ReadonlySet<string> = new Set([
   // garnish, spice & pantry
   'mint', 'cinnamon_stick', 'clove', 'star_anise', 'salt', 'pepper', 'celery_salt', 'tabasco',
   'worcestershire_sauce', 'orange_flower_water', 'vanilla_extract', 'hot_chili_pepper', 'onion',
-  'fresh_ginger', 'garnish_fruit', 'fruit_puree', 'sugar_cane_juice', 'grapefruit_soda',
+  'fresh_ginger', 'garnish_fruit', 'fruit_puree',
   // house-made or specialty mixes we cannot ask the user to own
   'donns_mix', 'honey_mix', 'chamomile_cordial', 'elderflower_cordial',
   // egg & dairy (also gated by user preferences, see EGG_TYPES / DAIRY_TYPES)
   'egg_white', 'egg_yolk', 'whole_egg', 'cream', 'milk', 'half_and_half', 'coconut_milk', 'coconut_cream',
 ])
+
+/** Sodas and mixers the user adds to their inventory like a bottle. */
+export const SODA_TYPES: readonly string[] = [
+  'club_soda', 'tonic_water', 'ginger_beer', 'ginger_ale', 'cola', 'lemon_lime_soda', 'grapefruit_soda',
+]
+
+/** Juices the user adds to their inventory like a bottle. */
+export const JUICE_TYPES: readonly string[] = [
+  'lemon_juice', 'lime_juice', 'orange_juice', 'grapefruit_juice', 'cranberry_juice', 'pineapple_juice',
+  'tomato_juice', 'apple_juice', 'concord_grape_juice', 'olive_juice', 'sugar_cane_juice',
+]
+
+/** Non-alcoholic mixers shown in the inventory's quick-add list (soda_water is the same as club_soda). */
+export const MIXER_TYPES: ReadonlySet<string> = new Set([...SODA_TYPES, ...JUICE_TYPES, 'soda_water'])
 
 /** Ingredient types a user who avoids egg should not be offered recipes for. */
 export const EGG_TYPES: ReadonlySet<string> = new Set(['egg_white', 'egg_yolk', 'whole_egg'])
@@ -67,6 +80,8 @@ export const SATISFIED_BY: Readonly<Record<string, readonly string[]>> = {
   scotch_whisky: ['blended_malt_scotch', 'single_malt_scotch', 'blended_scotch', 'single_malt'],
   cognac_or_brandy: ['cognac', 'brandy', 'armagnac'],
   bourbon_or_rye: ['bourbon', 'rye_whiskey'],
+  club_soda: ['soda_water'],
+  soda_water: ['club_soda'],
 }
 
 /** The set of recipe ingredient types a user's bottle types can cover (their own types plus stand-ins). */

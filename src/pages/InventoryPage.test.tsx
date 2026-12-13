@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
@@ -45,5 +46,23 @@ describe('InventoryPage', () => {
     renderPage()
     fireEvent.change(screen.getByPlaceholderText(/search the catalog/i), { target: { value: 'amaretto' } })
     expect(screen.getByText(/no matches in the catalog/i)).toBeTruthy()
+  })
+
+  it('adds a juice with one tap, creating a Mixer product', () => {
+    renderPage()
+    fireEvent.click(screen.getByRole('button', { name: 'Lime juice' }))
+    expect(hook.value.createAndAdd).toHaveBeenCalledWith({
+      brand: 'Mixer', name: 'Lime juice', generic_type: 'lime_juice', category: 'other', abv: 0,
+    })
+  })
+
+  it('removes an owned soda with a second tap and groups it under Juices & sodas', () => {
+    const soda = { ...amaretto, id: 'p2', brand: 'Mixer', name: 'Club soda', generic_type: 'club_soda', category: 'other' as const, abv: 0 }
+    hook.value = { ...base(), items: [{ id: 'i2', product_id: 'p2', fill_level: 'full', product: soda }] }
+    renderPage()
+    expect(screen.getByRole('button', { name: 'Soda water' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { name: 'Juices & sodas' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Soda water' }))
+    expect(hook.value.remove).toHaveBeenCalledWith('i2')
   })
 })
