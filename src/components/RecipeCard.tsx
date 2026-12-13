@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
 import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { extraIngredients } from '../lib/ingredients'
 import { RecipeImage } from './RecipeImage'
 
 interface RecipeCardProps {
@@ -13,9 +14,10 @@ interface RecipeCardProps {
 
 export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
+  const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
 
   const getStatusBadge = () => {
-    if (canMake) return <span className="text-xs bg-green-900/50 text-green-200 px-2 py-1 rounded">✓ Can Make</span>
+    if (canMake) return <span className="text-xs bg-green-900/50 text-green-200 px-2 py-1 rounded">✓ Can Make{extras.length > 0 && ' + mixers'}</span>
     if (oneAway) return <span className="text-xs bg-blue-900/50 text-blue-200 px-2 py-1 rounded">1 Away</span>
     return <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">Need More</span>
   }
@@ -59,6 +61,9 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
             <div className="text-xs text-gray-500">+ {recipe.ingredients.length - 3} more...</div>
           )}
         </div>
+        {extras.length > 0 && (
+          <p className="mt-2 text-xs text-amber-200/90">🧂 Also need on hand: {extras.join(', ').toLowerCase()}</p>
+        )}
       </div>
 
       {/* Scaling Controls */}
