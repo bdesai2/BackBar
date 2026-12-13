@@ -1,0 +1,410 @@
+[
+ {
+  "match": "egg yolk",
+  "type": "egg_yolk"
+ },
+ {
+  "match": "egg white",
+  "type": "egg_white"
+ },
+ {
+  "match": "orange flower water",
+  "type": "orange_flower_water"
+ },
+ {
+  "match": "vanilla extract",
+  "type": "vanilla_extract"
+ },
+ {
+  "match": "worcestershire|tabasco|celery salt|pepper \\(",
+  "type": "worcestershire_sauce"
+ },
+ {
+  "match": "coconut cream",
+  "type": "coconut_cream"
+ },
+ {
+  "match": "cream$|fresh cream|^.*\\bcream( \\(chilled\\))?$",
+  "type": "cream"
+ },
+ {
+  "match": "coconut cream",
+  "type": "coconut_cream"
+ },
+ {
+  "match": "soda water|splash of soda|club soda",
+  "type": "club_soda"
+ },
+ {
+  "match": "ginger beer",
+  "type": "ginger_beer"
+ },
+ {
+  "match": "ginger ale",
+  "type": "ginger_ale"
+ },
+ {
+  "match": "pink grapefruit soda",
+  "type": "grapefruit_soda"
+ },
+ {
+  "match": "cola",
+  "type": "cola"
+ },
+ {
+  "match": "tomato juice",
+  "type": "tomato_juice"
+ },
+ {
+  "match": "cranberry juice",
+  "type": "cranberry_juice"
+ },
+ {
+  "match": "pineapple juice",
+  "type": "pineapple_juice"
+ },
+ {
+  "match": "grapefruit juice",
+  "type": "grapefruit_juice"
+ },
+ {
+  "match": "orange juice",
+  "type": "orange_juice"
+ },
+ {
+  "match": "lemon\\s+juice",
+  "type": "lemon_juice"
+ },
+ {
+  "match": "lime juice|^.*fresh lime$",
+  "type": "lime_juice"
+ },
+ {
+  "match": "sugar cane juice",
+  "type": "sugar_cane_juice"
+ },
+ {
+  "match": "passion fruit puree|peach puree|white peach",
+  "type": "fruit_puree"
+ },
+ {
+  "match": "b.{1,3}n.{1,3}dictine|dom b",
+  "type": "benedictine"
+ },
+ {
+  "match": "donn",
+  "type": "donns_mix"
+ },
+ {
+  "match": "sugar cube|powdered sugar|superfine sugar|white cane sugar|vanilla sugar|\\bsugar$|demerara sugar$",
+  "type": "sugar"
+ },
+ {
+  "match": "simple syrup|sugar syrup|demerara sugar syrup",
+  "type": "simple_syrup"
+ },
+ {
+  "match": "honey",
+  "type": "honey"
+ },
+ {
+  "match": "^.*\\bwater$|plain water",
+  "type": "water"
+ },
+ {
+  "match": "hot coffee|espresso",
+  "type": "espresso"
+ },
+ {
+  "match": "mint|basil",
+  "type": "mint"
+ },
+ {
+  "match": "clove",
+  "type": "clove"
+ },
+ {
+  "match": "ginger slice|sliced fresh ginger|gengibre",
+  "type": "fresh_ginger"
+ },
+ {
+  "match": "chili",
+  "type": "hot_chili_pepper"
+ },
+ {
+  "match": "salt",
+  "type": "salt"
+ },
+ {
+  "match": "pineapple chunks|orange wheel|lemon wheel|lime cut",
+  "type": "garnish_fruit"
+ },
+ {
+  "match": "orgeat",
+  "type": "orgeat"
+ },
+ {
+  "match": "falernum",
+  "type": "falernum"
+ },
+ {
+  "match": "grenadine",
+  "type": "grenadine"
+ },
+ {
+  "match": "agave nectar",
+  "type": "agave_nectar"
+ },
+ {
+  "match": "passion fruit syrup",
+  "type": "passion_fruit_syrup"
+ },
+ {
+  "match": "raspberry syrup",
+  "type": "raspberry_syrup"
+ },
+ {
+  "match": "elderflower cordial",
+  "type": "elderflower_cordial"
+ },
+ {
+  "match": "chamomile cordial",
+  "type": "chamomile_cordial"
+ },
+ {
+  "match": "angostura|aromatic bitters",
+  "type": "angostura_aromatic"
+ },
+ {
+  "match": "orange bitters",
+  "type": "angostura_orange"
+ },
+ {
+  "match": "peychaud",
+  "type": "peychauds_bitters"
+ },
+ {
+  "match": "campari",
+  "type": "campari"
+ },
+ {
+  "match": "aperol",
+  "type": "aperol"
+ },
+ {
+  "match": "fernet",
+  "type": "fernet"
+ },
+ {
+  "match": "cynar",
+  "type": "cynar"
+ },
+ {
+  "match": "nonino|amaro",
+  "type": "amaro"
+ },
+ {
+  "match": "sweet red vermouth|sweet vermouth|cinzano rosso",
+  "type": "sweet_vermouth"
+ },
+ {
+  "match": "dry vermouth",
+  "type": "dry_vermouth"
+ },
+ {
+  "match": "lillet",
+  "type": "lillet_blanc"
+ },
+ {
+  "match": "amontillado|palo cortado|sherry",
+  "type": "sherry"
+ },
+ {
+  "match": "port",
+  "type": "port"
+ },
+ {
+  "match": "dry white wine",
+  "type": "white_wine"
+ },
+ {
+  "match": "red wine",
+  "type": "red_wine"
+ },
+ {
+  "match": "champagne|prosecco|sparkling wine",
+  "type": "sparkling_wine"
+ },
+ {
+  "match": "green chartreuse",
+  "type": "green_chartreuse"
+ },
+ {
+  "match": "yellow chartreuse",
+  "type": "yellow_chartreuse"
+ },
+ {
+  "match": "b.{1,3}n.{1,3}dictine|dom b",
+  "type": "benedictine"
+ },
+ {
+  "match": "drambuie",
+  "type": "drambuie"
+ },
+ {
+  "match": "cherry brandy",
+  "type": "cherry_liqueur"
+ },
+ {
+  "match": "maraschino|luxardo",
+  "type": "maraschino_liqueur"
+ },
+ {
+  "match": "cherry brandy|sangue morlacco",
+  "type": "cherry_liqueur"
+ },
+ {
+  "match": "violette",
+  "type": "creme_de_violette"
+ },
+ {
+  "match": "cacao \\(white\\)",
+  "type": "white_creme_de_cacao"
+ },
+ {
+  "match": "cacao",
+  "type": "creme_de_cacao"
+ },
+ {
+  "match": "menthe",
+  "type": "creme_de_menthe"
+ },
+ {
+  "match": "cassis",
+  "type": "creme_de_cassis"
+ },
+ {
+  "match": "mûre|mure",
+  "type": "creme_de_mure"
+ },
+ {
+  "match": "grand marnier",
+  "type": "grand_marnier"
+ },
+ {
+  "match": "cointreau|triple sec|orange curacao|curacao",
+  "type": "triple_sec"
+ },
+ {
+  "match": "coffee liqueur|kahl",
+  "type": "coffee_liqueur"
+ },
+ {
+  "match": "amaretto",
+  "type": "amaretto"
+ },
+ {
+  "match": "frangelico",
+  "type": "hazelnut_liqueur"
+ },
+ {
+  "match": "raspberry liqueur",
+  "type": "raspberry_liqueur"
+ },
+ {
+  "match": "passion fruit liqueur",
+  "type": "passion_fruit_liqueur"
+ },
+ {
+  "match": "peach schnapps",
+  "type": "peach_schnapps"
+ },
+ {
+  "match": "peach brandy",
+  "type": "peach_brandy"
+ },
+ {
+  "match": "apricot brandy",
+  "type": "apricot_brandy"
+ },
+ {
+  "match": "grappa",
+  "type": "grappa"
+ },
+ {
+  "match": "absinthe|pernod",
+  "type": "absinthe"
+ },
+ {
+  "match": "pisco",
+  "type": "pisco"
+ },
+ {
+  "match": "cachaça|cachaca",
+  "type": "cachaca"
+ },
+ {
+  "match": "aguardiente",
+  "type": "aguardiente"
+ },
+ {
+  "match": "mezcal",
+  "type": "mezcal"
+ },
+ {
+  "match": "tequila",
+  "type": "tequila"
+ },
+ {
+  "match": "vodka citron",
+  "type": "citron_vodka"
+ },
+ {
+  "match": "vodka vanilla|vanilla vodka",
+  "type": "vanilla_vodka"
+ },
+ {
+  "match": "vodka",
+  "type": "vodka"
+ },
+ {
+  "match": "old tom",
+  "type": "old_tom_gin"
+ },
+ {
+  "match": "gin",
+  "type": "gin"
+ },
+ {
+  "match": "calvados",
+  "type": "calvados"
+ },
+ {
+  "match": "cognac|^.*\\bbrandy$",
+  "type": "cognac_or_brandy"
+ },
+ {
+  "match": "irish whiskey",
+  "type": "irish_whiskey"
+ },
+ {
+  "match": "scotch|lagavulin",
+  "type": "scotch_whisky"
+ },
+ {
+  "match": "rye whiskey or bourbon|bourbon or rye",
+  "type": "bourbon_or_rye"
+ },
+ {
+  "match": "rye",
+  "type": "rye_whiskey"
+ },
+ {
+  "match": "bourbon",
+  "type": "bourbon"
+ },
+ {
+  "match": "rum|rhum|ron\\b",
+  "type": "rum"
+ }
+]

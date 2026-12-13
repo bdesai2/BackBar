@@ -22,6 +22,9 @@ export const UNTRACKED_TYPES: ReadonlySet<string> = new Set([
   // garnish, spice & pantry
   'mint', 'cinnamon_stick', 'clove', 'star_anise', 'salt', 'pepper', 'celery_salt', 'tabasco',
   'worcestershire_sauce', 'orange_flower_water', 'vanilla_extract', 'hot_chili_pepper', 'onion',
+  'fresh_ginger', 'garnish_fruit', 'fruit_puree', 'sugar_cane_juice', 'grapefruit_soda',
+  // house-made or specialty mixes we cannot ask the user to own
+  'donns_mix', 'honey_mix', 'chamomile_cordial', 'elderflower_cordial',
   // egg & dairy (also gated by user preferences, see EGG_TYPES / DAIRY_TYPES)
   'egg_white', 'egg_yolk', 'whole_egg', 'cream', 'milk', 'half_and_half', 'coconut_milk', 'coconut_cream',
 ])
@@ -52,4 +55,25 @@ export function violatesPrefs(
       ((prefs.no_egg && EGG_TYPES.has(ing.generic_type)) ||
         (prefs.no_dairy && DAIRY_TYPES.has(ing.generic_type)))
   )
+}
+
+/**
+ * Recipe types that a different owned bottle type can stand in for.
+ * Key = generic_type used by a recipe; value = bottle generic_types that satisfy it.
+ * Deliberately narrow: flavored spirits never stand in for the plain spirit, and
+ * Japanese whisky is not Scotch.
+ */
+export const SATISFIED_BY: Readonly<Record<string, readonly string[]>> = {
+  scotch_whisky: ['blended_malt_scotch', 'single_malt_scotch', 'blended_scotch', 'single_malt'],
+  cognac_or_brandy: ['cognac', 'brandy', 'armagnac'],
+  bourbon_or_rye: ['bourbon', 'rye_whiskey'],
+}
+
+/** The set of recipe ingredient types a user's bottle types can cover (their own types plus stand-ins). */
+export function ownedTypeSet(bottleTypes: Iterable<string>): Set<string> {
+  const owned = new Set(bottleTypes)
+  for (const [recipeType, bottles] of Object.entries(SATISFIED_BY)) {
+    if (bottles.some((b) => owned.has(b))) owned.add(recipeType)
+  }
+  return owned
 }
