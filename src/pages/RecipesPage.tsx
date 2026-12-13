@@ -7,11 +7,11 @@ import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
-import type { RecipeWithIngredients } from '../lib/matching'
+import { missingIngredientsForRecipe, type RecipeWithIngredients } from '../lib/matching'
 
 export function RecipesPage() {
   const { user } = useAuth()
-  const { matching, loading, error } = useMatching(user?.id ?? null)
+  const { matching, ownedProducts = [], loading, error } = useMatching(user?.id ?? null)
   const { prefs, error: prefsError, update: updatePrefs } = usePrefs(user?.id ?? null)
   const [selectedRecipe, setSelectedRecipe] = useState<RecipeWithIngredients | null>(null)
   const [allRecipes, setAllRecipes] = useState<RecipeWithIngredients[]>([])
@@ -29,6 +29,9 @@ export function RecipesPage() {
 
   const makeableIds: Set<string> = new Set(matching?.canMake.map((r: RecipeWithIngredients) => r.id) ?? [])
   const oneAwayIds: Set<string> = new Set(matching?.oneAwayFrom.map((r: RecipeWithIngredients) => r.id) ?? [])
+
+  const missingFor = (r: RecipeWithIngredients) =>
+    makeableIds.has(r.id) ? [] : missingIngredientsForRecipe(ownedProducts, r).map((i) => i.generic_type)
 
   const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs)
 
@@ -225,6 +228,7 @@ export function RecipesPage() {
                 canMake={makeableIds.has(recipe.id)}
                 oneAway={oneAwayIds.has(recipe.id)}
                 units={prefs.units}
+                missing={missingFor(recipe)}
                 onRecipeClick={() => setSelectedRecipe(recipe)}
               />
             ))}
@@ -238,6 +242,7 @@ export function RecipesPage() {
           recipe={selectedRecipe}
           canMake={makeableIds.has(selectedRecipe.id)}
           units={prefs.units}
+          missing={missingFor(selectedRecipe)}
           onClose={() => setSelectedRecipe(null)}
         />
       )}

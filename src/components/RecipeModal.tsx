@@ -8,13 +8,16 @@ interface RecipeModalProps {
   recipe: RecipeWithIngredients
   canMake: boolean
   units: UnitSystem
+  /** Generic types of required ingredients the user lacks. */
+  missing?: string[]
   onClose: () => void
   onMakeDrink?: () => void
 }
 
-export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: RecipeModalProps) {
+export function RecipeModal({ recipe, canMake, units, missing = [], onClose, onMakeDrink }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
+  const missingSet = new Set(missing)
 
   const steps = Array.isArray(recipe.steps) ? recipe.steps : []
 
@@ -83,9 +86,20 @@ export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: Re
             )}
             <div className="space-y-2 bg-gray-800/30 p-4 rounded">
               {recipe.ingredients.map((ing, idx) => (
-                <div key={idx} className="flex justify-between items-center py-2 border-b border-gray-700 last:border-0">
+                <div
+                  key={idx}
+                  data-missing={missingSet.has(ing.generic_type) || undefined}
+                  className={`flex justify-between items-center py-2 border-b border-gray-700 last:border-0 ${
+                    missingSet.has(ing.generic_type) ? 'rounded bg-rose-500/15 px-2 text-rose-200 ring-1 ring-rose-400/50' : ''
+                  }`}
+                >
                   <div>
-                    <p>{ingredientLabel(ing.generic_type)}</p>
+                    <p>
+                      {ingredientLabel(ing.generic_type)}
+                      {missingSet.has(ing.generic_type) && (
+                        <span className="ml-2 text-xs font-semibold uppercase tracking-wide">missing</span>
+                      )}
+                    </p>
                     {ing.optional && <p className="text-xs text-gray-500">optional</p>}
                   </div>
                   <p className="font-mono font-bold neon-text">{formatAmount(ing.amount, ing.unit, units, scale)}</p>

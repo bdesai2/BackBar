@@ -9,12 +9,19 @@ interface RecipeCardProps {
   canMake: boolean
   oneAway: boolean
   units: UnitSystem
+  /** Generic types of required ingredients the user lacks. */
+  missing?: string[]
   onRecipeClick: (recipe: RecipeWithIngredients) => void
 }
 
-export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
+  const missingSet = new Set(missing)
+  // Show what you lack first, so it is visible even in the short preview.
+  const preview = [...recipe.ingredients].sort(
+    (a, b) => Number(missingSet.has(b.generic_type)) - Number(missingSet.has(a.generic_type))
+  )
 
   const getStatusBadge = () => {
     if (canMake) return <span className="text-xs bg-green-900/50 text-green-200 px-2 py-1 rounded">✓ Can Make{extras.length > 0 && ' + mixers'}</span>
@@ -51,14 +58,22 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
       <div className="mb-4 p-3 bg-gray-800/50 rounded text-sm">
         <p className="font-medium mb-2">Ingredients ({recipe.ingredients.length}):</p>
         <div className="space-y-1 text-gray-300">
-          {recipe.ingredients.slice(0, 3).map((ing, idx) => (
-            <div key={idx} className="text-xs">
-              • {ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
-              {ing.optional && ' (optional)'}
-            </div>
-          ))}
-          {recipe.ingredients.length > 3 && (
-            <div className="text-xs text-gray-500">+ {recipe.ingredients.length - 3} more...</div>
+          {preview.slice(0, Math.max(3, missing.length)).map((ing, idx) => {
+            const isMissing = missingSet.has(ing.generic_type)
+            return (
+              <div
+                key={idx}
+                data-missing={isMissing || undefined}
+                className={`text-xs ${isMissing ? 'rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-200 ring-1 ring-rose-400/50' : ''}`}
+              >
+                • {ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
+                {ing.optional && ' (optional)'}
+                {isMissing && <span className="ml-1 font-semibold uppercase tracking-wide">· missing</span>}
+              </div>
+            )
+          })}
+          {recipe.ingredients.length > Math.max(3, missing.length) && (
+            <div className="text-xs text-gray-500">+ {recipe.ingredients.length - Math.max(3, missing.length)} more...</div>
           )}
         </div>
         {extras.length > 0 && (

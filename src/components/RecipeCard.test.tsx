@@ -58,4 +58,19 @@ describe('RecipeCard', () => {
     renderCard(recipe())
     expect(screen.queryByText(/Also need on hand/)).toBeNull()
   })
+  it('highlights missing ingredients and keeps them visible past the first three', () => {
+    const r = recipe({
+      ingredients: [
+        { id: 'a', recipe_id: 'r1', generic_type: 'gin', amount: 1, unit: 'oz', optional: false },
+        { id: 'b', recipe_id: 'r1', generic_type: 'dry_vermouth', amount: 1, unit: 'oz', optional: false },
+        { id: 'c', recipe_id: 'r1', generic_type: 'campari', amount: 1, unit: 'oz', optional: false },
+        { id: 'd', recipe_id: 'r1', generic_type: 'orange_bitters', amount: 1, unit: 'dash', optional: false },
+      ],
+    } as never)
+    render(<RecipeCard recipe={r} canMake={false} oneAway={false} units="oz" missing={['orange_bitters']} onRecipeClick={vi.fn()} />)
+    const row = screen.getByText(/orange bitters/i).closest('[data-missing]')
+    expect(row).not.toBeNull()
+    expect(row).toHaveTextContent(/missing/i)
+    expect(document.querySelectorAll('[data-missing]')).toHaveLength(1)
+  })
 })
