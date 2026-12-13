@@ -1,6 +1,7 @@
 import { useAuth } from '../contexts/AuthContext'
 import { Header } from '../components/Header'
 import { Link } from 'react-router-dom'
+import { NeonArt, type NeonKind } from '../components/NeonArt'
 
 interface Tile {
   to: string
@@ -8,16 +9,16 @@ interface Tile {
   title: string
   desc: string
   cta: string
-  image: string
+  art: NeonKind
 }
 
 const TILES: Tile[] = [
-  { to: '/recipes', icon: '🍸', title: 'Browse Recipes', desc: '115 classics, mocktails & twists', cta: 'View Recipes', image: 'negroni' },
-  { to: '/inventory', icon: '📦', title: 'My Inventory', desc: 'Track your bar bottles', cta: 'Manage Inventory', image: 'old-fashioned' },
-  { to: '/recipes?status=canMake', icon: '💡', title: 'What Can I Make?', desc: 'Recipes you can make now', cta: 'See What I Can Make', image: 'mojito' },
-  { to: '/scan', icon: '📸', title: 'Scan Bottles', desc: 'Add by photo', cta: 'Scan a Photo', image: 'aviation' },
-  { to: '/shopping', icon: '🛒', title: 'Shopping List', desc: 'Bottles ranked by value', cta: 'Open Shopping List', image: 'espresso-martini' },
-  { to: '/settings', icon: '⚙️', title: 'Settings', desc: 'Preferences & account', cta: 'Open Settings', image: 'manhattan' },
+  { to: '/recipes', icon: '🍸', title: 'Browse Recipes', desc: '115 classics, mocktails & twists', cta: 'View Recipes', art: 'recipes' },
+  { to: '/inventory', icon: '📦', title: 'My Inventory', desc: 'Track your bar bottles', cta: 'Manage Inventory', art: 'inventory' },
+  { to: '/recipes?status=canMake', icon: '💡', title: 'What Can I Make?', desc: 'Recipes you can make now', cta: 'See What I Can Make', art: 'canmake' },
+  { to: '/scan', icon: '📸', title: 'Scan Bottles', desc: 'Add by photo', cta: 'Scan a Photo', art: 'scan' },
+  { to: '/shopping', icon: '🛒', title: 'Shopping List', desc: 'Bottles ranked by value', cta: 'Open Shopping List', art: 'shopping' },
+  { to: '/settings', icon: '⚙️', title: 'Settings', desc: 'Preferences & account', cta: 'Open Settings', art: 'settings' },
 ]
 
 export function DashboardPage() {
@@ -40,14 +41,12 @@ export function DashboardPage() {
               key={t.title}
               to={t.to}
               data-testid="home-tile"
-              className="group relative block h-56 overflow-hidden rounded-2xl border border-white/10 shadow-xl shadow-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-bar-gold"
+              className="group relative block h-64 overflow-hidden rounded-2xl border border-white/10 shadow-xl shadow-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-bar-gold"
             >
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                style={{ backgroundImage: `url(/img/recipes/${t.image}.jpg)` }}
+              <NeonArt
+                kind={t.art}
+                className="absolute inset-0 h-full w-full transition-[filter] duration-300 group-hover:brightness-125"
               />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
               {/* Glass panel */}
               <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/20 bg-white/10 p-4 shadow-lg shadow-black/30 backdrop-blur-md backdrop-saturate-150 transition-colors group-hover:bg-white/15 group-hover:border-bar-gold/60">
