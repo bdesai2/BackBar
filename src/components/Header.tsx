@@ -11,10 +11,10 @@ export function Header() {
   }
 
   return (
-    <header className="border-b border-gray-800 bg-gray-900">
+    <header className="neon-header backdrop-blur">
       <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
         <h1 className="text-xl sm:text-2xl font-bold">
-          <Link to="/dashboard" aria-label="Home Bar, go to home" className="text-bar-gold hover:text-bar-amber transition-colors">
+          <Link to="/dashboard" aria-label="Home Bar, go to home" className="neon-text hover:brightness-125 transition-all">
             🍹 Home Bar
           </Link>
         </h1>

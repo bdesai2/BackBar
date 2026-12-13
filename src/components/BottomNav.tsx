@@ -31,7 +31,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-gray-800 bg-gray-900/95 backdrop-blur"
+      className="fixed bottom-0 inset-x-0 z-40 neon-footer backdrop-blur"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul className="max-w-3xl mx-auto grid grid-cols-6">
@@ -43,10 +43,10 @@ export function BottomNav() {
                 to={tab.to}
                 aria-current={active ? 'page' : undefined}
                 className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-1 text-[11px] leading-tight transition-colors ${
-                  active ? 'text-bar-gold font-semibold' : 'text-gray-400 hover:text-gray-200'
+                  active ? 'neon-text font-semibold' : 'text-gray-400 hover:text-gray-200'
                 }`}
               >
-                <span aria-hidden className="text-xl leading-none">{tab.icon}</span>
+                <span aria-hidden className="text-xl leading-none" style={active ? { filter: 'drop-shadow(0 0 6px rgb(var(--neon-rgb)))' } : undefined}>{tab.icon}</span>
                 <span className="truncate max-w-full">{tab.label}</span>
               </Link>
             </li>

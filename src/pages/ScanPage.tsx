@@ -114,7 +114,7 @@ export function ScanPage() {
           <h1 className="text-4xl font-bold mb-2">📸 Scan Bottles</h1>
           <p className="text-gray-400">
             Take or upload a photo of your bottles, then confirm what was found.{' '}
-            <Link to="/inventory" className="text-bar-gold hover:underline">Back to inventory</Link>
+            <Link to="/inventory" className="neon-text hover:underline">Back to inventory</Link>
           </p>
         </div>
 

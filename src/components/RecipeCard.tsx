@@ -23,7 +23,7 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
   return (
     <div
       onClick={() => onRecipeClick(recipe)}
-      className="card cursor-pointer hover:border-bar-gold transition-all transform hover:scale-105"
+      className="card cursor-pointer transform hover:scale-105"
     >
       {/* Image */}
       <div className="mb-4 h-40 bg-gray-800 rounded overflow-hidden">
@@ -71,7 +71,7 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
               setScale(s)
             }}
             className={`flex-1 py-1 text-xs rounded transition-colors ${
-              scale === s ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+              scale === s ? 'neon-chip-on' : 'neon-chip'
             }`}
           >
             ×{s}
