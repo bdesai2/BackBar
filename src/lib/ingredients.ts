@@ -52,6 +52,21 @@ export function isTrackedType(genericType: string): boolean {
   return !UNTRACKED_TYPES.has(genericType)
 }
 
+const ALWAYS_ASSUMED: ReadonlySet<string> = new Set(['ice', 'water', 'hot_water'])
+
+/**
+ * Required ingredients that matching ignores (juices, mixers, sugar, eggs, herbs...) and the user must
+ * have on hand. Ice and water are assumed. Returns unique generic_types in recipe order.
+ */
+export function extraIngredients(ingredients: { generic_type: string; optional: boolean }[]): string[] {
+  const out: string[] = []
+  for (const ing of ingredients) {
+    if (ing.optional || isTrackedType(ing.generic_type) || ALWAYS_ASSUMED.has(ing.generic_type)) continue
+    if (!out.includes(ing.generic_type)) out.push(ing.generic_type)
+  }
+  return out
+}
+
 export interface DietPrefs {
   no_egg: boolean
   no_dairy: boolean

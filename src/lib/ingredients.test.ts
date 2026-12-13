@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isTrackedType, SODA_TYPES, JUICE_TYPES, violatesPrefs, ownedTypeSet, UNTRACKED_TYPES } from './ingredients'
+import { extraIngredients, isTrackedType, SODA_TYPES, JUICE_TYPES, violatesPrefs, ownedTypeSet, UNTRACKED_TYPES } from './ingredients'
 import { canMakeRecipe, matchRecipes, missingIngredientsForRecipe, type Product, type RecipeWithIngredients } from './matching'
 
 const product = (generic_type: string): Product => ({
@@ -94,5 +94,16 @@ describe('stand-ins', () => {
   it('soda water and club soda cover each other', () => {
     const r = recipe([['gin'], ['soda_water']])
     expect(canMakeRecipe([product('gin'), product('club_soda')], r)).toBe(true)
+  })
+})
+
+describe('extraIngredients', () => {
+  const ing = (generic_type: string, optional = false) => ({ generic_type, optional })
+  it('lists untracked required ingredients once, in order, skipping ice and water', () => {
+    expect(extraIngredients([ing('rum'), ing('mint'), ing('sugar'), ing('mint'), ing('ice'), ing('water'), ing('lime_juice')]))
+      .toEqual(['mint', 'sugar'])
+  })
+  it('skips optional and bottle ingredients', () => {
+    expect(extraIngredients([ing('gin'), ing('sugar', true), ing('dry_vermouth')])).toEqual([])
   })
 })
