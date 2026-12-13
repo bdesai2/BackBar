@@ -38,9 +38,9 @@ describe('IBA classics seed data', () => {
       }
     }
   })
-  it('tracks sodas and juices like bottles', () => {
+  it('tracks sodas, juices, coffee and cider like bottles (but not lemon and lime)', () => {
     for (const r of data) for (const i of r.ingredients) {
-      if (/_juice$|_soda$|^cola$|^ginger_(beer|ale)$|^tonic_water$/.test(i.generic_type!) && i.generic_type !== 'olive_juice_') {
+      if (/_juice$|_soda$|^cola$|^ginger_(beer|ale)$|^tonic_water$|^espresso$|coffee$|cider$/.test(i.generic_type!) && !['lemon_juice', 'lime_juice'].includes(i.generic_type!)) {
         expect(isTrackedType(i.generic_type!), `${r.name}: ${i.generic_type}`).toBe(true)
       }
     }

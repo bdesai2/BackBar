@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useInventory, type FillLevel } from '../hooks/useInventory'
 import { Header } from '../components/Header'
-import { JUICE_TYPES, SODA_TYPES } from '../lib/ingredients'
+import { BREW_TYPES, JUICE_TYPES, SODA_TYPES } from '../lib/ingredients'
 import { ingredientLabel } from '../lib/units'
 import {
   CATEGORY_LABELS,
@@ -159,9 +159,11 @@ export function InventoryPage() {
 
         {/* Juices & sodas: tap to add or remove, no catalog needed */}
         <div className="card mb-8">
-          <p className="font-bold mb-1">Juices &amp; sodas</p>
-          <p className="text-sm text-gray-400 mb-3">Tap what you have on hand. Recipes that need one only count once you own it.</p>
-          {([['Sodas', SODA_TYPES], ['Juices', JUICE_TYPES]] as const).map(([title, types]) => (
+          <p className="font-bold mb-1">Juices, sodas, coffee &amp; tea</p>
+          <p className="text-sm text-gray-400 mb-3">
+            Tap what you have on hand. A recipe that needs one only counts once you own it. Sugar, lemon and lime are assumed, so you never need to add them.
+          </p>
+          {([['Sodas', SODA_TYPES], ['Juices', JUICE_TYPES], ['Coffee, tea & cider', BREW_TYPES]] as const).map(([title, types]) => (
             <div key={title} className="mb-3 last:mb-0">
               <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">{title}</p>
               <div className="flex flex-wrap gap-2">

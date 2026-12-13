@@ -66,7 +66,7 @@ describe('juices and sodas', () => {
     ({ product: { id: generic_type, brand, name: generic_type, generic_type, category } }) as any
 
   it('puts them in their own group, between syrups/wine and other', () => {
-    const groups = groupByCategory([p('gin', 'spirit'), p('lime_juice', 'other'), p('mystery', 'other')])
+    const groups = groupByCategory([p('gin', 'spirit'), p('orange_juice', 'other'), p('mystery', 'other')])
     expect(groups.map((g) => g.category)).toEqual(['spirit', 'mixer', 'other'])
   })
   it('builds a quick-add product with abv 0 so the catalog key stays unique', () => {

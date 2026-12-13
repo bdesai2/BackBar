@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { extraIngredients, isTrackedType, SODA_TYPES, JUICE_TYPES, violatesPrefs, ownedTypeSet, UNTRACKED_TYPES } from './ingredients'
+import { extraIngredients, isTrackedType, SODA_TYPES, JUICE_TYPES, BREW_TYPES, violatesPrefs, ownedTypeSet, UNTRACKED_TYPES } from './ingredients'
 import { canMakeRecipe, matchRecipes, missingIngredientsForRecipe, type Product, type RecipeWithIngredients } from './matching'
 
 const product = (generic_type: string): Product => ({
@@ -17,12 +17,12 @@ const recipe = (types: [string, boolean?][]): RecipeWithIngredients =>
 
 describe('isTrackedType', () => {
   it('treats sugar, syrups, eggs, dairy and pantry items as untracked', () => {
-    for (const t of ['simple_syrup', 'sugar', 'egg_white', 'cream', 'mint', 'ice']) {
+    for (const t of ['simple_syrup', 'sugar', 'lemon_juice', 'lime_juice', 'egg_white', 'cream', 'mint', 'ice']) {
       expect(isTrackedType(t)).toBe(false)
     }
   })
   it('treats sodas and juices like bottles', () => {
-    for (const t of [...SODA_TYPES, ...JUICE_TYPES]) expect(isTrackedType(t), t).toBe(true)
+    for (const t of [...SODA_TYPES, ...JUICE_TYPES, ...BREW_TYPES]) expect(isTrackedType(t), t).toBe(true)
   })
   it('treats bottles and unknown types as tracked', () => {
     for (const t of ['gin', 'amaretto', 'angostura_aromatic', 'agave_nectar', 'some_new_liqueur']) {
@@ -46,8 +46,8 @@ describe('matching ignores untracked ingredients', () => {
     expect(missingIngredientsForRecipe([product('gin')], highball).map((i) => i.generic_type)).toEqual(['japanese_whisky', 'club_soda'])
   })
   it('counts only tracked gaps for one-away', () => {
-    const sour = recipe([['gin'], ['triple_sec'], ['lemon_juice'], ['simple_syrup']])
-    expect(matchRecipes([product('gin'), product('lemon_juice')], [sour]).oneAwayFrom).toHaveLength(1)
+    const sour = recipe([['gin'], ['triple_sec'], ['orange_juice'], ['simple_syrup']])
+    expect(matchRecipes([product('gin'), product('orange_juice')], [sour]).oneAwayFrom).toHaveLength(1)
     expect(matchRecipes([product('gin')], [sour]).impossible).toHaveLength(1)
   })
 })
@@ -87,9 +87,9 @@ describe('stand-ins', () => {
     for (const t of ['tequila', 'vodka', 'bourbon_or_rye', 'scotch_whisky']) expect(owned.has(t)).toBe(false)
   })
   it('is used by matching', () => {
-    const scotchSour = recipe([['scotch_whisky'], ['lemon_juice']])
-    expect(canMakeRecipe([product('blended_malt_scotch'), product('lemon_juice')], scotchSour)).toBe(true)
-    expect(canMakeRecipe([product('japanese_whisky'), product('lemon_juice')], scotchSour)).toBe(false)
+    const scotchSour = recipe([['scotch_whisky'], ['orange_juice']])
+    expect(canMakeRecipe([product('blended_malt_scotch'), product('orange_juice')], scotchSour)).toBe(true)
+    expect(canMakeRecipe([product('japanese_whisky'), product('orange_juice')], scotchSour)).toBe(false)
   })
   it('soda water and club soda cover each other', () => {
     const r = recipe([['gin'], ['soda_water']])
@@ -101,7 +101,7 @@ describe('extraIngredients', () => {
   const ing = (generic_type: string, optional = false) => ({ generic_type, optional })
   it('lists untracked required ingredients once, in order, skipping ice and water', () => {
     expect(extraIngredients([ing('rum'), ing('mint'), ing('sugar'), ing('mint'), ing('ice'), ing('water'), ing('lime_juice')]))
-      .toEqual(['mint', 'sugar'])
+      .toEqual(['mint', 'sugar', 'lime_juice'])
   })
   it('skips optional and bottle ingredients', () => {
     expect(extraIngredients([ing('gin'), ing('sugar', true), ing('dry_vermouth')])).toEqual([])

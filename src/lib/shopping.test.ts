@@ -60,8 +60,8 @@ describe('rankPurchasesByType', () => {
   })
 
   it('recommends juices and sodas now that they are tracked', () => {
-    const r = rankPurchasesByType([prod('rum')], [rec('daiquiri', ['rum', 'lime_juice']), rec('cuba', ['rum', 'lime_juice', 'cola'])])
-    expect(r[0].genericType).toBe('lime_juice')
+    const r = rankPurchasesByType([prod('rum')], [rec('daiquiri', ['rum', 'orange_juice']), rec('cuba', ['rum', 'orange_juice', 'cola'])])
+    expect(r[0].genericType).toBe('orange_juice')
     expect(r[0].unlocks.map((x) => x.id)).toEqual(['daiquiri'])
     expect(r[0].closer.map((x) => x.id)).toEqual(['cuba'])
   })
