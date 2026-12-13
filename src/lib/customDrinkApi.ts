@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { functionErrorMessage } from './functionError'
 import {
   checkResult, ingredientRows, recipeRow, specHash, stapleTypes,
   type DrinkResult, type GeneratedDrink, type Mood,
@@ -23,11 +24,7 @@ export async function createDrink(args: {
       avoid_names: args.avoidNames,
     },
   })
-  if (error) {
-    const ctx = (error as { context?: Response }).context
-    const body = ctx ? await ctx.json().catch(() => null) : null
-    throw new Error(body?.error ?? error.message ?? 'Could not create a drink')
-  }
+  if (error) throw new Error(await functionErrorMessage(error, 'Could not create a drink'))
   return checkResult(data, args.ownedBottleTypes, args.diet)
 }
 

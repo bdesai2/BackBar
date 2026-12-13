@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { functionErrorMessage } from './functionError'
 import { sanitizeScanResult, type ScannedBottle } from './scan'
 
 const MAX_DIMENSION = 1568 // larger images gain nothing for label reading and cost more
@@ -26,11 +27,6 @@ export async function scanBottles(
     body: { image: image.data, media_type: image.mediaType, known_types: knownTypes },
   })
 
-  if (error) {
-    // FunctionsHttpError carries the function's JSON error body on `context`
-    const ctx = (error as { context?: Response }).context
-    const body = ctx ? await ctx.json().catch(() => null) : null
-    throw new Error(body?.error ?? error.message ?? 'Scan failed')
-  }
+  if (error) throw new Error(await functionErrorMessage(error, 'Scan failed'))
   return sanitizeScanResult(data)
 }
