@@ -31,14 +31,12 @@ export function DashboardPage() {
             <button className="btn btn-primary text-sm w-full">Manage Inventory</button>
           </Link>
 
-          <div className="card hover:border-bar-gold transition-colors cursor-pointer">
+          <Link to="/recipes?status=canMake" className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">💡</div>
             <h3 className="text-xl font-bold mb-2">What Can I Make?</h3>
             <p className="text-gray-400 text-sm mb-4">Recipes you can make now</p>
-            <button className="btn btn-primary text-sm" disabled>
-              Coming Soon
-            </button>
-          </div>
+            <button className="btn btn-primary text-sm w-full">See What I Can Make</button>
+          </Link>
 
           <div className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">🛒</div>
@@ -56,14 +54,12 @@ export function DashboardPage() {
             <button className="btn btn-primary text-sm w-full">Scan a Photo</button>
           </Link>
 
-          <div className="card hover:border-bar-gold transition-colors cursor-pointer">
+          <Link to="/settings" className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">⚙️</div>
             <h3 className="text-xl font-bold mb-2">Settings</h3>
             <p className="text-gray-400 text-sm mb-4">Preferences & account</p>
-            <button className="btn btn-primary text-sm" disabled>
-              Coming Soon
-            </button>
-          </div>
+            <button className="btn btn-primary text-sm w-full">Open Settings</button>
+          </Link>
         </div>
 
         <div className="mt-12 p-6 bg-blue-900/20 border border-blue-800 rounded-lg">

@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
+import { BottomNav } from './BottomNav'
 
 interface ProtectedRouteProps {
   children: React.ReactNode
@@ -23,5 +24,10 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     return <Navigate to="/login" replace />
   }
 
-  return <>{children}</>
+  return (
+    <>
+      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))]">{children}</div>
+      <BottomNav />
+    </>
+  )
 }

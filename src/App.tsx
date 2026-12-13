@@ -8,6 +8,8 @@ import { DashboardPage } from './pages/DashboardPage'
 import { RecipesPage } from './pages/RecipesPage'
 import { InventoryPage } from './pages/InventoryPage'
 import { ScanPage } from './pages/ScanPage'
+import { ShoppingPage } from './pages/ShoppingPage'
+import { SettingsPage } from './pages/SettingsPage'
 
 function App() {
   return (
@@ -46,6 +48,22 @@ function App() {
             element={
               <ProtectedRoute>
                 <ScanPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/shopping"
+            element={
+              <ProtectedRoute>
+                <ShoppingPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <SettingsPage />
               </ProtectedRoute>
             }
           />

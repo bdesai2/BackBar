@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
@@ -30,6 +31,16 @@ export function RecipesPage() {
   const oneAwayIds: Set<string> = new Set(matching?.oneAwayFrom.map((r: RecipeWithIngredients) => r.id) ?? [])
 
   const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs)
+
+  // The "Can make" bottom tab links here with ?status=canMake; plain /recipes shows everything.
+  const [searchParams] = useSearchParams()
+  const statusParam = searchParams.get('status')
+  useEffect(() => {
+    setFilters((f) => ({
+      ...f,
+      status: statusParam === 'canMake' ? ['canMake'] : ['canMake', 'oneAway', 'impossible'],
+    }))
+  }, [statusParam, setFilters])
 
   if (loading) {
     return (
