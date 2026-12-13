@@ -22,6 +22,9 @@ export const UNTRACKED_TYPES: ReadonlySet<string> = new Set([
   // garnish, spice & pantry
   'mint', 'cinnamon_stick', 'clove', 'star_anise', 'salt', 'pepper', 'celery_salt', 'tabasco',
   'worcestershire_sauce', 'orange_flower_water', 'vanilla_extract', 'hot_chili_pepper', 'onion',
+  'fresh_ginger', 'garnish_fruit', 'fruit_puree', 'sugar_cane_juice', 'grapefruit_soda',
+  // house-made or specialty mixes we cannot ask the user to own
+  'donns_mix', 'honey_mix', 'chamomile_cordial', 'elderflower_cordial',
   // egg & dairy (also gated by user preferences, see EGG_TYPES / DAIRY_TYPES)
   'egg_white', 'egg_yolk', 'whole_egg', 'cream', 'milk', 'half_and_half', 'coconut_milk', 'coconut_cream',
 ])
