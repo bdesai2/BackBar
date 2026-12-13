@@ -1,11 +1,15 @@
 import { useState, useMemo } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
 import { violatesPrefs, type DietPrefs } from '../lib/ingredients'
+import { matchesTags, type TagFilters } from '../lib/recipeTags'
+import { drinkStats, type StrengthLabel } from '../lib/nutrition'
 
-export interface FilterOptions {
+export interface FilterOptions extends TagFilters {
   kind: ('classic' | 'twist' | 'custom' | 'mocktail')[]
   status: ('canMake' | 'oneAway' | 'impossible')[]
   search: string
+  /** Empty = any strength. */
+  strengths: StrengthLabel[]
 }
 
 const NO_DIET: DietPrefs = { no_egg: false, no_dairy: false }
@@ -20,6 +24,10 @@ export function useRecipeFilters(
     kind: ['classic', 'twist', 'custom', 'mocktail'],
     status: ['canMake', 'oneAway', 'impossible'],
     search: '',
+    strengths: [],
+    flavors: [],
+    colors: [],
+    countries: [],
   })
 
   const { no_egg, no_dairy } = diet
@@ -49,6 +57,15 @@ export function useRecipeFilters(
         (isImpossible && filters.status.includes('impossible'))
 
       if (!statusMatch) return false
+
+      // Strength
+      if (filters.strengths.length > 0) {
+        const stats = drinkStats(recipe.ingredients)
+        if (!stats || !filters.strengths.includes(stats.strength)) return false
+      }
+
+      // Flavor, colour and country
+      if (!matchesTags(recipe, filters)) return false
 
       // Filter by search
       if (filters.search) {

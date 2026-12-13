@@ -89,6 +89,9 @@ export interface Database {
           rating: number | null
           image_path: string | null
           source: string | null
+          flavors: string[]
+          color: string | null
+          origin_country: string | null
         }
         Insert: {
           id?: string
@@ -106,6 +109,9 @@ export interface Database {
           rating?: number | null
           image_path?: string | null
           source?: string | null
+          flavors?: string[]
+          color?: string | null
+          origin_country?: string | null
         }
         Update: {
           id?: string
@@ -123,6 +129,9 @@ export interface Database {
           rating?: number | null
           image_path?: string | null
           source?: string | null
+          flavors?: string[]
+          color?: string | null
+          origin_country?: string | null
         }
         Relationships: []
       }

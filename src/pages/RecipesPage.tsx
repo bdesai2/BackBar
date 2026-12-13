@@ -4,6 +4,8 @@ import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
 import { usePrefs } from '../hooks/usePrefs'
+import { COLORS, FLAVORS, countriesIn, flavorLabel } from '../lib/recipeTags'
+import { STRENGTHS } from '../lib/nutrition'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
@@ -44,6 +46,16 @@ export function RecipesPage() {
       status: statusParam === 'canMake' ? ['canMake'] : ['canMake', 'oneAway', 'impossible'],
     }))
   }, [statusParam, setFilters])
+
+  // Controlled so picking and un-picking chips never collapses the section.
+  const [tagsOpen, setTagsOpen] = useState(false)
+  const countries = countriesIn(allRecipes)
+  const activeTagCount = filters.flavors.length + filters.colors.length + filters.countries.length
+  const toggle = (key: 'flavors' | 'colors' | 'countries', value: string) =>
+    setFilters((f) => ({
+      ...f,
+      [key]: f[key].includes(value) ? f[key].filter((x) => x !== value) : [...f[key], value],
+    }))
 
   if (loading) {
     return (
@@ -170,24 +182,111 @@ export function RecipesPage() {
               </div>
             </div>
 
-            {/* Units */}
+            {/* Strength */}
             <div>
-              <p className="font-bold mb-3">Units</p>
-              <div className="flex gap-2">
-                {(['oz', 'ml'] as const).map((u) => (
+              <p className="font-bold mb-3">Strength</p>
+              <div className="flex flex-wrap gap-2">
+                {STRENGTHS.map((strength) => (
                   <button
-                    key={u}
-                    aria-pressed={prefs.units === u}
-                    onClick={() => updatePrefs({ units: u })}
+                    key={strength}
+                    aria-pressed={filters.strengths.includes(strength)}
+                    onClick={() =>
+                      setFilters((f) => ({
+                        ...f,
+                        strengths: f.strengths.includes(strength)
+                          ? f.strengths.filter((x) => x !== strength)
+                          : [...f.strengths, strength],
+                      }))
+                    }
                     className={`px-3 py-1 rounded text-sm transition-colors ${
-                      prefs.units === u ? 'neon-chip-on' : 'neon-chip'
+                      filters.strengths.includes(strength) ? 'neon-chip-on' : 'neon-chip'
                     }`}
                   >
-                    {u}
+                    {strength}
                   </button>
                 ))}
               </div>
             </div>
+
+            {/* Flavor, colour, country */}
+            <details
+              className="md:col-span-2 group"
+              open={tagsOpen}
+              onToggle={(e) => setTagsOpen((e.currentTarget as HTMLDetailsElement).open)}
+            >
+              <summary className="cursor-pointer font-bold select-none">
+                Flavor, Color &amp; Origin
+                {activeTagCount > 0 && <span className="ml-2 text-sm neon-text">{activeTagCount} selected</span>}
+              </summary>
+              <div className="mt-4 space-y-5">
+                <div>
+                  <p className="text-sm text-gray-400 mb-2">Flavor Profile</p>
+                  <div className="flex flex-wrap gap-2">
+                    {FLAVORS.map((flavor) => (
+                      <button
+                        key={flavor}
+                        aria-pressed={filters.flavors.includes(flavor)}
+                        onClick={() => toggle('flavors', flavor)}
+                        className={`px-3 py-1 rounded text-sm transition-colors ${
+                          filters.flavors.includes(flavor) ? 'neon-chip-on' : 'neon-chip'
+                        }`}
+                      >
+                        {flavorLabel(flavor)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-400 mb-2">Color</p>
+                  <div className="flex flex-wrap gap-2">
+                    {COLORS.map((c) => (
+                      <button
+                        key={c.id}
+                        aria-pressed={filters.colors.includes(c.id)}
+                        onClick={() => toggle('colors', c.id)}
+                        className={`px-3 py-1 rounded text-sm transition-colors inline-flex items-center gap-2 ${
+                          filters.colors.includes(c.id) ? 'neon-chip-on' : 'neon-chip'
+                        }`}
+                      >
+                        <span
+                          aria-hidden
+                          className="inline-block h-3 w-3 rounded-full ring-1 ring-white/40"
+                          style={{ backgroundColor: c.swatch }}
+                        />
+                        {c.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {countries.length > 0 && (
+                  <div>
+                    <p className="text-sm text-gray-400 mb-2">Country of Origin</p>
+                    <div className="flex flex-wrap gap-2">
+                      {countries.map((country) => (
+                        <button
+                          key={country}
+                          aria-pressed={filters.countries.includes(country)}
+                          onClick={() => toggle('countries', country)}
+                          className={`px-3 py-1 rounded text-sm transition-colors ${
+                            filters.countries.includes(country) ? 'neon-chip-on' : 'neon-chip'
+                          }`}
+                        >
+                          {country}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {activeTagCount > 0 && (
+                  <button
+                    onClick={() => setFilters((f) => ({ ...f, flavors: [], colors: [], countries: [] }))}
+                    className="text-sm text-gray-400 underline"
+                  >
+                    Clear these filters
+                  </button>
+                )}
+              </div>
+            </details>
 
             {/* Search */}
             <div className="md:col-span-2">
@@ -212,6 +311,10 @@ export function RecipesPage() {
                   kind: ['classic', 'twist', 'custom', 'mocktail'],
                   status: ['canMake', 'oneAway', 'impossible'],
                   search: '',
+                  strengths: [],
+                  flavors: [],
+                  colors: [],
+                  countries: [],
                 })
               }
               className="btn btn-secondary"
