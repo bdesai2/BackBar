@@ -3997,7 +3997,7 @@
         "unit": "oz",
         "text": "DOM Bénédictine",
         "source": "7.5 ml DOM Bénédictine",
-        "generic_type": null,
+        "generic_type": "benedictine",
         "optional": false
       },
       {
@@ -4708,7 +4708,7 @@
         "unit": "barspoon",
         "text": "Bénédictine",
         "source": "1 Bar Spoon Bénédictine",
-        "generic_type": null,
+        "generic_type": "benedictine",
         "optional": false
       },
       {
