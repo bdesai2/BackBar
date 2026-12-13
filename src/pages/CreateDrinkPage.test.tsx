@@ -60,12 +60,13 @@ describe('CreateDrinkPage', () => {
 
   it('saves a drink to the user and confirms', async () => {
     mocks.createDrink.mockResolvedValue({ drink: drink('Copper Hour', ['gin', 'campari']), upgrade: null })
-    mocks.saveDrink.mockResolvedValue(undefined)
+    mocks.saveDrink.mockResolvedValue('new-id-1')
     go()
     fireEvent.click(screen.getByRole('button', { name: /✨ Create a drink/ }))
     await screen.findByText('Copper Hour')
     fireEvent.click(screen.getByRole('button', { name: /save to my recipes/i }))
     await waitFor(() => expect(screen.getByText(/Saved to your recipes/)).toBeInTheDocument())
+    expect(screen.getByRole('link', { name: /see it in recipes/i })).toHaveAttribute('href', '/recipes?open=new-id-1')
     expect(mocks.saveDrink).toHaveBeenCalledWith('u1', expect.objectContaining({ name: 'Copper Hour' }), { flavors: [], strength: null, base: null, notes: '' })
   })
 

@@ -29,7 +29,8 @@ export async function createDrink(args: {
 }
 
 /** Save a generated drink as one of the user's private custom recipes. */
-export async function saveDrink(userId: string, drink: GeneratedDrink, mood: Mood): Promise<void> {
+/** Returns the new recipe's id. */
+export async function saveDrink(userId: string, drink: GeneratedDrink, mood: Mood): Promise<string> {
   const hash = await specHash(userId, drink)
   const { data, error } = await supabase.from('recipes').insert(recipeRow(userId, drink, hash, mood)).select('id').single()
   if (error) {
@@ -41,4 +42,5 @@ export async function saveDrink(userId: string, drink: GeneratedDrink, mood: Moo
     await supabase.from('recipes').delete().eq('id', data.id)
     throw new Error(ingError.message)
   }
+  return data.id
 }

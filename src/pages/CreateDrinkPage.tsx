@@ -23,12 +23,13 @@ const NOTES_MAX = 300
 type SaveState = 'idle' | 'saving' | 'saved'
 
 function DrinkPanel({
-  drink, owned, units, saveState, saveError, onSave, heading,
+  drink, owned, units, saveState, savedId, saveError, onSave, heading,
 }: {
   drink: GeneratedDrink
   owned: Record<string, string>
   units: UnitSystem
   saveState: SaveState
+  savedId?: string
   saveError: string | null
   onSave: () => void
   heading?: string
@@ -69,7 +70,7 @@ function DrinkPanel({
         <button className="btn btn-primary" disabled={saveState !== 'idle'} onClick={onSave}>
           {saveState === 'saved' ? '✓ Saved to your recipes' : saveState === 'saving' ? 'Saving…' : 'Save to my recipes'}
         </button>
-        {saveState === 'saved' && <Link to="/recipes" className="text-sm underline text-gray-300">See it in Recipes</Link>}
+        {saveState === 'saved' && <Link to={savedId ? `/recipes?open=${savedId}` : '/recipes'} className="text-sm underline text-gray-300">See it in Recipes</Link>}
       </div>
       {saveError && <p className="mt-2 text-sm text-red-400">{saveError}</p>}
     </article>
@@ -90,6 +91,7 @@ export function CreateDrinkPage() {
   const [result, setResult] = useState<DrinkResult | null>(null)
   const [usedMood, setUsedMood] = useState<Mood | null>(null)
   const [saves, setSaves] = useState<{ main: SaveState; upgrade: SaveState }>({ main: 'idle', upgrade: 'idle' })
+  const [savedIds, setSavedIds] = useState<{ main?: string; upgrade?: string }>({})
   const [saveError, setSaveError] = useState<string | null>(null)
 
   const ownedTypes = useMemo(() => [...new Set(ownedProducts.map((p: Product) => p.generic_type))], [ownedProducts])
@@ -115,6 +117,7 @@ export function CreateDrinkPage() {
     setError(null)
     setResult(null)
     setSaves({ main: 'idle', upgrade: 'idle' })
+    setSavedIds({})
     setSaveError(null)
     const mood: Mood = { flavors, strength, base, notes: notes.replace(/\s+/g, ' ').trim() }
     try {
@@ -141,7 +144,8 @@ export function CreateDrinkPage() {
     setSaves((s) => ({ ...s, [which]: 'saving' }))
     setSaveError(null)
     try {
-      await saveDrink(user.id, drink, usedMood)
+      const id = await saveDrink(user.id, drink, usedMood)
+      setSavedIds((s) => ({ ...s, [which]: id }))
       setSaves((s) => ({ ...s, [which]: 'saved' }))
     } catch (e) {
       setSaves((s) => ({ ...s, [which]: 'idle' }))
@@ -242,6 +246,7 @@ export function CreateDrinkPage() {
               owned={ownedNames(result.drink)}
               units={prefs.units}
               saveState={saves.main}
+              savedId={savedIds.main}
               saveError={saveError}
               onSave={() => save('main')}
               heading="Made with what you have"
@@ -257,6 +262,7 @@ export function CreateDrinkPage() {
                   owned={ownedNames(result.upgrade.drink)}
                   units={prefs.units}
                   saveState={saves.upgrade}
+                  savedId={savedIds.upgrade}
                   saveError={null}
                   onSave={() => save('upgrade')}
                   heading={`Needs ${ingredientLabel(result.upgrade.bottle_type)}`}

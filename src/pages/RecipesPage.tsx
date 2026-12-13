@@ -38,8 +38,9 @@ export function RecipesPage() {
   const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs)
 
   // The "Can make" bottom tab links here with ?status=canMake; plain /recipes shows everything.
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const statusParam = searchParams.get('status')
+  const openId = searchParams.get('open')
   useEffect(() => {
     setFilters((f) => ({
       ...f,
@@ -56,6 +57,16 @@ export function RecipesPage() {
       ...f,
       [key]: f[key].includes(value) ? f[key].filter((x) => x !== value) : [...f[key], value],
     }))
+
+  // /recipes?open=<id> (e.g. from "See it in Recipes" after saving) opens that recipe once it has loaded.
+  useEffect(() => {
+    if (!openId) return
+    const found = allRecipes.find((r) => r.id === openId)
+    if (found) {
+      setSelectedRecipe(found)
+      setSearchParams((p) => { p.delete('open'); return p }, { replace: true })
+    }
+  }, [openId, allRecipes, setSearchParams])
 
   if (loading) {
     return (
