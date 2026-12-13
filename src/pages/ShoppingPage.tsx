@@ -1,18 +1,21 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
-import { rankPurchasesByType, type RecipeWithIngredients } from '../lib/matching'
+import { MiniRecipeCard } from '../components/MiniRecipeCard'
+import { RecipeModal } from '../components/RecipeModal'
+import { missingIngredientsForRecipe, ownedNamesForRecipe, rankPurchasesByType, type RecipeWithIngredients } from '../lib/matching'
 import { ingredientLabel } from '../lib/units'
-
-const names = (rs: RecipeWithIngredients[]) => rs.map((r) => r.name).join(', ')
 
 export function ShoppingPage() {
   const { user } = useAuth()
   const { recipes, ownedProducts, loading, error } = useMatching(user?.id ?? null)
   const { prefs } = usePrefs(user?.id ?? null)
+
+  const [selected, setSelected] = useState<RecipeWithIngredients | null>(null)
+  const missingFor = (r: RecipeWithIngredients) => missingIngredientsForRecipe(ownedProducts, r).map((i) => i.generic_type)
 
   const ranked = useMemo(() => rankPurchasesByType(ownedProducts, recipes, prefs), [ownedProducts, recipes, prefs])
 
@@ -63,13 +66,20 @@ export function ShoppingPage() {
                   {item.unlocks.length > 0 && (
                     <details className="mt-2 text-sm">
                       <summary className="cursor-pointer neon-text">See the drinks</summary>
-                      <p className="mt-1 text-gray-300">{names(item.unlocks)}</p>
+                      <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2" data-testid="unlock-cards">
+                        {item.unlocks.map((r) => <MiniRecipeCard key={r.id} recipe={r} onOpen={setSelected} />)}
+                      </div>
                     </details>
                   )}
                   {item.closer.length > 0 && (
                     <details className="mt-2 text-sm">
                       <summary className="cursor-pointer text-gray-400">Also gets closer</summary>
-                      <p className="mt-1 text-gray-300">{names(item.closer)}</p>
+                      <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2" data-testid="closer-cards">
+                        {item.closer.map((r) => {
+                          const rest = missingFor(r).filter((t) => t !== item.genericType).map(ingredientLabel)
+                          return <MiniRecipeCard key={r.id} recipe={r} note={rest.length > 0 ? `Still needs ${rest.join(', ')}` : undefined} onOpen={setSelected} />
+                        })}
+                      </div>
                     </details>
                   )}
                 </div>
@@ -82,6 +92,17 @@ export function ShoppingPage() {
           Any bottle of the right type works; we assume sugar, lemon, lime, eggs, herbs and pantry items. Egg and dairy drinks are skipped if you turned those off in Settings.
         </p>
       </div>
+
+      {selected && (
+        <RecipeModal
+          recipe={selected}
+          canMake={missingFor(selected).length === 0}
+          units={prefs.units}
+          missing={missingFor(selected)}
+          owned={ownedNamesForRecipe(ownedProducts, selected)}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </>
   )
 }
