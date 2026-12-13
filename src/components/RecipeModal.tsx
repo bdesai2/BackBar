@@ -3,6 +3,7 @@ import type { RecipeWithIngredients } from '../lib/matching'
 import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
 import { extraIngredients } from '../lib/ingredients'
 import { RecipeImage } from './RecipeImage'
+import { drinkStats } from '../lib/nutrition'
 
 interface RecipeModalProps {
   recipe: RecipeWithIngredients
@@ -20,6 +21,7 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
   const missingSet = new Set(missing)
+  const stats = drinkStats(recipe.ingredients)
 
   const steps = Array.isArray(recipe.steps) ? recipe.steps : []
 
@@ -45,6 +47,23 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
           <div className="h-64 bg-gray-800 rounded overflow-hidden">
             <RecipeImage src={recipeImageUrl(recipe.image_path)} alt={recipe.name} large />
           </div>
+
+          {/* Strength and calories (estimates) */}
+          {stats && (
+            <div className="grid grid-cols-2 gap-4" data-testid="recipe-stats">
+              <div className="bg-gray-800/50 p-4 rounded">
+                <p className="text-gray-400 text-sm">Strength</p>
+                <p className="text-lg font-bold">
+                  {stats.strength}
+                  {stats.strength !== 'Non-alcoholic' && <span className="text-sm font-normal text-gray-300"> · ~{stats.abv}% ABV</span>}
+                </p>
+              </div>
+              <div className="bg-gray-800/50 p-4 rounded">
+                <p className="text-gray-400 text-sm">Calories</p>
+                <p className="text-lg font-bold">~{stats.calories} <span className="text-sm font-normal text-gray-300">kcal</span></p>
+              </div>
+            </div>
+          )}
 
           {/* Quick Info */}
           <div className="grid grid-cols-2 gap-4">
