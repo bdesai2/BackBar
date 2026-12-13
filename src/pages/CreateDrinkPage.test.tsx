@@ -44,7 +44,7 @@ describe('CreateDrinkPage', () => {
 
     expect(await screen.findByText('Copper Hour')).toBeInTheDocument()
     expect(mocks.createDrink).toHaveBeenCalledWith(
-      expect.objectContaining({ mood: { flavors: ['citrus'], strength: 'strong', base: null }, ownedBottleTypes: ['gin', 'campari'], diet: { no_egg: true, no_dairy: true } })
+      expect.objectContaining({ mood: { flavors: ['citrus'], strength: 'strong', base: null, notes: '' }, ownedBottleTypes: ['gin', 'campari'], diet: { no_egg: true, no_dairy: true } })
     )
     expect(screen.getAllByText(/Tanqueray London Dry/).length).toBeGreaterThan(0)
     expect(screen.getByText(/One bottle away: add Sweet vermouth/)).toBeInTheDocument()
@@ -66,9 +66,27 @@ describe('CreateDrinkPage', () => {
     await screen.findByText('Copper Hour')
     fireEvent.click(screen.getByRole('button', { name: /save to my recipes/i }))
     await waitFor(() => expect(screen.getByText(/Saved to your recipes/)).toBeInTheDocument())
-    expect(mocks.saveDrink).toHaveBeenCalledWith('u1', expect.objectContaining({ name: 'Copper Hour' }), { flavors: [], strength: null, base: null })
+    expect(mocks.saveDrink).toHaveBeenCalledWith('u1', expect.objectContaining({ name: 'Copper Hour' }), { flavors: [], strength: null, base: null, notes: '' })
   })
 
+  it('sends what you type about the occasion, tidied up, and keeps it for saving', async () => {
+    mocks.createDrink.mockResolvedValue({ drink: drink('Copper Hour', ['gin', 'campari']), upgrade: null })
+    mocks.saveDrink.mockResolvedValue(undefined)
+    go()
+    fireEvent.change(screen.getByLabelText(/tell us more/i), { target: { value: '  Birthday   for a friend\n who loves gardening ' } })
+    fireEvent.click(screen.getByRole('button', { name: /✨ Create a drink/ }))
+    await screen.findByText('Copper Hour')
+    expect(mocks.createDrink).toHaveBeenCalledWith(
+      expect.objectContaining({ mood: expect.objectContaining({ notes: 'Birthday for a friend who loves gardening' }) })
+    )
+    fireEvent.click(screen.getByRole('button', { name: /save to my recipes/i }))
+    await waitFor(() => expect(mocks.saveDrink).toHaveBeenCalled())
+    expect(mocks.saveDrink.mock.calls[0][2].notes).toBe('Birthday for a friend who loves gardening')
+  })
+  it('caps the text box at 300 characters', () => {
+    go()
+    expect(screen.getByLabelText(/tell us more/i)).toHaveAttribute('maxlength', '300')
+  })
   it('limits the mood to three flavors', () => {
     go()
     for (const f of ['Citrus', 'Fruity', 'Tropical', 'Sweet']) fireEvent.click(screen.getByRole('button', { name: f }))

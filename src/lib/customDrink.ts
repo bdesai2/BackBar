@@ -41,6 +41,8 @@ export interface Mood {
   flavors: string[]
   strength: StrengthChoice | null
   base: string | null
+  /** The user's own words: an occasion, interests, tastes. */
+  notes?: string
 }
 
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -138,7 +140,7 @@ export function recipeRow(userId: string, drink: GeneratedDrink, hash: string, m
     name: drink.name,
     kind: 'custom' as const,
     spec_hash: hash,
-    specs: { serves: '1', method: drink.steps.join(' '), generated: true, mood: { flavors: mood.flavors, strength: mood.strength, base: mood.base } },
+    specs: { serves: '1', method: drink.steps.join(' '), generated: true, mood: { flavors: mood.flavors, strength: mood.strength, base: mood.base, notes: mood.notes ?? '' } },
     glass: drink.glass,
     garnish: drink.garnish,
     steps: drink.steps,

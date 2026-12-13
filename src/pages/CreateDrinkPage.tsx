@@ -18,6 +18,8 @@ const STRENGTHS: { id: StrengthChoice | null; label: string }[] = [
   { id: null, label: 'Any' }, { id: 'light', label: 'Light' }, { id: 'medium', label: 'Medium' }, { id: 'strong', label: 'Strong' },
 ]
 
+const NOTES_MAX = 300
+
 type SaveState = 'idle' | 'saving' | 'saved'
 
 function DrinkPanel({
@@ -82,6 +84,7 @@ export function CreateDrinkPage() {
   const [flavors, setFlavors] = useState<string[]>([])
   const [strength, setStrength] = useState<StrengthChoice | null>(null)
   const [base, setBase] = useState<string | null>(null)
+  const [notes, setNotes] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<DrinkResult | null>(null)
@@ -113,7 +116,7 @@ export function CreateDrinkPage() {
     setResult(null)
     setSaves({ main: 'idle', upgrade: 'idle' })
     setSaveError(null)
-    const mood: Mood = { flavors, strength, base }
+    const mood: Mood = { flavors, strength, base, notes: notes.replace(/\s+/g, ' ').trim() }
     try {
       const res = await createDrink({
         ownedBottleTypes: ownedTypes,
@@ -166,6 +169,21 @@ export function CreateDrinkPage() {
           </div>
         ) : (
           <div className="card space-y-5">
+            <div>
+              <label htmlFor="notes" className="font-bold mb-2 block">
+                Tell us more <span className="text-sm font-normal text-gray-400">(optional)</span>
+              </label>
+              <textarea
+                id="notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                maxLength={NOTES_MAX}
+                rows={3}
+                placeholder="An occasion, interests or tastes, e.g. 'Birthday for a friend who loves gardening and hates anything too sweet', or 'a cozy drink for a snowy night'"
+                className="input w-full"
+              />
+              <p className="mt-1 text-xs text-gray-500 text-right">{notes.length}/{NOTES_MAX}</p>
+            </div>
             <div>
               <p className="font-bold mb-2">Mood <span className="text-sm font-normal text-gray-400">(pick up to 3, or none to surprise you)</span></p>
               <div className="flex flex-wrap gap-2">
