@@ -5,12 +5,11 @@ import { useMatching } from '../hooks/useMatching'
 import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { createDrink, saveDrink } from '../lib/customDrinkApi'
-import type { DrinkResult, GeneratedDrink, Mood, StrengthChoice } from '../lib/customDrink'
+import { allKnownTypes, type DrinkResult, type GeneratedDrink, type Mood, type StrengthChoice } from '../lib/customDrink'
 import { FLAVORS, flavorLabel } from '../lib/recipeTags'
-import { drinkStats } from '../lib/nutrition'
-import { GENERIC_PRODUCTS } from '../lib/referenceProducts'
+import { DrinkPanel, type SaveState } from '../components/DrinkPanel'
 import { isTrackedType } from '../lib/ingredients'
-import { formatAmount, ingredientLabel, type UnitSystem } from '../lib/units'
+import { ingredientLabel } from '../lib/units'
 import { ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching'
 import type { Product } from '../lib/matching'
 
@@ -19,63 +18,6 @@ const STRENGTHS: { id: StrengthChoice | null; label: string }[] = [
 ]
 
 const NOTES_MAX = 300
-
-type SaveState = 'idle' | 'saving' | 'saved'
-
-function DrinkPanel({
-  drink, owned, units, saveState, savedId, saveError, onSave, heading,
-}: {
-  drink: GeneratedDrink
-  owned: Record<string, string>
-  units: UnitSystem
-  saveState: SaveState
-  savedId?: string
-  saveError: string | null
-  onSave: () => void
-  heading?: string
-}) {
-  const stats = drinkStats(drink.ingredients)
-  return (
-    <article className="card" data-testid="drink-panel">
-      {heading && <p className="text-xs uppercase tracking-wide neon-text mb-1">{heading}</p>}
-      <h2 className="text-2xl font-bold">{drink.name}</h2>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {drink.flavors.map((f) => (
-          <span key={f} className="neon-chip rounded-full px-2 py-0.5 text-[11px]">{flavorLabel(f)}</span>
-        ))}
-      </div>
-      {stats && (
-        <p className="mt-3 text-sm text-gray-300">
-          💪 {stats.strength}
-          {stats.strength !== 'Non-alcoholic' && ` · ~${stats.abv}% ABV`} · 🔥 ~{stats.calories} kcal · 🥃 {drink.glass}
-        </p>
-      )}
-      <ul className="mt-4 space-y-1 text-sm">
-        {drink.ingredients.map((ing, i) => (
-          <li key={i} className="flex justify-between gap-3 border-b border-white/10 py-1 last:border-0">
-            <span>
-              {owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)}
-              {ing.optional && <span className="text-gray-500"> (optional)</span>}
-            </span>
-            <span className="font-mono neon-text">{formatAmount(ing.amount, ing.unit, units)}</span>
-          </li>
-        ))}
-      </ul>
-      {drink.garnish && <p className="mt-3 text-sm text-gray-300">✨ {drink.garnish}</p>}
-      <ol className="mt-3 list-decimal pl-5 text-sm text-gray-200 space-y-1">
-        {drink.steps.map((s, i) => <li key={i}>{s}</li>)}
-      </ol>
-      {drink.note && <p className="mt-3 text-sm text-blue-200">💡 {drink.note}</p>}
-      <div className="mt-4 flex items-center gap-3">
-        <button className="btn btn-primary" disabled={saveState !== 'idle'} onClick={onSave}>
-          {saveState === 'saved' ? '✓ Saved to your recipes' : saveState === 'saving' ? 'Saving…' : 'Save to my recipes'}
-        </button>
-        {saveState === 'saved' && <Link to={savedId ? `/recipes?open=${savedId}` : '/recipes'} className="text-sm underline text-gray-300">See it in Recipes</Link>}
-      </div>
-      {saveError && <p className="mt-2 text-sm text-red-400">{saveError}</p>}
-    </article>
-  )
-}
 
 export function CreateDrinkPage() {
   const { user } = useAuth()
@@ -99,11 +41,7 @@ export function CreateDrinkPage() {
     () => [...new Set(ownedProducts.filter((p: Product) => p.category === 'spirit').map((p: Product) => p.generic_type))],
     [ownedProducts]
   )
-  const knownTypes = useMemo(() => {
-    const t = new Set<string>(GENERIC_PRODUCTS.map(([type]) => type))
-    for (const r of recipes) for (const i of r.ingredients) t.add(i.generic_type)
-    return [...t].filter(isTrackedType)
-  }, [recipes])
+  const knownTypes = useMemo(() => allKnownTypes(recipes).filter(isTrackedType), [recipes])
 
   const ownedNames = (drink: GeneratedDrink) =>
     ownedNamesForRecipe(ownedProducts, { ingredients: drink.ingredients } as unknown as RecipeWithIngredients)
@@ -163,6 +101,9 @@ export function CreateDrinkPage() {
           <h1 className="text-3xl font-bold mb-2">✨ Create a drink</h1>
           <p className="text-gray-400">
             We'll invent a cocktail from the bottles you own. Your creations are private, and we'll also tell you which one bottle would unlock a more adventurous drink.
+          </p>
+          <p className="mt-2 text-sm text-gray-400">
+            Already have a recipe? <Link to="/import" className="underline">Add one from a link or a description</Link>.
           </p>
         </div>
 

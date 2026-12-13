@@ -2,7 +2,8 @@ import { supabase } from './supabase'
 import { functionErrorMessage } from './functionError'
 import {
   checkResult, ingredientRows, recipeRow, specHash, stapleTypes,
-  type DrinkResult, type GeneratedDrink, type Mood,
+  IMPORTED_LIMITS, sanitizeDrink,
+  type DrinkResult, type GeneratedDrink, type ImportMeta, type Mood,
 } from './customDrink'
 import type { DietPrefs } from './ingredients'
 
@@ -28,11 +29,24 @@ export async function createDrink(args: {
   return checkResult(data, args.ownedBottleTypes, args.diet)
 }
 
-/** Save a generated drink as one of the user's private custom recipes. */
-/** Returns the new recipe's id. */
-export async function saveDrink(userId: string, drink: GeneratedDrink, mood: Mood): Promise<string> {
+/**
+ * Turn a recipe link or a typed description into a drink. The result is not checked against the inventory,
+ * since the user may not own everything in it. Throws a user-facing Error.
+ */
+export async function importDrink(args: { url?: string; text?: string; knownTypes: string[] }): Promise<GeneratedDrink> {
+  const { data, error } = await supabase.functions.invoke('import-recipe', {
+    body: { url: args.url, text: args.text, known_types: args.knownTypes },
+  })
+  if (error) throw new Error(await functionErrorMessage(error, 'Could not import that recipe'))
+  const drink = sanitizeDrink((data as { drink?: unknown } | null)?.drink, IMPORTED_LIMITS)
+  if (!drink) throw new Error('We could not turn that into a recipe. Try adding the ingredients and amounts.')
+  return drink
+}
+
+/** Save a generated or imported drink as one of the user's private custom recipes. Returns the new recipe's id. */
+export async function saveDrink(userId: string, drink: GeneratedDrink, mood: Mood, imported?: ImportMeta): Promise<string> {
   const hash = await specHash(userId, drink)
-  const { data, error } = await supabase.from('recipes').insert(recipeRow(userId, drink, hash, mood)).select('id').single()
+  const { data, error } = await supabase.from('recipes').insert(recipeRow(userId, drink, hash, mood, imported)).select('id').single()
   if (error) {
     if (error.code === '23505') throw new Error('You already saved this drink.')
     throw new Error(error.message)

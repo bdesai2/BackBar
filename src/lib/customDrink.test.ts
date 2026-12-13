@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { checkResult, sanitizeDrink, specHash, missingTypes, stapleTypes, recipeRow, ingredientRows } from './customDrink'
+import { checkResult, sanitizeDrink, specHash, missingTypes, stapleTypes, recipeRow, ingredientRows, IMPORTED_LIMITS, allKnownTypes } from './customDrink'
 
 const diet = { no_egg: false, no_dairy: false }
 const drink = (ingredients: unknown[], over: object = {}) => ({
@@ -95,5 +95,33 @@ describe('saving', () => {
       { recipe_id: 'r1', generic_type: 'gin', amount: 2, unit: 'oz', optional: false },
       { recipe_id: 'r1', generic_type: 'lemon_juice', amount: 0.75, unit: 'oz', optional: false },
     ])
+  })
+})
+
+describe('imported drinks', () => {
+  const raw = (n: number, amount = 1) => ({
+    name: 'Punch', glass: 'tiki', garnish: null, steps: ['Stir.'], note: '', flavors: [], color: 'red',
+    ingredients: Array.from({ length: n }, (_, i) => ({ generic_type: `t${i}`, amount, unit: 'oz', optional: false })),
+  })
+  it('allows roomier batches than generated drinks', () => {
+    expect(sanitizeDrink(raw(12))).toBeNull()
+    expect(sanitizeDrink(raw(12), IMPORTED_LIMITS)).not.toBeNull()
+    expect(sanitizeDrink(raw(3, 40))).toBeNull()
+    expect(sanitizeDrink(raw(3, 40), IMPORTED_LIMITS)).not.toBeNull()
+    expect(sanitizeDrink(raw(3, 100), IMPORTED_LIMITS)).toBeNull()
+  })
+  it('saves a private row marked imported, with the source and no mood', () => {
+    const d = sanitizeDrink(raw(3))!
+    const row = recipeRow('u1', d, 'h', { flavors: [], strength: null, base: null }, { source: 'example.com', url: 'https://example.com/x' })
+    expect(row).toMatchObject({ user_id: 'u1', kind: 'custom', source: 'example.com' })
+    expect(row.specs).toMatchObject({ imported: true, source_url: 'https://example.com/x' })
+    expect(row.specs).not.toHaveProperty('generated')
+    expect(row.specs).not.toHaveProperty('mood')
+  })
+  it('lists catalog and recipe types, staples included', () => {
+    const t = allKnownTypes([{ ingredients: [{ generic_type: 'lemon_juice' }, { generic_type: 'zzz_new' }] }])
+    expect(t).toContain('gin')
+    expect(t).toContain('zzz_new')
+    expect(new Set(t).size).toBe(t.length)
   })
 })

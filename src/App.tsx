@@ -12,6 +12,7 @@ import { ThemeShell } from './components/ThemeShell'
 import { ShoppingPage } from './pages/ShoppingPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { CreateDrinkPage } from './pages/CreateDrinkPage'
+import { ImportRecipePage } from './pages/ImportRecipePage'
 
 function App() {
   return (
@@ -43,6 +44,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <CreateDrinkPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/import"
+            element={
+              <ProtectedRoute>
+                <ImportRecipePage />
               </ProtectedRoute>
             }
           />

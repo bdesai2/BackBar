@@ -1,4 +1,5 @@
 import { FLAVORS, COLORS } from './recipeTags'
+import { GENERIC_PRODUCTS } from './referenceProducts'
 import { UNTRACKED_TYPES, isTrackedType, ownedTypeSet, violatesPrefs, type DietPrefs } from './ingredients'
 
 export const UNITS = ['oz', 'dash', 'drop', 'tsp', 'tbsp', 'barspoon', 'ea', 'top'] as const
@@ -47,8 +48,17 @@ export interface Mood {
 
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
+export interface SanitizeLimits {
+  maxAmount: number
+  maxIngredients: number
+}
+
+const GENERATED_LIMITS: SanitizeLimits = { maxAmount: 12, maxIngredients: 9 }
+/** Imported recipes can be punches and batches, so they get roomier limits. */
+export const IMPORTED_LIMITS: SanitizeLimits = { maxAmount: 64, maxIngredients: 14 }
+
 /** Shape-check a drink from the model. Returns null if it is unusable. Does not check the user's inventory. */
-export function sanitizeDrink(raw: unknown): GeneratedDrink | null {
+export function sanitizeDrink(raw: unknown, limits: SanitizeLimits = GENERATED_LIMITS): GeneratedDrink | null {
   if (!raw || typeof raw !== 'object') return null
   const r = raw as Record<string, unknown>
   const name = str(r.name, 60)
@@ -59,11 +69,11 @@ export function sanitizeDrink(raw: unknown): GeneratedDrink | null {
     const ing = i as Record<string, unknown>
     const type = typeof ing?.generic_type === 'string' ? ing.generic_type : ''
     const amount = typeof ing?.amount === 'number' ? ing.amount : NaN
-    if (!SLUG.test(type) || !Number.isFinite(amount) || amount <= 0 || amount > 12) return null
+    if (!SLUG.test(type) || !Number.isFinite(amount) || amount <= 0 || amount > limits.maxAmount) return null
     if (!(UNITS as readonly string[]).includes(String(ing.unit))) return null
     ingredients.push({ generic_type: type, amount, unit: ing.unit as DrinkIngredient['unit'], optional: ing.optional === true })
   }
-  if (ingredients.length < 2 || ingredients.length > 9) return null
+  if (ingredients.length < 2 || ingredients.length > limits.maxIngredients) return null
 
   const steps = (Array.isArray(r.steps) ? r.steps : []).map((s) => str(s, 240)).filter(Boolean).slice(0, 8)
   if (steps.length === 0) return null
@@ -133,20 +143,29 @@ export async function specHash(userId: string, drink: GeneratedDrink): Promise<s
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
+/** Where an imported recipe came from: a host name (link) or 'My own' (typed description). */
+export interface ImportMeta {
+  source: string
+  url?: string
+}
+
 /** Database rows for saving a drink as a private custom recipe. */
-export function recipeRow(userId: string, drink: GeneratedDrink, hash: string, mood: Mood) {
+export function recipeRow(userId: string, drink: GeneratedDrink, hash: string, mood: Mood, imported?: ImportMeta) {
+  const specs = imported
+    ? { serves: '1', method: drink.steps.join(' '), imported: true, ...(imported.url ? { source_url: imported.url.slice(0, 500) } : {}) }
+    : { serves: '1', method: drink.steps.join(' '), generated: true, mood: { flavors: mood.flavors, strength: mood.strength, base: mood.base, notes: mood.notes ?? '' } }
   return {
     user_id: userId,
     name: drink.name,
     kind: 'custom' as const,
     spec_hash: hash,
-    specs: { serves: '1', method: drink.steps.join(' '), generated: true, mood: { flavors: mood.flavors, strength: mood.strength, base: mood.base, notes: mood.notes ?? '' } },
+    specs,
     glass: drink.glass,
     garnish: drink.garnish,
     steps: drink.steps,
     note: drink.note || null,
     tested: false,
-    source: 'AI',
+    source: imported ? imported.source.slice(0, 80) : 'AI',
     flavors: drink.flavors,
     color: drink.color,
   }
@@ -160,4 +179,11 @@ export function ingredientRows(recipeId: string, drink: GeneratedDrink) {
     unit: i.unit,
     optional: i.optional,
   }))
+}
+
+/** Every ingredient type the app knows: the product catalog plus whatever the recipes use. Staples included. */
+export function allKnownTypes(recipes: { ingredients: { generic_type: string }[] }[]): string[] {
+  const t = new Set<string>(GENERIC_PRODUCTS.map(([type]) => type))
+  for (const r of recipes) for (const i of r.ingredients) t.add(i.generic_type)
+  return [...t]
 }

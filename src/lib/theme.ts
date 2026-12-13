@@ -13,7 +13,7 @@ export function themeFor(pathname: string, search = ''): NeonTheme {
   if (pathname.startsWith('/recipes')) {
     return search.includes('status=canMake') ? { main: '#ffb02e', second: '#4ade80' } : { main: CYAN, second: PINK }
   }
-  if (pathname.startsWith('/create')) return { main: '#c084fc', second: CYAN }
+  if (pathname.startsWith('/create') || pathname.startsWith('/import')) return { main: '#c084fc', second: CYAN }
   if (pathname.startsWith('/inventory')) return { main: '#ffe45c', second: '#ff5a36' }
   if (pathname.startsWith('/scan')) return { main: PINK, second: CYAN }
   if (pathname.startsWith('/shopping')) return { main: '#a3e635', second: PINK }

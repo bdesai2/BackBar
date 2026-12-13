@@ -104,7 +104,10 @@ export function RecipesPage() {
         <div className="mb-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
             <h1 className="text-4xl font-bold">🍸 Recipes</h1>
-            <Link to="/create" className="btn btn-primary text-sm">✨ Create a drink</Link>
+            <div className="flex flex-wrap gap-2">
+              <Link to="/import" className="btn btn-secondary text-sm">📥 Add a recipe</Link>
+              <Link to="/create" className="btn btn-primary text-sm">✨ Create a drink</Link>
+            </div>
           </div>
           <p className="text-gray-400">
             {filtered.length} recipe{filtered.length !== 1 ? 's' : ''} found
