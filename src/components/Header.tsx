@@ -22,6 +22,8 @@ export function Header() {
         {user && (
           <div className="hidden sm:flex items-center gap-4">
             <span className="text-sm text-gray-400">{user.email}</span>
+            <Link to="/import" className="btn btn-secondary text-sm">📥 Add recipe</Link>
+            <Link to="/create" className="btn btn-secondary text-sm">✨ Create recipe</Link>
             <button
               onClick={handleLogout}
               className="btn btn-secondary text-sm"
