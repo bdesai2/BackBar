@@ -7,7 +7,13 @@ const data = JSON.parse(readFileSync('data/iba/structured.json', 'utf8'))
 // Recipes skipped because they need house-made mixes we can't ask a user to own.
 const SKIP = new Set(['zombie', 've-n-to'])
 // IBA pages don't list a glass and the method text doesn't name one.
-const GLASS_OVERRIDE = { 'missionarys-downfall': 'highball', 'pisco-punch': 'highball' }
+const GLASS_OVERRIDE = {
+  'missionarys-downfall': 'highball', 'pisco-punch': 'highball',
+  // inferred "coupe" from generic "cocktail glass" wording, but these are served in other glasses
+  mojito: 'highball', 'pina-colada': 'hurricane', 'chartreuse-swizzle': 'highball', 'russian-spring-punch': 'highball',
+  'gin-fizz': 'highball', 'planters-punch': 'hurricane', 'three-dots-and-a-dash': 'tiki', 'dons-special-daiquiri': 'tiki',
+  canchanchara: 'rocks', 'porn-star-martini': 'coupe', 'champagne-cocktail': 'flute', kir: 'wine', 'old-cuban': 'coupe',
+}
 
 function inferGlass(r) {
   if (GLASS_OVERRIDE[r.slug]) return GLASS_OVERRIDE[r.slug]
@@ -26,7 +32,9 @@ function inferGlass(r) {
   throw new Error(`no glass for ${r.slug}`)
 }
 
-const q = (s) => `'${String(s).replace(/'/g, "''")}'`
+// no ';' inside string literals: some SQL editors split statements on it even within quotes
+const clean = (s) => String(s).replace(/;\s*/g, ', ')
+const q = (s) => `'${clean(s).replace(/'/g, "''")}'`
 const j = (o) => `${q(JSON.stringify(o))}::jsonb`
 // nearest quarter ounce (bartending convention), never below 1/4 for measured liquids
 const quarter = (oz) => Math.max(0.25, Math.round(oz * 4) / 4)

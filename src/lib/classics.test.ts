@@ -57,6 +57,10 @@ describe('generated migration', () => {
       expect(sql).not.toContain(`('${name}', 'classic'`)
     }
   })
+  it('has no semicolons except the two statement ends (SQL editors split on them)', () => {
+    const body = sql.split('\n').filter((l) => !l.startsWith('--')).join('\n')
+    expect(body.match(/;/g)).toHaveLength(2)
+  })
   it('is re-runnable and credits IBA', () => {
     expect(sql).toMatch(/where not exists/)
     expect(sql).toContain("'IBA'")

@@ -17,14 +17,21 @@ function parseLine(line) {
   const name = m[3].trim()
   if (unit === 'ml') { amount = round(amount / ML_PER_OZ); unit = 'oz' }
   else if (unit === 'cl') { amount = round((amount * 10) / ML_PER_OZ); unit = 'oz' }
-  if (amount == null) { amount = 1; unit = /top|fill|splash|pinch/i.test(clean) ? 'top' : 'ea' }
+  if (amount == null) {
+    amount = 1
+    unit = /dash/i.test(clean) ? 'dash' : /drop/i.test(clean) ? 'drop' : /top|fill|splash|pinch/i.test(clean) ? 'top' : 'ea'
+  } else if (!unit && amount >= 15) {
+    // "90 Fresh Pineapple Juice": a bare large number on IBA's site is millilitres
+    amount = round(amount / ML_PER_OZ); unit = 'oz'
+  }
   if (!unit) unit = 'ea'
   return { amount, unit, text: name || clean, source: clean }
 }
 
 const unmapped = new Set()
 const out = raw.map((r) => {
-  const ingredients = r.ingredients.map((line) => {
+  // the site splits "Maraschino Luxardo" over two lines; the second line is just a brand
+  const ingredients = r.ingredients.filter((l) => !/^luxardo$/i.test(l.trim())).map((line) => {
     const p = parseLine(line)
     const rule = rules.find((x) => x.re.test(p.source))
     if (!rule) unmapped.add(p.source)

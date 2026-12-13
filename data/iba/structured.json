@@ -139,14 +139,6 @@
         "optional": false
       },
       {
-        "amount": 1,
-        "unit": "ea",
-        "text": "Luxardo",
-        "source": "Luxardo",
-        "generic_type": "maraschino_liqueur",
-        "optional": false
-      },
-      {
         "amount": 0.51,
         "unit": "oz",
         "text": "Fresh Lemon Juice",
@@ -497,14 +489,6 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
-        "text": "Luxardo",
-        "source": "Luxardo",
-        "generic_type": "maraschino_liqueur",
-        "optional": false
-      },
-      {
-        "amount": 1,
         "unit": "barspoon",
         "text": "Curacao",
         "source": "1 Bar Spoon Curacao",
@@ -699,14 +683,6 @@
         "optional": false
       },
       {
-        "amount": 1,
-        "unit": "ea",
-        "text": "Luxardo",
-        "source": "Luxardo",
-        "generic_type": "maraschino_liqueur",
-        "optional": false
-      },
-      {
         "amount": 0.34,
         "unit": "oz",
         "text": "Fresh Lemon Juice",
@@ -763,7 +739,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few drops of Grand Marnier (optional)",
         "source": "Few drops of Grand Marnier (optional)",
         "generic_type": "grand_marnier",
@@ -865,7 +841,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few Drops of Egg White",
         "source": "Few Drops of Egg White",
         "generic_type": "egg_white",
@@ -1683,7 +1659,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "dash",
         "text": "of Angostura Bitters (optional)",
         "source": "Dash of Angostura Bitters (optional)",
         "generic_type": "angostura_aromatic",
@@ -1754,16 +1730,16 @@
         "optional": false
       },
       {
-        "amount": 90,
-        "unit": "ea",
+        "amount": 3.04,
+        "unit": "oz",
         "text": "Fresh Pineapple Juice",
         "source": "90 Fresh Pineapple Juice",
         "generic_type": "pineapple_juice",
         "optional": false
       },
       {
-        "amount": 30,
-        "unit": "ea",
+        "amount": 1.01,
+        "unit": "oz",
         "text": "Fresh Lime Juice",
         "source": "30 Fresh Lime Juice",
         "generic_type": "lime_juice",
@@ -1843,7 +1819,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few Drops of Egg White (Optional)",
         "source": "Few Drops of Egg White (Optional)",
         "generic_type": "egg_white",
@@ -2070,14 +2046,6 @@
         "unit": "oz",
         "text": "Maraschino",
         "source": "22.5 ml Maraschino",
-        "generic_type": "maraschino_liqueur",
-        "optional": false
-      },
-      {
-        "amount": 1,
-        "unit": "ea",
-        "text": "Luxardo",
-        "source": "Luxardo",
         "generic_type": "maraschino_liqueur",
         "optional": false
       },
@@ -2385,14 +2353,6 @@
         "unit": "barspoon",
         "text": "Maraschino",
         "source": "1 Bar Spoon Maraschino",
-        "generic_type": "maraschino_liqueur",
-        "optional": false
-      },
-      {
-        "amount": 1,
-        "unit": "ea",
-        "text": "Luxardo",
-        "source": "Luxardo",
         "generic_type": "maraschino_liqueur",
         "optional": false
       },
@@ -2860,7 +2820,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few Drops of Egg White",
         "source": "Few Drops of Egg White",
         "generic_type": "egg_white",
@@ -2970,7 +2930,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "dash",
         "text": "Few Dashes Angostura Bitters",
         "source": "Few Dashes Angostura Bitters",
         "generic_type": "angostura_aromatic",
@@ -2978,7 +2938,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "dash",
         "text": "Few Dashes Plain Water",
         "source": "Few Dashes Plain Water",
         "generic_type": "water",
@@ -4026,7 +3986,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "dash",
         "text": "A dash of Angostura bitters",
         "source": "A dash of Angostura bitters",
         "generic_type": "angostura_aromatic",
@@ -4082,7 +4042,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few drops Egg white (Optional)",
         "source": "Few drops Egg white (Optional)",
         "generic_type": "egg_white",
@@ -4617,7 +4577,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few Drops of Egg White (Optional)",
         "source": "Few Drops of Egg White (Optional)",
         "generic_type": "egg_white",
@@ -4760,7 +4720,7 @@
       },
       {
         "amount": 1,
-        "unit": "ea",
+        "unit": "drop",
         "text": "Few Drops of Egg White (Optional)",
         "source": "Few Drops of Egg White (Optional)",
         "generic_type": "egg_white",
