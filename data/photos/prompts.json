@@ -1,0 +1,575 @@
+{
+ "template": "Professional cocktail photograph of a {name}: {glass} holding a {look}. Dark veined black marble bar top, warm golden side light, deep wine-red velvet background softly out of focus, shallow depth of field, moody upscale bar. Glass placed right of centre, landscape 4:3. No text, no labels, no bottles, no people.",
+ "recipes": [
+  {
+   "slug": "alexander",
+   "name": "Alexander",
+   "glass": "a chilled coupe glass",
+   "look": "creamy pale brown-beige drink with a smooth frothy surface, dusted with fresh grated nutmeg"
+  },
+  {
+   "slug": "americano",
+   "name": "Americano",
+   "glass": "a heavy cut-crystal rocks glass with ice",
+   "look": "bright red-orange drink topped with a splash of soda bubbles, half orange slice and a lemon twist"
+  },
+  {
+   "slug": "angel-face",
+   "name": "Angel Face",
+   "glass": "a chilled coupe glass",
+   "look": "clear pale golden-amber drink, no garnish"
+  },
+  {
+   "slug": "aviation",
+   "name": "Aviation",
+   "glass": "a chilled coupe glass",
+   "look": "pale lavender-blue-grey cloudy drink with a single dark maraschino cherry"
+  },
+  {
+   "slug": "bees-knees",
+   "name": "Bee’s Knees",
+   "glass": "a chilled coupe glass",
+   "look": "pale golden hazy drink with a curl of lemon zest"
+  },
+  {
+   "slug": "bellini",
+   "name": "Bellini",
+   "glass": "a tall champagne flute",
+   "look": "soft peach-pink drink with fine rising bubbles"
+  },
+  {
+   "slug": "between-the-sheets",
+   "name": "Between the Sheets",
+   "glass": "a chilled coupe glass",
+   "look": "pale amber-gold drink, no garnish"
+  },
+  {
+   "slug": "black-russian",
+   "name": "Black Russian",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "very dark brown-black drink"
+  },
+  {
+   "slug": "bloody-mary",
+   "name": "Bloody Mary",
+   "glass": "a tall highball glass with ice",
+   "look": "deep red tomato drink, a celery stalk and a lemon wedge"
+  },
+  {
+   "slug": "boulevardier",
+   "name": "Boulevardier",
+   "glass": "a chilled coupe glass",
+   "look": "deep garnet-red drink with a long orange zest twist"
+  },
+  {
+   "slug": "bramble",
+   "name": "Bramble",
+   "glass": "a heavy cut-crystal rocks glass packed with crushed ice",
+   "look": "purple-red drink with dark blackberry liqueur swirled on top, a lemon slice and fresh blackberries"
+  },
+  {
+   "slug": "brandy-crusta",
+   "name": "Brandy Crusta",
+   "glass": "a chilled coupe glass",
+   "look": "golden-amber drink with a sugared rim and a long spiral of orange peel curling inside the glass"
+  },
+  {
+   "slug": "caipirinha",
+   "name": "Caipirinha",
+   "glass": "a heavy cut-crystal rocks glass filled with crushed ice",
+   "look": "cloudy pale green-white drink with muddled lime wedges"
+  },
+  {
+   "slug": "canchanchara",
+   "name": "Canchanchara",
+   "glass": "a heavy cut-crystal rocks glass with cracked ice",
+   "look": "pale golden cloudy drink with a lime wedge"
+  },
+  {
+   "slug": "cardinale",
+   "name": "Cardinale",
+   "glass": "a chilled coupe glass",
+   "look": "vivid ruby-red-pink drink with a lemon zest twist"
+  },
+  {
+   "slug": "casino",
+   "name": "Casino",
+   "glass": "a heavy cut-crystal rocks glass with ice",
+   "look": "pale straw-coloured drink with a lemon zest and a dark maraschino cherry"
+  },
+  {
+   "slug": "champagne-cocktail",
+   "name": "Champagne Cocktail",
+   "glass": "a tall champagne flute",
+   "look": "pale golden sparkling drink with a sugar cube fizzing at the bottom, an orange zest and a dark cherry"
+  },
+  {
+   "slug": "chartreuse-swizzle",
+   "name": "Chartreuse Swizzle",
+   "glass": "a tall highball glass filled with pebble ice",
+   "look": "bright pale green drink, a sprig of mint and grated nutmeg on top"
+  },
+  {
+   "slug": "clover-club",
+   "name": "Clover Club",
+   "glass": "a chilled coupe glass",
+   "look": "pink-magenta drink with a thin pale foam cap and fresh raspberries on a pick"
+  },
+  {
+   "slug": "corpse-reviver-2",
+   "name": "Corpse Reviver #2",
+   "glass": "a chilled coupe glass",
+   "look": "pale pastel yellow-green drink with an orange zest twist"
+  },
+  {
+   "slug": "cosmopolitan",
+   "name": "Cosmopolitan",
+   "glass": "a chilled coupe glass",
+   "look": "bright pink-red drink with a lemon twist"
+  },
+  {
+   "slug": "cuba-libre",
+   "name": "Cuba Libre",
+   "glass": "a tall highball glass filled with ice",
+   "look": "dark cola-brown fizzy drink and a lime wedge"
+  },
+  {
+   "slug": "daiquiri",
+   "name": "Daiquiri",
+   "glass": "a chilled coupe glass",
+   "look": "pale green-white clear drink, no garnish"
+  },
+  {
+   "slug": "dark-n-stormy",
+   "name": "Dark ‘N’ Stormy",
+   "glass": "a tall highball glass filled with ice",
+   "look": "pale cloudy ginger-beer drink with a dark rum floating on top forming a stormy gradient, and a lime wedge"
+  },
+  {
+   "slug": "dons-special-daiquiri",
+   "name": "Don's Special Daiquiri",
+   "glass": "a footed tiki glass filled with crushed ice",
+   "look": "pale golden drink, half a fresh passion fruit on top"
+  },
+  {
+   "slug": "dry-martini",
+   "name": "Dry Martini",
+   "glass": "a chilled coupe glass",
+   "look": "crystal-clear drink with a lemon twist"
+  },
+  {
+   "slug": "fernandito",
+   "name": "Fernandito",
+   "glass": "a heavy cut-crystal rocks glass with ice",
+   "look": "dark brown-black fizzy cola drink"
+  },
+  {
+   "slug": "french-75",
+   "name": "French 75",
+   "glass": "a tall champagne flute",
+   "look": "pale yellow sparkling drink with a long lemon twist"
+  },
+  {
+   "slug": "french-connection",
+   "name": "French Connection",
+   "glass": "a heavy cut-crystal rocks glass with ice",
+   "look": "warm amber-brown drink"
+  },
+  {
+   "slug": "french-martini",
+   "name": "French Martini",
+   "glass": "a chilled coupe glass",
+   "look": "pink-pale red drink with a thin pale foam top"
+  },
+  {
+   "slug": "garibaldi",
+   "name": "Garibaldi",
+   "glass": "a tall highball glass with ice",
+   "look": "bright orange-red fluffy foamy drink and an orange wedge"
+  },
+  {
+   "slug": "gin-basil-smash",
+   "name": "Gin Basil Smash",
+   "glass": "a chilled coupe glass",
+   "look": "vivid green drink with flecks of basil and a fresh basil leaf"
+  },
+  {
+   "slug": "gin-fizz",
+   "name": "Gin Fizz",
+   "glass": "a tall highball glass without ice",
+   "look": "pale cloudy white-yellow fizzy drink with a lemon slice"
+  },
+  {
+   "slug": "grand-margarita",
+   "name": "Grand Margarita",
+   "glass": "a chilled coupe glass",
+   "look": "pale golden-yellow drink with a salted rim and a lime slice"
+  },
+  {
+   "slug": "grasshopper",
+   "name": "Grasshopper",
+   "glass": "a chilled coupe glass",
+   "look": "opaque minty pale green creamy drink with a small mint leaf"
+  },
+  {
+   "slug": "hanky-panky",
+   "name": "Hanky Panky",
+   "glass": "a chilled coupe glass",
+   "look": "deep reddish-brown drink with an orange zest twist"
+  },
+  {
+   "slug": "hemingway-special",
+   "name": "Hemingway Special",
+   "glass": "a chilled coupe glass",
+   "look": "pale pink-white drink, no garnish"
+  },
+  {
+   "slug": "horses-neck",
+   "name": "Horse’s Neck",
+   "glass": "a tall highball glass with ice",
+   "look": "golden-amber fizzy drink with a long spiral of lemon peel hanging over the rim"
+  },
+  {
+   "slug": "iba-tiki",
+   "name": "IBA Tiki",
+   "glass": "a footed tiki glass filled with pebble ice",
+   "look": "opaque tropical orange-yellow drink, pineapple slice, citrus wheels and mint"
+  },
+  {
+   "slug": "illegal",
+   "name": "Illegal",
+   "glass": "a heavy cut-crystal rocks glass",
+   "look": "pale cloudy greenish drink in a clay-coloured rocks glass, no garnish"
+  },
+  {
+   "slug": "irish-coffee",
+   "name": "Irish Coffee",
+   "glass": "a clear stemmed Irish coffee glass",
+   "look": "hot black coffee topped with a thick layer of white cream on top"
+  },
+  {
+   "slug": "john-collins",
+   "name": "John Collins",
+   "glass": "a tall slim collins glass with ice",
+   "look": "pale clear sparkling drink with a lemon slice and a dark maraschino cherry"
+  },
+  {
+   "slug": "jungle-bird",
+   "name": "Jungle Bird",
+   "glass": "a heavy cut-crystal rocks glass with ice",
+   "look": "deep reddish-brown drink with a pineapple wedge"
+  },
+  {
+   "slug": "kir",
+   "name": "Kir",
+   "glass": "a stemmed white wine glass",
+   "look": "pale purple-pink drink, no garnish"
+  },
+  {
+   "slug": "last-word",
+   "name": "Last Word",
+   "glass": "a chilled coupe glass",
+   "look": "pale lime-green translucent drink, no garnish"
+  },
+  {
+   "slug": "lemon-drop-martini",
+   "name": "Lemon Drop Martini",
+   "glass": "a chilled coupe glass",
+   "look": "pale yellow drink with a sugared rim and a lemon twist"
+  },
+  {
+   "slug": "long-island-iced-tea",
+   "name": "Long Island Iced Tea",
+   "glass": "a tall highball glass with ice",
+   "look": "amber-brown iced-tea-looking drink with a lemon slice"
+  },
+  {
+   "slug": "mai-tai",
+   "name": "Mai-Tai",
+   "glass": "a tall highball glass filled with crushed ice",
+   "look": "orange-amber drink topped with a pineapple spear, mint leaves and a lime peel"
+  },
+  {
+   "slug": "manhattan",
+   "name": "Manhattan",
+   "glass": "a chilled coupe glass",
+   "look": "deep mahogany-red drink with a dark cocktail cherry"
+  },
+  {
+   "slug": "martinez",
+   "name": "Martinez",
+   "glass": "a chilled coupe glass",
+   "look": "deep amber-orange drink with a lemon zest twist"
+  },
+  {
+   "slug": "mary-pickford",
+   "name": "Mary Pickford",
+   "glass": "a chilled coupe glass",
+   "look": "pale pink-peach drink with a faint foam, no garnish"
+  },
+  {
+   "slug": "mimosa",
+   "name": "Mimosa",
+   "glass": "a tall champagne flute",
+   "look": "golden orange sparkling drink with a small orange twist"
+  },
+  {
+   "slug": "mint-julep",
+   "name": "Mint Julep",
+   "glass": "a frosted silver julep cup packed with crushed ice",
+   "look": "a big bouquet of fresh mint on top"
+  },
+  {
+   "slug": "missionarys-downfall",
+   "name": "Missionary's Downfall",
+   "glass": "a tall highball glass filled with crushed ice",
+   "look": "pale green frozen drink with mint and a pineapple slice"
+  },
+  {
+   "slug": "monkey-gland",
+   "name": "Monkey Gland",
+   "glass": "a chilled coupe glass",
+   "look": "orange-red drink with a pink grenadine tint, no garnish"
+  },
+  {
+   "slug": "moscow-mule",
+   "name": "Moscow Mule",
+   "glass": "a copper Moscow mule mug filled with ice",
+   "look": "pale fizzy drink with a lime slice and a mint sprig"
+  },
+  {
+   "slug": "naked-and-famous",
+   "name": "Naked and Famous",
+   "glass": "a chilled coupe glass",
+   "look": "smoky orange-amber-pale drink, no garnish"
+  },
+  {
+   "slug": "new-york-sour",
+   "name": "New York Sour",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "amber drink with a ribbon of dark red wine floating on top, a lemon zest and a cherry"
+  },
+  {
+   "slug": "old-cuban",
+   "name": "Old Cuban",
+   "glass": "a chilled coupe glass",
+   "look": "pale golden sparkling drink with a mint sprig"
+  },
+  {
+   "slug": "old-fashioned",
+   "name": "Old Fashioned",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "amber-brown whiskey drink with an orange slice and a dark cocktail cherry"
+  },
+  {
+   "slug": "paloma",
+   "name": "Paloma",
+   "glass": "a tall highball glass with ice",
+   "look": "pink-coral fizzy drink with a salted rim and a lime slice"
+  },
+  {
+   "slug": "paper-plane",
+   "name": "Paper Plane",
+   "glass": "a chilled coupe glass",
+   "look": "bright orange-amber drink, no garnish"
+  },
+  {
+   "slug": "paradise",
+   "name": "Paradise",
+   "glass": "a chilled coupe glass",
+   "look": "pale apricot-orange drink, no garnish"
+  },
+  {
+   "slug": "penicillin",
+   "name": "Penicillin",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "pale golden-amber drink with candied ginger slices on a pick"
+  },
+  {
+   "slug": "pina-colada",
+   "name": "Pina Colada",
+   "glass": "a tall hurricane glass",
+   "look": "creamy white-yellow frozen drink with a pineapple slice and a cherry"
+  },
+  {
+   "slug": "pisco-punch",
+   "name": "Pisco Punch",
+   "glass": "a tall highball glass with ice",
+   "look": "pale golden drink with a few cloves floating"
+  },
+  {
+   "slug": "pisco-sour",
+   "name": "Pisco Sour",
+   "glass": "a chilled coupe glass",
+   "look": "pale cloudy drink with a thick white foam cap and a few drops of dark bitters on top"
+  },
+  {
+   "slug": "planters-punch",
+   "name": "Planters Punch",
+   "glass": "a tall hurricane glass with ice",
+   "look": "amber-orange tropical drink with an orange zest twist"
+  },
+  {
+   "slug": "porn-star-martini",
+   "name": "Porn Star Martini",
+   "glass": "a chilled coupe glass",
+   "look": "bright golden-yellow drink with half a passion fruit floating on top, and a small glass of champagne beside it"
+  },
+  {
+   "slug": "porto-flip",
+   "name": "Porto Flip",
+   "glass": "a chilled coupe glass",
+   "look": "creamy opaque tawny-pink drink dusted with grated nutmeg"
+  },
+  {
+   "slug": "rabo-de-galo",
+   "name": "Rabo de Galo",
+   "glass": "a heavy cut-crystal rocks glass with ice",
+   "look": "dark red-brown drink with an orange twist"
+  },
+  {
+   "slug": "ramos-fizz",
+   "name": "Ramos Fizz",
+   "glass": "a tall highball glass without ice",
+   "look": "tall pale white fluffy foam drink with a thick meringue-like head rising above the rim"
+  },
+  {
+   "slug": "remember-the-maine",
+   "name": "Remember the Maine",
+   "glass": "a chilled coupe glass",
+   "look": "deep mahogany-red drink with a lemon zest twist"
+  },
+  {
+   "slug": "russian-spring-punch",
+   "name": "Russian Spring Punch",
+   "glass": "a tall highball glass with ice",
+   "look": "pale pink-red sparkling drink with fresh blackberries and a lemon slice"
+  },
+  {
+   "slug": "rusty-nail",
+   "name": "Rusty Nail",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "warm amber-copper drink with a lemon zest"
+  },
+  {
+   "slug": "sazerac",
+   "name": "Sazerac",
+   "glass": "a heavy cut-crystal rocks glass",
+   "look": "pale amber drink with a lemon zest, no ice"
+  },
+  {
+   "slug": "sea-breeze",
+   "name": "Sea Breeze",
+   "glass": "a tall highball glass with ice",
+   "look": "bright pink-red drink and an orange zest and a cherry"
+  },
+  {
+   "slug": "sex-on-the-beach",
+   "name": "Sex on the Beach",
+   "glass": "a tall highball glass with ice",
+   "look": "orange-pink layered drink with a half orange slice"
+  },
+  {
+   "slug": "sherry-cobbler",
+   "name": "Sherry Cobbler",
+   "glass": "a frosted silver julep cup packed with crushed ice",
+   "look": "amber drink topped with fresh berries, orange and lemon wheels"
+  },
+  {
+   "slug": "sidecar",
+   "name": "Sidecar",
+   "glass": "a chilled coupe glass",
+   "look": "golden-amber drink with a sugared rim"
+  },
+  {
+   "slug": "singapore-sling",
+   "name": "Singapore Sling",
+   "glass": "a tall hurricane glass with ice",
+   "look": "pink-red layered drink with a pineapple wedge and a cherry"
+  },
+  {
+   "slug": "south-side",
+   "name": "South Side",
+   "glass": "a chilled coupe glass",
+   "look": "pale green drink with mint leaves"
+  },
+  {
+   "slug": "spicy-fifty",
+   "name": "Spicy Fifty",
+   "glass": "a chilled coupe glass",
+   "look": "pale golden-green drink with a fresh red chili pepper garnish"
+  },
+  {
+   "slug": "stinger",
+   "name": "Stinger",
+   "glass": "a chilled coupe glass",
+   "look": "pale green-white translucent drink with a mint leaf"
+  },
+  {
+   "slug": "suffering-bastard",
+   "name": "Suffering Bastard",
+   "glass": "a tall slim collins glass with ice",
+   "look": "golden-brown fizzy drink with a mint sprig and an orange slice"
+  },
+  {
+   "slug": "tequila-sunrise",
+   "name": "Tequila Sunrise",
+   "glass": "a tall highball glass with ice",
+   "look": "orange to red layered sunrise gradient drink with an orange slice"
+  },
+  {
+   "slug": "three-dots-and-a-dash",
+   "name": "Three Dots and a Dash",
+   "glass": "a footed tiki glass with crushed ice",
+   "look": "amber-orange drink with three cherries on a pick and a chunk of pineapple"
+  },
+  {
+   "slug": "tipperary",
+   "name": "Tipperary",
+   "glass": "a chilled coupe glass",
+   "look": "deep amber drink with an orange slice"
+  },
+  {
+   "slug": "tommys-margarita",
+   "name": "Tommy's Margarita",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "pale green-yellow drink with a lime slice"
+  },
+  {
+   "slug": "trinidad-sour",
+   "name": "Trinidad Sour",
+   "glass": "a chilled coupe glass",
+   "look": "deep reddish-brown drink, no garnish"
+  },
+  {
+   "slug": "tuxedo",
+   "name": "Tuxedo",
+   "glass": "a chilled coupe glass",
+   "look": "pale clear drink with a cherry and a lemon zest"
+  },
+  {
+   "slug": "vesper",
+   "name": "Vesper",
+   "glass": "a chilled coupe glass",
+   "look": "crystal-clear pale drink with a lemon zest twist"
+  },
+  {
+   "slug": "vieux-carr",
+   "name": "Vieux Carré",
+   "glass": "a chilled coupe glass",
+   "look": "deep amber-brown drink with an orange zest and a dark cherry"
+  },
+  {
+   "slug": "whiskey-sour",
+   "name": "Whiskey Sour",
+   "glass": "a heavy cut-crystal rocks glass with one large clear ice cube",
+   "look": "amber drink with a thin foam top, a half orange slice and a dark cherry"
+  },
+  {
+   "slug": "white-lady",
+   "name": "White Lady",
+   "glass": "a chilled coupe glass",
+   "look": "pale cloudy white drink, no garnish"
+  }
+ ]
+}
