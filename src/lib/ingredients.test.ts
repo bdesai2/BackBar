@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isTrackedType, violatesPrefs, UNTRACKED_TYPES } from './ingredients'
+import { isTrackedType, violatesPrefs, ownedTypeSet, UNTRACKED_TYPES } from './ingredients'
 import { canMakeRecipe, matchRecipes, missingIngredientsForRecipe, type Product, type RecipeWithIngredients } from './matching'
 
 const product = (generic_type: string): Product => ({
@@ -64,5 +64,26 @@ describe('violatesPrefs', () => {
   it('ignores optional egg and treats coconut milk as dairy-free', () => {
     expect(violatesPrefs(optionalEgg.ingredients, { no_egg: true, no_dairy: true })).toBe(false)
     expect(violatesPrefs(coconut.ingredients, { no_egg: true, no_dairy: true })).toBe(false)
+  })
+})
+
+describe('stand-ins', () => {
+  it('lets Scotch types satisfy scotch_whisky but not Japanese whisky', () => {
+    expect(ownedTypeSet(['blended_malt_scotch']).has('scotch_whisky')).toBe(true)
+    expect(ownedTypeSet(['single_malt_scotch']).has('scotch_whisky')).toBe(true)
+    expect(ownedTypeSet(['japanese_whisky']).has('scotch_whisky')).toBe(false)
+  })
+  it('lets bourbon or rye satisfy "bourbon or rye" and any brandy satisfy cognac_or_brandy', () => {
+    expect(ownedTypeSet(['rye_whiskey']).has('bourbon_or_rye')).toBe(true)
+    expect(ownedTypeSet(['cognac']).has('cognac_or_brandy')).toBe(true)
+  })
+  it('never lets flavored spirits stand in for the plain spirit', () => {
+    const owned = ownedTypeSet(['flavored_tequila', 'flavored_vodka', 'flavored_whiskey'])
+    for (const t of ['tequila', 'vodka', 'bourbon_or_rye', 'scotch_whisky']) expect(owned.has(t)).toBe(false)
+  })
+  it('is used by matching', () => {
+    const scotchSour = recipe([['scotch_whisky'], ['lemon_juice']])
+    expect(canMakeRecipe([product('blended_malt_scotch')], scotchSour)).toBe(true)
+    expect(canMakeRecipe([product('japanese_whisky')], scotchSour)).toBe(false)
   })
 })

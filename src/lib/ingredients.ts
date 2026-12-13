@@ -56,3 +56,24 @@ export function violatesPrefs(
         (prefs.no_dairy && DAIRY_TYPES.has(ing.generic_type)))
   )
 }
+
+/**
+ * Recipe types that a different owned bottle type can stand in for.
+ * Key = generic_type used by a recipe; value = bottle generic_types that satisfy it.
+ * Deliberately narrow: flavored spirits never stand in for the plain spirit, and
+ * Japanese whisky is not Scotch.
+ */
+export const SATISFIED_BY: Readonly<Record<string, readonly string[]>> = {
+  scotch_whisky: ['blended_malt_scotch', 'single_malt_scotch', 'blended_scotch', 'single_malt'],
+  cognac_or_brandy: ['cognac', 'brandy', 'armagnac'],
+  bourbon_or_rye: ['bourbon', 'rye_whiskey'],
+}
+
+/** The set of recipe ingredient types a user's bottle types can cover (their own types plus stand-ins). */
+export function ownedTypeSet(bottleTypes: Iterable<string>): Set<string> {
+  const owned = new Set(bottleTypes)
+  for (const [recipeType, bottles] of Object.entries(SATISFIED_BY)) {
+    if (bottles.some((b) => owned.has(b))) owned.add(recipeType)
+  }
+  return owned
+}
