@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
 import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { extraIngredients } from '../lib/ingredients'
 import { RecipeImage } from './RecipeImage'
 
 interface RecipeModalProps {
@@ -13,6 +14,7 @@ interface RecipeModalProps {
 
 export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
+  const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
 
   const steps = Array.isArray(recipe.steps) ? recipe.steps : []
 
@@ -74,6 +76,11 @@ export function RecipeModal({ recipe, canMake, units, onClose, onMakeDrink }: Re
           {/* Ingredients */}
           <div>
             <p className="font-bold mb-3">Ingredients</p>
+            {extras.length > 0 && (
+              <p className="mb-3 rounded border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-100">
+                🧂 Not tracked in your inventory, so check you have: {extras.join(', ').toLowerCase()}
+              </p>
+            )}
             <div className="space-y-2 bg-gray-800/30 p-4 rounded">
               {recipe.ingredients.map((ing, idx) => (
                 <div key={idx} className="flex justify-between items-center py-2 border-b border-gray-700 last:border-0">
