@@ -125,4 +125,16 @@ describe('CreateDrinkPage', () => {
     const msg = await screen.findByText('You already saved this drink.')
     expect(screen.getAllByTestId('drink-panel')[1]).toContainElement(msg)
   })
+
+  it('offers a No alcohol option that hides the base spirit and sends a mocktail request', async () => {
+    mocks.createDrink.mockResolvedValue({ drink: drink('Orchard Spritz', ['lime_juice', 'ginger_beer']), upgrade: null, dream: null })
+    go()
+    expect(screen.getByLabelText('Base spirit')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'No alcohol' }))
+    expect(screen.getByRole('button', { name: 'No alcohol' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByLabelText('Base spirit')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /✨ Create a drink/ }))
+    await screen.findByText('Orchard Spritz')
+    expect(mocks.createDrink).toHaveBeenCalledWith(expect.objectContaining({ mood: expect.objectContaining({ strength: 'none' }) }))
+  })
 })

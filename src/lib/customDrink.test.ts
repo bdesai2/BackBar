@@ -141,3 +141,26 @@ describe('dream drink', () => {
     expect(checkResult({ drink: main(), upgrade: null, dream: drink([ing('mezcal', 2), ing('egg_white', 1)]) }, owned, diet).dream).toBeNull()
   })
 })
+
+describe('alcohol-free requests', () => {
+  const owned = ['lime_juice', 'ginger_beer']
+  const dry = () => drink([ing('lime_juice', 1), ing('ginger_beer', 3), ing('mint', 1, 'ea')])
+  it('accepts alcohol-free drinks', () => {
+    const r = checkResult({ drink: dry(), upgrade: null, dream: dry() }, owned, diet, true)
+    expect(r.drink.name).toBe('Copper Hour')
+    expect(r.dream).not.toBeNull()
+  })
+  it('rejects a main drink with alcohol, even a dash of bitters', () => {
+    expect(() => checkResult({ drink: drink([ing('lime_juice', 1), ing('ginger_beer', 3), ing('angostura_aromatic', 2, 'dash')]), upgrade: null }, [...owned, 'angostura_aromatic'], diet, true)).toThrow(/alcohol/)
+  })
+  it('drops boozy stretch and dream drinks', () => {
+    const boozy = drink([ing('lime_juice', 1), ing('ginger_beer', 3), ing('vodka', 2)])
+    const r = checkResult({ drink: dry(), upgrade: { bottle_type: 'vodka', reason: 'x', drink: boozy }, dream: boozy }, owned, diet, true)
+    expect(r.upgrade).toBeNull()
+    expect(r.dream).toBeNull()
+  })
+  it('does not apply the rule to normal requests', () => {
+    const r = checkResult({ drink: drink([ing('vodka', 2), ing('lime_juice', 1)]), upgrade: null }, ['vodka', 'lime_juice'], diet)
+    expect(r.drink.ingredients).toHaveLength(2)
+  })
+})

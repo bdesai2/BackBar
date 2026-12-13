@@ -6,6 +6,7 @@ import {
   type DrinkResult, type GeneratedDrink, type ImportMeta, type Mood,
 } from './customDrink'
 import type { DietPrefs } from './ingredients'
+import { isAlcoholic } from './nutrition'
 
 /** Ask the create-drink Edge Function for a drink, then check it against the inventory. Throws a user-facing Error. */
 export async function createDrink(args: {
@@ -15,18 +16,22 @@ export async function createDrink(args: {
   mood: Mood
   diet: DietPrefs
 }): Promise<DrinkResult> {
+  const alcoholFree = args.mood.strength === 'none'
+  // A mocktail is built only from what has no alcohol, and a base spirit makes no sense.
+  const owned = alcoholFree ? args.ownedBottleTypes.filter((t) => !isAlcoholic(t)) : args.ownedBottleTypes
+  const mood = alcoholFree ? { ...args.mood, base: null } : args.mood
   const { data, error } = await supabase.functions.invoke('create-drink', {
     body: {
-      owned_types: args.ownedBottleTypes,
+      owned_types: owned,
       staple_types: stapleTypes(args.diet),
-      known_types: args.knownTypes,
-      mood: args.mood,
+      known_types: alcoholFree ? args.knownTypes.filter((t) => !isAlcoholic(t)) : args.knownTypes,
+      mood,
       diet: args.diet,
       avoid_names: args.avoidNames,
     },
   })
   if (error) throw new Error(await functionErrorMessage(error, 'Could not create a drink'))
-  return checkResult(data, args.ownedBottleTypes, args.diet)
+  return checkResult(data, owned, args.diet, alcoholFree)
 }
 
 /**

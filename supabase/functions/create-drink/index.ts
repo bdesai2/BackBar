@@ -17,7 +17,7 @@ const FLAVORS = new Set([
   'citrus', 'fruity', 'tropical', 'sweet', 'bitter', 'herbal', 'floral', 'smoky', 'spicy', 'creamy', 'nutty',
   'coffee', 'savory', 'boozy', 'refreshing',
 ])
-const STRENGTHS = new Set(['light', 'medium', 'strong'])
+const STRENGTHS = new Set(['none', 'light', 'medium', 'strong'])
 const UNITS = ['oz', 'dash', 'drop', 'tsp', 'tbsp', 'barspoon', 'ea', 'top']
 const GLASSES = ['coupe', 'rocks', 'highball', 'collins', 'martini', 'flute', 'wine', 'mug', 'tiki', 'hurricane', 'shot']
 const COLORS = ['clear', 'white', 'yellow', 'orange', 'amber', 'brown', 'red', 'pink', 'purple', 'green']
@@ -92,6 +92,7 @@ Rules:
 - "dream": a third cocktail that IGNORES what the user owns. It is the best possible drink for the occasion_and_preferences and mood, using any ingredient types from the known types list or the pantry staples. It should be distinctly different from the other two. Honour the diet. Never return null unless the request makes no sense.
 - Use real, balanced proportions: roughly 2.5 to 4 oz of liquid before dilution (not counting a "top" of soda), with a sensible spirit-to-sour-to-sweet ratio. Units are oz, dash, drop, tsp, tbsp, barspoon, ea or top. "top" means topped up with a fizzy mixer.
 - Honour the diet: if no_egg is true never use egg_white, egg_yolk or whole_egg; if no_dairy is true never use cream, milk, half_and_half, coconut_milk or coconut_cream.
+- If strength is "none" the user wants a mocktail: EVERY drink (main, upgrade and dream) must be completely alcohol-free. No spirits, liqueurs, wine, beer, vermouth or bitters. Build it from juices, syrups, sodas, tea, coffee, herbs, citrus and the like, and make it as interesting as a real cocktail, not just juice.
 - Follow the mood the user picked (flavors, strength, base spirit) when it is possible with what they own.
 - Give each drink an original name that is not in the avoid list and is not the name of a well-known cocktail.
 - generic_type values are lowercase snake_case and must be exactly as written in the lists. Do not invent new ones.
@@ -120,15 +121,16 @@ Deno.serve(async (req: Request) => {
   }
 
   const owned = clean(body.owned_types, 200)
-  if (owned.length < 2) return json({ error: 'Add at least two bottles to your inventory first.' }, 400)
   const staples = clean(body.staple_types, 60)
   const known = clean(body.known_types, 300)
 
   const mood = (body.mood && typeof body.mood === 'object' ? body.mood : {}) as Record<string, unknown>
   const flavors = (Array.isArray(mood.flavors) ? mood.flavors : []).filter((f): f is string => typeof f === 'string' && FLAVORS.has(f)).slice(0, 3)
   const strength = typeof mood.strength === 'string' && STRENGTHS.has(mood.strength) ? mood.strength : null
-  const base = typeof mood.base === 'string' && TYPE_SLUG.test(mood.base) && owned.includes(mood.base) ? mood.base : null
+  const base = strength !== 'none' && typeof mood.base === 'string' && TYPE_SLUG.test(mood.base) && owned.includes(mood.base) ? mood.base : null
   const notes = cleanNotes(mood.notes)
+  // A mocktail can come from pantry staples and mixers alone; anything else needs a couple of bottles.
+  if (strength !== 'none' && owned.length < 2) return json({ error: 'Add at least two bottles to your inventory first.' }, 400)
   const diet = (body.diet && typeof body.diet === 'object' ? body.diet : {}) as Record<string, unknown>
   const avoid = (Array.isArray(body.avoid_names) ? body.avoid_names : [])
     .filter((n): n is string => typeof n === 'string' && SHORT_TEXT.test(n))

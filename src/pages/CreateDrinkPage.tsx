@@ -14,7 +14,7 @@ import { ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching
 import type { Product } from '../lib/matching'
 
 const STRENGTHS: { id: StrengthChoice | null; label: string }[] = [
-  { id: null, label: 'Any' }, { id: 'light', label: 'Light' }, { id: 'medium', label: 'Medium' }, { id: 'strong', label: 'Strong' },
+  { id: null, label: 'Any' }, { id: 'none', label: 'No alcohol' }, { id: 'light', label: 'Light' }, { id: 'medium', label: 'Medium' }, { id: 'strong', label: 'Strong' },
 ]
 
 const NOTES_MAX = 300
@@ -162,7 +162,7 @@ export function CreateDrinkPage() {
                 ))}
               </div>
             </div>
-            {spiritTypes.length > 0 && (
+            {spiritTypes.length > 0 && strength !== 'none' && (
               <div>
                 <label htmlFor="base" className="font-bold mb-2 block">Base spirit</label>
                 <select

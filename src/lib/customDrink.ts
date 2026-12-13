@@ -1,5 +1,6 @@
 import { FLAVORS, COLORS } from './recipeTags'
 import { GENERIC_PRODUCTS } from './referenceProducts'
+import { isAlcoholic } from './nutrition'
 import { UNTRACKED_TYPES, isTrackedType, ownedTypeSet, violatesPrefs, type DietPrefs } from './ingredients'
 
 export const UNITS = ['oz', 'dash', 'drop', 'tsp', 'tbsp', 'barspoon', 'ea', 'top'] as const
@@ -38,7 +39,8 @@ export interface DrinkResult {
   dream: GeneratedDrink | null
 }
 
-export type StrengthChoice = 'light' | 'medium' | 'strong'
+/** 'none' means alcohol-free: a mocktail. */
+export type StrengthChoice = 'none' | 'light' | 'medium' | 'strong'
 
 export interface Mood {
   flavors: string[]
@@ -110,10 +112,17 @@ export function isValidUpgrade(up: Upgrade, ownedBottleTypes: Iterable<string>, 
   return missing.length === 1 && missing[0] === up.bottle_type && !violatesPrefs(up.drink.ingredients, diet)
 }
 
-/** Check a model response against the user's inventory. Drops an invalid stretch or dream drink; throws if the main drink is invalid. */
-export function checkResult(raw: unknown, ownedBottleTypes: string[], diet: DietPrefs): DrinkResult {
+/** True if any ingredient (even an optional one) contains alcohol. */
+export const hasAlcohol = (drink: GeneratedDrink): boolean => drink.ingredients.some((i) => isAlcoholic(i.generic_type))
+
+/**
+ * Check a model response against the user's inventory. Drops an invalid stretch or dream drink; throws if the main drink is invalid.
+ * With alcoholFree, any drink containing alcohol counts as invalid.
+ */
+export function checkResult(raw: unknown, ownedBottleTypes: string[], diet: DietPrefs, alcoholFree = false): DrinkResult {
   const r = (raw ?? {}) as Record<string, unknown>
   const drink = sanitizeDrink(r.drink)
+  if (drink && alcoholFree && hasAlcohol(drink)) throw new Error('That one had alcohol in it. Try again.')
   if (!drink || !isMakeableNow(drink, ownedBottleTypes, diet)) {
     throw new Error('That one used something you do not have. Try again.')
   }
@@ -122,10 +131,10 @@ export function checkResult(raw: unknown, ownedBottleTypes: string[], diet: Diet
   if (u && typeof u === 'object') {
     const upDrink = sanitizeDrink(u.drink)
     const candidate = upDrink ? { bottle_type: String(u.bottle_type ?? ''), reason: str(u.reason, 200), drink: upDrink } : null
-    if (candidate && SLUG.test(candidate.bottle_type) && isValidUpgrade(candidate, ownedBottleTypes, diet)) upgrade = candidate
+    if (candidate && SLUG.test(candidate.bottle_type) && isValidUpgrade(candidate, ownedBottleTypes, diet) && !(alcoholFree && hasAlcohol(candidate.drink))) upgrade = candidate
   }
   const dreamDrink = sanitizeDrink(r.dream)
-  const dream = dreamDrink && !violatesPrefs(dreamDrink.ingredients, diet) ? dreamDrink : null
+  const dream = dreamDrink && !violatesPrefs(dreamDrink.ingredients, diet) && !(alcoholFree && hasAlcohol(dreamDrink)) ? dreamDrink : null
   return { drink, upgrade, dream }
 }
 
