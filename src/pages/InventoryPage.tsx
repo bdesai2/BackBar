@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useInventory, type FillLevel } from '../hooks/useInventory'
 import { Header } from '../components/Header'
+import { searchEverything, type SearchResult } from '../lib/productSearch'
 import { BREW_TYPES, JUICE_TYPES, SODA_TYPES } from '../lib/ingredients'
 import { ingredientLabel } from '../lib/units'
 import {
@@ -12,7 +13,6 @@ import {
   groupByCategory,
   mixerProduct,
   normalizeGenericType,
-  searchProducts,
   type Category,
 } from '../lib/inventory'
 
@@ -29,10 +29,12 @@ export function InventoryPage() {
   const [form, setForm] = useState({ brand: '', name: '', generic_type: '', category: 'spirit' as Category, abv: '' })
 
   const ownedIds = useMemo(() => new Set(items.map((i) => i.product_id)), [items])
-  const results = useMemo(
-    () => searchProducts(catalog, query).filter((p) => !ownedIds.has(p.id)),
-    [catalog, query, ownedIds]
-  )
+  const results = useMemo(() => searchEverything(catalog, query, ownedIds), [catalog, query, ownedIds])
+
+  const addResult = (r: SearchResult) =>
+    r.product
+      ? addProduct(r.product.id)
+      : createAndAdd({ brand: r.brand, name: r.name, generic_type: r.generic_type, category: r.category, abv: r.abv })
   const genericTypes = useMemo(() => [...new Set(catalog.map((p) => p.generic_type))].sort(), [catalog])
   const groups = useMemo(() => groupByCategory(items), [items])
 
@@ -89,30 +91,31 @@ export function InventoryPage() {
           <input
             type="text"
             className="input w-full"
-            placeholder="Search the catalog by brand, name or type (e.g. cointreau, amaretto)…"
+            placeholder="Search any liquor, liqueur, bitters or mixer (e.g. tanqueray, tequila, ginger beer)…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
 
           {query.trim() && (
             <ul className="mt-3 divide-y divide-gray-800">
-              {results.map((p) => (
-                <li key={p.id} className="flex items-center justify-between py-2">
-                  <span>
+              {results.map((r) => (
+                <li key={r.key} className="flex items-center justify-between gap-3 py-2">
+                  <span className="min-w-0">
                     <span className="font-medium">
-                      {p.brand} {p.name !== p.brand && p.name}
+                      {r.source === 'generic' ? r.name : `${r.brand} ${r.name !== r.brand ? r.name : ''}`}
                     </span>{' '}
                     <span className="text-sm text-gray-400">
-                      · {p.generic_type.replace(/_/g, ' ')}
-                      {!p.confirmed && ' · unconfirmed'}
+                      · {r.generic_type.replace(/_/g, ' ')}
+                      {r.source === 'generic' && ' · any brand'}
+                      {r.product && !r.product.confirmed && ' · unconfirmed'}
                     </span>
                   </span>
-                  <button className="btn btn-primary text-sm" disabled={busy} onClick={() => run(() => addProduct(p.id))}>
+                  <button className="btn btn-primary text-sm shrink-0" disabled={busy} onClick={() => run(() => addResult(r))}>
                     Add
                   </button>
                 </li>
               ))}
-              {results.length === 0 && <li className="py-2 text-gray-400 text-sm">No matches in the catalog.</li>}
+              {results.length === 0 && <li className="py-2 text-gray-400 text-sm">No matches. Try another spelling, a type like "tequila", or add it below.</li>}
             </ul>
           )}
 

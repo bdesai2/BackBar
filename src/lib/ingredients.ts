@@ -98,6 +98,7 @@ export const SATISFIED_BY: Readonly<Record<string, readonly string[]>> = {
   scotch_whisky: ['blended_malt_scotch', 'single_malt_scotch', 'blended_scotch', 'single_malt'],
   cognac_or_brandy: ['cognac', 'brandy', 'armagnac'],
   bourbon_or_rye: ['bourbon', 'rye_whiskey'],
+  angostura_orange: ['orange_bitters'],
   club_soda: ['soda_water'],
   soda_water: ['club_soda'],
 }

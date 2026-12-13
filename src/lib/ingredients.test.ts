@@ -91,6 +91,9 @@ describe('stand-ins', () => {
     expect(canMakeRecipe([product('blended_malt_scotch'), product('orange_juice')], scotchSour)).toBe(true)
     expect(canMakeRecipe([product('japanese_whisky'), product('orange_juice')], scotchSour)).toBe(false)
   })
+  it('any orange bitters cover Angostura orange', () => {
+    expect(canMakeRecipe([product('orange_bitters')], recipe([['angostura_orange']]))).toBe(true)
+  })
   it('soda water and club soda cover each other', () => {
     const r = recipe([['gin'], ['soda_water']])
     expect(canMakeRecipe([product('gin'), product('club_soda')], r)).toBe(true)
