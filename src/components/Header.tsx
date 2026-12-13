@@ -14,8 +14,8 @@ export function Header() {
     <header className="neon-header backdrop-blur">
       <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
         <h1 className="text-xl sm:text-2xl font-bold">
-          <Link to="/dashboard" aria-label="Home Bar, go to home" className="neon-text hover:brightness-125 transition-all">
-            🍹 Home Bar
+          <Link to="/dashboard" aria-label="Neon Bar, go to home" className="neon-text hover:brightness-125 transition-all">
+            🍹 Neon Bar
           </Link>
         </h1>
 

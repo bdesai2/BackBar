@@ -54,7 +54,7 @@ export function SignupPage() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="card p-8">
-          <h1 className="text-3xl font-bold neon-text mb-2">🍹 Home Bar</h1>
+          <h1 className="text-3xl font-bold neon-text mb-2">🍹 Neon Bar</h1>
           <p className="text-gray-400 mb-6">Create your account</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
