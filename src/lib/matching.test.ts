@@ -84,6 +84,9 @@ const mockRecipe1: RecipeWithIngredients = {
   rating: null,
   image_path: null,
   source: 'IBA',
+  flavors: [],
+  color: null,
+  origin_country: null,
   ingredients: [
     {
       id: '1',
@@ -122,6 +125,9 @@ const mockRecipe2: RecipeWithIngredients = {
   rating: null,
   image_path: null,
   source: 'IBA',
+  flavors: [],
+  color: null,
+  origin_country: null,
   ingredients: [
     {
       id: '3',
@@ -160,6 +166,9 @@ const mockRecipe3: RecipeWithIngredients = {
   rating: null,
   image_path: null,
   source: null,
+  flavors: [],
+  color: null,
+  origin_country: null,
   ingredients: [
     {
       id: '5',

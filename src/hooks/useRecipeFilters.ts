@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
 import { violatesPrefs, type DietPrefs } from '../lib/ingredients'
+import { matchesTags, type TagFilters } from '../lib/recipeTags'
 
-export interface FilterOptions {
+export interface FilterOptions extends TagFilters {
   kind: ('classic' | 'twist' | 'custom' | 'mocktail')[]
   status: ('canMake' | 'oneAway' | 'impossible')[]
   search: string
@@ -20,6 +21,9 @@ export function useRecipeFilters(
     kind: ['classic', 'twist', 'custom', 'mocktail'],
     status: ['canMake', 'oneAway', 'impossible'],
     search: '',
+    flavors: [],
+    colors: [],
+    countries: [],
   })
 
   const { no_egg, no_dairy } = diet
@@ -49,6 +53,9 @@ export function useRecipeFilters(
         (isImpossible && filters.status.includes('impossible'))
 
       if (!statusMatch) return false
+
+      // Flavor, colour and country
+      if (!matchesTags(recipe, filters)) return false
 
       // Filter by search
       if (filters.search) {
