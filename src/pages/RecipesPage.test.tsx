@@ -65,3 +65,15 @@ describe('RecipesPage ?status=canMake', () => {
     expect(screen.queryByText('Ramos Fizz')).not.toBeInTheDocument()
   })
 })
+
+describe('RecipesPage ?open=<id>', () => {
+  it('opens that recipe in the popup once the list has loaded', () => {
+    mocks.prefs = { no_egg: false, no_dairy: false, units: 'oz' }
+    render(<MemoryRouter initialEntries={['/recipes?open=b']}><RecipesPage /></MemoryRouter>)
+    expect(screen.getByRole('heading', { level: 2, name: 'Ramos Fizz' })).toBeInTheDocument()
+  })
+  it('does nothing for an unknown id', () => {
+    render(<MemoryRouter initialEntries={['/recipes?open=nope']}><RecipesPage /></MemoryRouter>)
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument()
+  })
+})

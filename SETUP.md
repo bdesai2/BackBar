@@ -1,4 +1,4 @@
-# Home Bar — Setup Guide
+# Neon Bar — Setup Guide
 
 ## What was created
 

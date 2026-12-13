@@ -18,7 +18,7 @@ describe('DashboardPage', () => {
       expect(t.querySelector('svg')).not.toBeNull()
     }
   })
-  it('the Home Bar logo links to the home page', () => {
+  it('the Neon Bar logo links to the home page', () => {
     renderPage()
     expect(screen.getByRole('link', { name: /go to home/i })).toHaveAttribute('href', '/dashboard')
   })

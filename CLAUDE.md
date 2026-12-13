@@ -1,4 +1,4 @@
-# Home Bar — project context for Claude Code
+# Neon Bar — project context for Claude Code
 
 A personal web app (owner + family/guests) to manage a home bar inventory and suggest cocktails and mocktails from it. This repo is new. It started as a chat workflow plus a static recipe-card prototype; this file carries over the decisions made there.
 
