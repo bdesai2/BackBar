@@ -46,12 +46,12 @@ describe('RecipeCard', () => {
     const r = recipe({
       ingredients: [
         { id: 'a', recipe_id: 'r1', generic_type: 'rum', amount: 2, unit: 'oz', optional: false },
-        { id: 'b', recipe_id: 'r1', generic_type: 'lime_juice', amount: 1, unit: 'oz', optional: false },
+        { id: 'b', recipe_id: 'r1', generic_type: 'mint', amount: 1, unit: 'ea', optional: false },
         { id: 'c', recipe_id: 'r1', generic_type: 'sugar', amount: 1, unit: 'tsp', optional: false },
       ],
     } as any)
     render(<RecipeCard recipe={r} canMake oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
-    expect(screen.getByText(/Also need on hand: lime juice, sugar/)).toBeInTheDocument()
+    expect(screen.getByText(/Also need on hand: mint, sugar/)).toBeInTheDocument()
     expect(screen.getByText(/Can Make \+ mixers/)).toBeInTheDocument()
   })
   it('shows no extras line for a bottles-only drink', () => {

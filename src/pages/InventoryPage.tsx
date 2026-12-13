@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useInventory, type FillLevel } from '../hooks/useInventory'
 import { Header } from '../components/Header'
+import { JUICE_TYPES, SODA_TYPES } from '../lib/ingredients'
+import { ingredientLabel } from '../lib/units'
 import {
   CATEGORY_LABELS,
   CATEGORY_ORDER,
+  DISPLAY_LABELS,
   groupByCategory,
+  mixerProduct,
   normalizeGenericType,
   searchProducts,
   type Category,
@@ -66,7 +70,7 @@ export function InventoryPage() {
           <div>
             <h1 className="text-4xl font-bold mb-2">📦 My Inventory</h1>
             <p className="text-gray-400">
-              {items.length} bottle{items.length !== 1 ? 's' : ''} ·{' '}
+              {items.length} item{items.length !== 1 ? 's' : ''} ·{' '}
               <Link to="/recipes" className="neon-text hover:underline">
                 See what you can make
               </Link>
@@ -153,6 +157,35 @@ export function InventoryPage() {
           )}
         </div>
 
+        {/* Juices & sodas: tap to add or remove, no catalog needed */}
+        <div className="card mb-8">
+          <p className="font-bold mb-1">Juices &amp; sodas</p>
+          <p className="text-sm text-gray-400 mb-3">Tap what you have on hand. Recipes that need one only count once you own it.</p>
+          {([['Sodas', SODA_TYPES], ['Juices', JUICE_TYPES]] as const).map(([title, types]) => (
+            <div key={title} className="mb-3 last:mb-0">
+              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">{title}</p>
+              <div className="flex flex-wrap gap-2">
+                {types.map((type) => {
+                  const owned = items.find(
+                    (i) => i.product.generic_type === type || (type === 'club_soda' && i.product.generic_type === 'soda_water')
+                  )
+                  return (
+                    <button
+                      key={type}
+                      aria-pressed={!!owned}
+                      disabled={busy}
+                      onClick={() => run(() => (owned ? remove(owned.id) : createAndAdd(mixerProduct(type, ingredientLabel(type)))))}
+                      className={`px-3 py-2 rounded text-sm ${owned ? 'neon-chip-on' : 'neon-chip'}`}
+                    >
+                      {ingredientLabel(type)}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* List */}
         {loading ? (
           <p className="text-gray-400">Loading inventory…</p>
@@ -169,7 +202,7 @@ export function InventoryPage() {
         ) : (
           groups.map((g) => (
             <section key={g.category} className="mb-8">
-              <h2 className="text-lg font-bold neon-text mb-2">{CATEGORY_LABELS[g.category]}</h2>
+              <h2 className="text-lg font-bold neon-text mb-2">{DISPLAY_LABELS[g.category]}</h2>
               <ul className="card divide-y divide-gray-800 !p-0">
                 {g.items.map((i) => (
                   <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">

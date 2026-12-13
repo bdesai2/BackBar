@@ -17,9 +17,9 @@ describe('rankPurchasesByType', () => {
   const recipes = [
     rec('negroni', ['gin', 'campari', 'sweet_vermouth']),
     rec('boulevardier', ['bourbon', 'campari', 'sweet_vermouth']),
-    rec('americano', ['campari', 'sweet_vermouth', 'club_soda']),
-    rec('gimlet', ['gin', 'lime_juice']),
-    rec('daiquiri', ['rum', 'lime_juice', 'sugar']),
+    rec('americano', ['campari', 'sweet_vermouth', 'mint']),
+    rec('gimlet', ['gin', 'sugar']),
+    rec('daiquiri', ['rum', 'sugar', 'mint']),
   ]
 
   it('ranks by drinks unlocked now, then by drinks brought one bottle closer', () => {
@@ -39,7 +39,7 @@ describe('rankPurchasesByType', () => {
 
   it('ignores drinks that are already makeable and drinks 3+ bottles away', () => {
     const far = rec('far', ['a', 'b', 'c'])
-    const r = rankPurchasesByType([prod('gin')], [rec('gimlet', ['gin', 'lime_juice']), far])
+    const r = rankPurchasesByType([prod('gin')], [rec('gimlet', ['gin', 'sugar']), far])
     expect(r).toEqual([])
   })
 
@@ -57,5 +57,12 @@ describe('rankPurchasesByType', () => {
   it('counts stand-ins as owned', () => {
     const r = rankPurchasesByType([prod('single_malt_scotch')], [rec('rn', ['scotch_whisky', 'drambuie'])])
     expect(r.map((x) => x.genericType)).toEqual(['drambuie'])
+  })
+
+  it('recommends juices and sodas now that they are tracked', () => {
+    const r = rankPurchasesByType([prod('rum')], [rec('daiquiri', ['rum', 'lime_juice']), rec('cuba', ['rum', 'lime_juice', 'cola'])])
+    expect(r[0].genericType).toBe('lime_juice')
+    expect(r[0].unlocks.map((x) => x.id)).toEqual(['daiquiri'])
+    expect(r[0].closer.map((x) => x.id)).toEqual(['cuba'])
   })
 })
