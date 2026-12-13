@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
@@ -6,11 +7,11 @@ import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
-import type { RecipeWithIngredients } from '../lib/matching'
+import { missingIngredientsForRecipe, ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching'
 
 export function RecipesPage() {
   const { user } = useAuth()
-  const { matching, loading, error } = useMatching(user?.id ?? null)
+  const { matching, ownedProducts = [], loading, error } = useMatching(user?.id ?? null)
   const { prefs, error: prefsError, update: updatePrefs } = usePrefs(user?.id ?? null)
   const [selectedRecipe, setSelectedRecipe] = useState<RecipeWithIngredients | null>(null)
   const [allRecipes, setAllRecipes] = useState<RecipeWithIngredients[]>([])
@@ -29,13 +30,26 @@ export function RecipesPage() {
   const makeableIds: Set<string> = new Set(matching?.canMake.map((r: RecipeWithIngredients) => r.id) ?? [])
   const oneAwayIds: Set<string> = new Set(matching?.oneAwayFrom.map((r: RecipeWithIngredients) => r.id) ?? [])
 
+  const missingFor = (r: RecipeWithIngredients) =>
+    makeableIds.has(r.id) ? [] : missingIngredientsForRecipe(ownedProducts, r).map((i) => i.generic_type)
+
   const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs)
+
+  // The "Can make" bottom tab links here with ?status=canMake; plain /recipes shows everything.
+  const [searchParams] = useSearchParams()
+  const statusParam = searchParams.get('status')
+  useEffect(() => {
+    setFilters((f) => ({
+      ...f,
+      status: statusParam === 'canMake' ? ['canMake'] : ['canMake', 'oneAway', 'impossible'],
+    }))
+  }, [statusParam, setFilters])
 
   if (loading) {
     return (
       <>
         <Header />
-        <div className="min-h-screen bg-bar-dark flex items-center justify-center">
+        <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bar-gold mb-4"></div>
             <p className="text-gray-400">Loading recipes...</p>
@@ -49,7 +63,7 @@ export function RecipesPage() {
     return (
       <>
         <Header />
-        <div className="min-h-screen bg-bar-dark flex items-center justify-center">
+        <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <p className="text-red-400 mb-4">Error loading recipes</p>
             <p className="text-gray-400">{error}</p>
@@ -74,7 +88,7 @@ export function RecipesPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-gray-900 border border-gray-800 rounded-lg p-6 mb-8">
+        <div className="card mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Kind Filter */}
             <div>
@@ -93,8 +107,8 @@ export function RecipesPage() {
                     }}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
                       filters.kind.includes(kind)
-                        ? 'bg-bar-gold text-bar-dark font-bold'
-                        : 'bg-gray-700 hover:bg-gray-600'
+                        ? 'neon-chip-on'
+                        : 'neon-chip'
                     }`}
                   >
                     {kind.charAt(0).toUpperCase() + kind.slice(1)}
@@ -126,8 +140,8 @@ export function RecipesPage() {
                       }}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         filters.status.includes(status)
-                          ? 'bg-bar-gold text-bar-dark font-bold'
-                          : 'bg-gray-700 hover:bg-gray-600'
+                          ? 'neon-chip-on'
+                          : 'neon-chip'
                       }`}
                     >
                       {labels[status]}
@@ -147,7 +161,7 @@ export function RecipesPage() {
                     aria-pressed={prefs[key]}
                     onClick={() => updatePrefs({ [key]: !prefs[key] })}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
-                      prefs[key] ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+                      prefs[key] ? 'neon-chip-on' : 'neon-chip'
                     }`}
                   >
                     {label}
@@ -166,7 +180,7 @@ export function RecipesPage() {
                     aria-pressed={prefs.units === u}
                     onClick={() => updatePrefs({ units: u })}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
-                      prefs.units === u ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+                      prefs.units === u ? 'neon-chip-on' : 'neon-chip'
                     }`}
                   >
                     {u}
@@ -214,6 +228,8 @@ export function RecipesPage() {
                 canMake={makeableIds.has(recipe.id)}
                 oneAway={oneAwayIds.has(recipe.id)}
                 units={prefs.units}
+                missing={missingFor(recipe)}
+                owned={ownedNamesForRecipe(ownedProducts, recipe)}
                 onRecipeClick={() => setSelectedRecipe(recipe)}
               />
             ))}
@@ -227,6 +243,8 @@ export function RecipesPage() {
           recipe={selectedRecipe}
           canMake={makeableIds.has(selectedRecipe.id)}
           units={prefs.units}
+          missing={missingFor(selectedRecipe)}
+          owned={ownedNamesForRecipe(ownedProducts, selectedRecipe)}
           onClose={() => setSelectedRecipe(null)}
         />
       )}

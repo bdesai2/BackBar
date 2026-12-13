@@ -38,10 +38,10 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-bar-dark flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <div className="bg-gray-900 rounded-lg p-8 border border-gray-800">
-          <h1 className="text-3xl font-bold text-bar-gold mb-2">🍹 Home Bar</h1>
+        <div className="card p-8">
+          <h1 className="text-3xl font-bold neon-text mb-2">🍹 Home Bar</h1>
           <p className="text-gray-400 mb-6">Manage your bar inventory & find drinks</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -93,7 +93,7 @@ export function LoginPage() {
               <div className="w-full border-t border-gray-700"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-gray-900 text-gray-500">Or</span>
+              <span className="px-2 bg-[#0c1129] text-gray-500">Or</span>
             </div>
           </div>
 
@@ -125,7 +125,7 @@ export function LoginPage() {
 
           <p className="text-center text-gray-400 text-sm mt-6">
             Don't have an account?{' '}
-            <Link to="/signup" className="text-bar-gold hover:text-bar-amber">
+            <Link to="/signup" className="neon-text hover:brightness-125">
               Sign up
             </Link>
           </p>

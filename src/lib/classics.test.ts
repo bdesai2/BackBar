@@ -30,11 +30,18 @@ describe('IBA classics seed data', () => {
       expect(names).not.toContain(existing)
     }
   })
-  it('keeps juices, sodas and sugar out of the bottle list', () => {
+  it('keeps sugar, syrups, eggs and dairy out of the bottle list', () => {
     for (const r of data) for (const i of r.ingredients) {
-      if (/juice|soda|water$|syrup$|^sugar|cream|egg_/.test(i.generic_type!) && i.generic_type !== 'agave_nectar') {
+      if (/(?<!_)water$|syrup$|^sugar$|cream|egg_/.test(i.generic_type!) && i.generic_type !== 'agave_nectar') {
         if (/(orgeat|grenadine|raspberry|passion_fruit)_syrup|^orgeat|^grenadine/.test(i.generic_type!)) continue
         expect(isTrackedType(i.generic_type!), `${r.name}: ${i.generic_type}`).toBe(false)
+      }
+    }
+  })
+  it('tracks sodas, juices, coffee and cider like bottles (but not lemon and lime)', () => {
+    for (const r of data) for (const i of r.ingredients) {
+      if (/_juice$|_soda$|^cola$|^ginger_(beer|ale)$|^tonic_water$|^espresso$|coffee$|cider$/.test(i.generic_type!) && !['lemon_juice', 'lime_juice'].includes(i.generic_type!)) {
+        expect(isTrackedType(i.generic_type!), `${r.name}: ${i.generic_type}`).toBe(true)
       }
     }
   })

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
 import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { extraIngredients } from '../lib/ingredients'
 import { RecipeImage } from './RecipeImage'
 
 interface RecipeCardProps {
@@ -8,14 +9,24 @@ interface RecipeCardProps {
   canMake: boolean
   oneAway: boolean
   units: UnitSystem
+  /** Generic types of required ingredients the user lacks. */
+  missing?: string[]
+  /** Generic type -> name of the bottle the user owns for it. */
+  owned?: Record<string, string>
   onRecipeClick: (recipe: RecipeWithIngredients) => void
 }
 
-export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
+  const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
+  const missingSet = new Set(missing)
+  // Show what you lack first, so it is visible even in the short preview.
+  const preview = [...recipe.ingredients].sort(
+    (a, b) => Number(missingSet.has(b.generic_type)) - Number(missingSet.has(a.generic_type))
+  )
 
   const getStatusBadge = () => {
-    if (canMake) return <span className="text-xs bg-green-900/50 text-green-200 px-2 py-1 rounded">✓ Can Make</span>
+    if (canMake) return <span className="text-xs bg-green-900/50 text-green-200 px-2 py-1 rounded">✓ Can Make{extras.length > 0 && ' + mixers'}</span>
     if (oneAway) return <span className="text-xs bg-blue-900/50 text-blue-200 px-2 py-1 rounded">1 Away</span>
     return <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">Need More</span>
   }
@@ -23,7 +34,7 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
   return (
     <div
       onClick={() => onRecipeClick(recipe)}
-      className="card cursor-pointer hover:border-bar-gold transition-all transform hover:scale-105"
+      className="card cursor-pointer transform hover:scale-105"
     >
       {/* Image */}
       <div className="mb-4 h-40 bg-gray-800 rounded overflow-hidden">
@@ -49,16 +60,26 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
       <div className="mb-4 p-3 bg-gray-800/50 rounded text-sm">
         <p className="font-medium mb-2">Ingredients ({recipe.ingredients.length}):</p>
         <div className="space-y-1 text-gray-300">
-          {recipe.ingredients.slice(0, 3).map((ing, idx) => (
-            <div key={idx} className="text-xs">
-              • {ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
-              {ing.optional && ' (optional)'}
-            </div>
-          ))}
-          {recipe.ingredients.length > 3 && (
-            <div className="text-xs text-gray-500">+ {recipe.ingredients.length - 3} more...</div>
+          {preview.slice(0, Math.max(3, missing.length)).map((ing, idx) => {
+            const isMissing = missingSet.has(ing.generic_type)
+            return (
+              <div
+                key={idx}
+                data-missing={isMissing || undefined}
+                className={`text-xs ${isMissing ? 'rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-200 ring-1 ring-rose-400/50' : ''}`}
+              >
+                • {owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
+                {ing.optional && ' (optional)'}
+              </div>
+            )
+          })}
+          {recipe.ingredients.length > Math.max(3, missing.length) && (
+            <div className="text-xs text-gray-500">+ {recipe.ingredients.length - Math.max(3, missing.length)} more...</div>
           )}
         </div>
+        {extras.length > 0 && (
+          <p className="mt-2 text-xs text-amber-200/90">🧂 Also need on hand: {extras.join(', ').toLowerCase()}</p>
+        )}
       </div>
 
       {/* Scaling Controls */}
@@ -71,7 +92,7 @@ export function RecipeCard({ recipe, canMake, oneAway, units, onRecipeClick }: R
               setScale(s)
             }}
             className={`flex-1 py-1 text-xs rounded transition-colors ${
-              scale === s ? 'bg-bar-gold text-bar-dark font-bold' : 'bg-gray-700 hover:bg-gray-600'
+              scale === s ? 'neon-chip-on' : 'neon-chip'
             }`}
           >
             ×{s}

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { RecipesPage } from './RecipesPage'
 import type { RecipeWithIngredients } from '../lib/matching'
 
@@ -28,7 +29,7 @@ beforeEach(() => {
 
 describe('RecipesPage preferences', () => {
   it('hides egg/dairy recipes by default and says how many', () => {
-    render(<RecipesPage />)
+    render(<MemoryRouter><RecipesPage /></MemoryRouter>)
     expect(screen.getByText('Negroni')).toBeInTheDocument()
     expect(screen.queryByText('Ramos Fizz')).not.toBeInTheDocument()
     expect(screen.getByText(/1 hidden by your egg\/dairy preferences/)).toBeInTheDocument()
@@ -36,7 +37,7 @@ describe('RecipesPage preferences', () => {
 
   it('shows egg recipes again when the filter is turned off, and saves the change', () => {
     mocks.prefs = { no_egg: false, no_dairy: false, units: 'oz' }
-    render(<RecipesPage />)
+    render(<MemoryRouter><RecipesPage /></MemoryRouter>)
     expect(screen.getByText('Ramos Fizz')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'No egg' }))
     expect(mocks.update).toHaveBeenCalledWith({ no_egg: true })
@@ -44,9 +45,18 @@ describe('RecipesPage preferences', () => {
 
   it('saves the unit choice and shows amounts in ml', () => {
     mocks.prefs = { no_egg: true, no_dairy: true, units: 'ml' }
-    render(<RecipesPage />)
+    render(<MemoryRouter><RecipesPage /></MemoryRouter>)
     expect(screen.getAllByText(/45 ml/).length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole('button', { name: 'oz' }))
     expect(mocks.update).toHaveBeenCalledWith({ units: 'oz' })
+  })
+})
+
+describe('RecipesPage ?status=canMake', () => {
+  it('shows only makeable recipes when opened from the Can make tab', () => {
+    mocks.prefs = { no_egg: false, no_dairy: false, units: 'oz' }
+    render(<MemoryRouter initialEntries={['/recipes?status=canMake']}><RecipesPage /></MemoryRouter>)
+    expect(screen.getByText('Negroni')).toBeInTheDocument()
+    expect(screen.queryByText('Ramos Fizz')).not.toBeInTheDocument()
   })
 })

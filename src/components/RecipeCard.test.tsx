@@ -42,4 +42,39 @@ describe('RecipeCard', () => {
     fireEvent.click(screen.getByRole('button', { name: '×4' }))
     expect(screen.getByText(/Blended malt scotch - 6 oz/)).toBeInTheDocument()
   })
+  it('tells you which untracked mixers you still need, and flags Can Make + mixers', () => {
+    const r = recipe({
+      ingredients: [
+        { id: 'a', recipe_id: 'r1', generic_type: 'rum', amount: 2, unit: 'oz', optional: false },
+        { id: 'b', recipe_id: 'r1', generic_type: 'mint', amount: 1, unit: 'ea', optional: false },
+        { id: 'c', recipe_id: 'r1', generic_type: 'sugar', amount: 1, unit: 'tsp', optional: false },
+      ],
+    } as any)
+    render(<RecipeCard recipe={r} canMake oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
+    expect(screen.getByText(/Also need on hand: mint, sugar/)).toBeInTheDocument()
+    expect(screen.getByText(/Can Make \+ mixers/)).toBeInTheDocument()
+  })
+  it('shows no extras line for a bottles-only drink', () => {
+    renderCard(recipe())
+    expect(screen.queryByText(/Also need on hand/)).toBeNull()
+  })
+  it('shows the name of the bottle you own instead of the generic type', () => {
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" owned={{ blended_malt_scotch: 'Monkey Shoulder' }} onRecipeClick={vi.fn()} />)
+    expect(screen.getByText(/Monkey Shoulder/)).toBeInTheDocument()
+  })
+  it('highlights missing ingredients and keeps them visible past the first three', () => {
+    const r = recipe({
+      ingredients: [
+        { id: 'a', recipe_id: 'r1', generic_type: 'gin', amount: 1, unit: 'oz', optional: false },
+        { id: 'b', recipe_id: 'r1', generic_type: 'dry_vermouth', amount: 1, unit: 'oz', optional: false },
+        { id: 'c', recipe_id: 'r1', generic_type: 'campari', amount: 1, unit: 'oz', optional: false },
+        { id: 'd', recipe_id: 'r1', generic_type: 'orange_bitters', amount: 1, unit: 'dash', optional: false },
+      ],
+    } as never)
+    render(<RecipeCard recipe={r} canMake={false} oneAway={false} units="oz" missing={['orange_bitters']} onRecipeClick={vi.fn()} />)
+    const row = screen.getByText(/orange bitters/i).closest('[data-missing]')
+    expect(row).not.toBeNull()
+    expect(row).not.toHaveTextContent(/missing/i)
+    expect(document.querySelectorAll('[data-missing]')).toHaveLength(1)
+  })
 })

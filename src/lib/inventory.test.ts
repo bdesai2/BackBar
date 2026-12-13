@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normalizeGenericType, searchProducts, groupByCategory } from './inventory'
+import { normalizeGenericType, searchProducts, groupByCategory, mixerProduct } from './inventory'
 import type { Product } from './matching'
 
 const p = (id: string, brand: string, name: string, generic_type: string, category: Product['category']): Product => ({
@@ -58,5 +58,18 @@ describe('groupByCategory', () => {
   it('sorts items within a group by brand and name', () => {
     const [, liqueurs] = groupByCategory(catalog.map((product) => ({ product })))
     expect(liqueurs.items.map((i) => i.product.id)).toEqual(['1', '2'])
+  })
+})
+
+describe('juices and sodas', () => {
+  const p = (generic_type: string, category: string, brand = 'b') =>
+    ({ product: { id: generic_type, brand, name: generic_type, generic_type, category } }) as any
+
+  it('puts them in their own group, between syrups/wine and other', () => {
+    const groups = groupByCategory([p('gin', 'spirit'), p('orange_juice', 'other'), p('mystery', 'other')])
+    expect(groups.map((g) => g.category)).toEqual(['spirit', 'mixer', 'other'])
+  })
+  it('builds a quick-add product with abv 0 so the catalog key stays unique', () => {
+    expect(mixerProduct('cola', 'Cola')).toEqual({ brand: 'Mixer', name: 'Cola', generic_type: 'cola', category: 'other', abv: 0 })
   })
 })
