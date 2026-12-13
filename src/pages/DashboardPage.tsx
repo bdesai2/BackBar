@@ -24,14 +24,12 @@ export function DashboardPage() {
             <button className="btn btn-primary text-sm w-full">View Recipes</button>
           </Link>
 
-          <div className="card hover:border-bar-gold transition-colors cursor-pointer">
+          <Link to="/inventory" className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">📦</div>
             <h3 className="text-xl font-bold mb-2">My Inventory</h3>
             <p className="text-gray-400 text-sm mb-4">Track your bar bottles</p>
-            <button className="btn btn-primary text-sm" disabled>
-              Coming Soon
-            </button>
-          </div>
+            <button className="btn btn-primary text-sm w-full">Manage Inventory</button>
+          </Link>
 
           <div className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">💡</div>
@@ -51,14 +49,12 @@ export function DashboardPage() {
             </button>
           </div>
 
-          <div className="card hover:border-bar-gold transition-colors cursor-pointer">
+          <Link to="/scan" className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">📸</div>
             <h3 className="text-xl font-bold mb-2">Scan Bottles</h3>
             <p className="text-gray-400 text-sm mb-4">Add by photo</p>
-            <button className="btn btn-primary text-sm" disabled>
-              Coming Soon
-            </button>
-          </div>
+            <button className="btn btn-primary text-sm w-full">Scan a Photo</button>
+          </Link>
 
           <div className="card hover:border-bar-gold transition-colors cursor-pointer">
             <div className="text-3xl mb-2">⚙️</div>
