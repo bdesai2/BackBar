@@ -40,7 +40,7 @@ export function searchProducts(products: Product[], query: string, limit = 8): P
 
 export type DisplayCategory = Category | 'mixer'
 
-export const DISPLAY_LABELS: Record<DisplayCategory, string> = { ...CATEGORY_LABELS, mixer: 'Juices & sodas' }
+export const DISPLAY_LABELS: Record<DisplayCategory, string> = { ...CATEGORY_LABELS, mixer: 'Juices, sodas, coffee & tea' }
 
 /** A quick-add juice or soda as a catalog product (abv 0 so the brand/name/abv key stays unique). */
 export function mixerProduct(genericType: string, label: string) {

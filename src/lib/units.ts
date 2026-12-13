@@ -66,6 +66,8 @@ const LABELS: Record<string, string> = {
   creme_de_violette: 'Crème de violette',
   benedictine: 'Bénédictine',
   club_soda: 'Soda water',
+  hot_black_coffee: 'Brewed coffee',
+  hot_apple_cider: 'Apple cider',
   scotch_whisky: 'Scotch whisky',
   sparkling_wine: 'Sparkling wine',
 }

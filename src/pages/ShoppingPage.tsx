@@ -79,7 +79,7 @@ export function ShoppingPage() {
         </ol>
 
         <p className="mt-6 text-xs text-gray-500">
-          Any bottle of the right type works; we ignore sugar, eggs, herbs and pantry items. Egg and dairy drinks are skipped if you turned those off in Settings.
+          Any bottle of the right type works; we assume sugar, lemon, lime, eggs, herbs and pantry items. Egg and dairy drinks are skipped if you turned those off in Settings.
         </p>
       </div>
     </>

@@ -14,8 +14,8 @@ export const UNTRACKED_TYPES: ReadonlySet<string> = new Set([
   'water', 'hot_water', 'ice',
   // purees (sodas and juices are tracked now, see SODA_TYPES / JUICE_TYPES)
   'peach_puree',
-  // hot drinks
-  'hot_apple_cider', 'hot_black_coffee', 'espresso',
+  // fresh citrus: assumed to be in the kitchen, like sugar (other juices are tracked)
+  'lemon_juice', 'lime_juice',
   // sugar & sweeteners
   'simple_syrup', 'sugar', 'sugar_cube', 'brown_sugar', 'honey',
   // garnish, spice & pantry
@@ -33,14 +33,17 @@ export const SODA_TYPES: readonly string[] = [
   'club_soda', 'tonic_water', 'ginger_beer', 'ginger_ale', 'cola', 'lemon_lime_soda', 'grapefruit_soda',
 ]
 
-/** Juices the user adds to their inventory like a bottle. */
+/** Juices the user adds to their inventory like a bottle. Lemon and lime are assumed on hand, so they are not here. */
 export const JUICE_TYPES: readonly string[] = [
-  'lemon_juice', 'lime_juice', 'orange_juice', 'grapefruit_juice', 'cranberry_juice', 'pineapple_juice',
+  'orange_juice', 'grapefruit_juice', 'cranberry_juice', 'pineapple_juice',
   'tomato_juice', 'apple_juice', 'concord_grape_juice', 'olive_juice', 'sugar_cane_juice',
 ]
 
-/** Non-alcoholic mixers shown in the inventory's quick-add list (soda_water is the same as club_soda). */
-export const MIXER_TYPES: ReadonlySet<string> = new Set([...SODA_TYPES, ...JUICE_TYPES, 'soda_water'])
+/** Coffee, tea and cider: not always in the house, so tracked like juices. */
+export const BREW_TYPES: readonly string[] = ['espresso', 'hot_black_coffee', 'tea', 'hot_apple_cider']
+
+/** Non-alcoholic items the user ticks in the inventory's quick-add list (soda_water is the same as club_soda). */
+export const MIXER_TYPES: ReadonlySet<string> = new Set([...SODA_TYPES, ...JUICE_TYPES, ...BREW_TYPES, 'soda_water'])
 
 /** Ingredient types a user who avoids egg should not be offered recipes for. */
 export const EGG_TYPES: ReadonlySet<string> = new Set(['egg_white', 'egg_yolk', 'whole_egg'])
@@ -95,6 +98,7 @@ export const SATISFIED_BY: Readonly<Record<string, readonly string[]>> = {
   scotch_whisky: ['blended_malt_scotch', 'single_malt_scotch', 'blended_scotch', 'single_malt'],
   cognac_or_brandy: ['cognac', 'brandy', 'armagnac'],
   bourbon_or_rye: ['bourbon', 'rye_whiskey'],
+  angostura_orange: ['orange_bitters'],
   club_soda: ['soda_water'],
   soda_water: ['club_soda'],
 }
