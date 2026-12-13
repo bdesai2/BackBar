@@ -1,0 +1,68 @@
+import { describe, it, expect } from 'vitest'
+import { isTrackedType, violatesPrefs, UNTRACKED_TYPES } from './ingredients'
+import { canMakeRecipe, matchRecipes, missingIngredientsForRecipe, type Product, type RecipeWithIngredients } from './matching'
+
+const product = (generic_type: string): Product => ({
+  id: generic_type, created_at: '', brand: 'B', name: 'N', generic_type,
+  category: 'spirit', abv: 40, upc: null, confirmed: true,
+})
+
+const recipe = (types: [string, boolean?][]): RecipeWithIngredients =>
+  ({
+    id: 'r', name: 'R', kind: 'classic',
+    ingredients: types.map(([generic_type, optional], i) => ({
+      id: String(i), created_at: '', recipe_id: 'r', generic_type, amount: 1, unit: 'oz', optional: !!optional,
+    })),
+  }) as unknown as RecipeWithIngredients
+
+describe('isTrackedType', () => {
+  it('treats mixers, juices and pantry items as untracked', () => {
+    for (const t of ['club_soda', 'lemon_juice', 'simple_syrup', 'egg_white', 'cream']) {
+      expect(isTrackedType(t)).toBe(false)
+    }
+  })
+  it('treats bottles and unknown types as tracked', () => {
+    for (const t of ['gin', 'amaretto', 'angostura_aromatic', 'agave_nectar', 'some_new_liqueur']) {
+      expect(isTrackedType(t)).toBe(true)
+    }
+  })
+  it('only has lowercase snake_case slugs', () => {
+    for (const t of UNTRACKED_TYPES) expect(t).toMatch(/^[a-z0-9_]+$/)
+  })
+})
+
+describe('matching ignores untracked ingredients', () => {
+  const highball = recipe([['japanese_whisky'], ['club_soda'], ['lemon_juice']])
+
+  it('can make a highball with only the whisky owned', () => {
+    expect(canMakeRecipe([product('japanese_whisky')], highball)).toBe(true)
+  })
+  it('still requires the tracked bottle', () => {
+    expect(canMakeRecipe([product('gin')], highball)).toBe(false)
+    expect(missingIngredientsForRecipe([product('gin')], highball).map((i) => i.generic_type)).toEqual(['japanese_whisky'])
+  })
+  it('counts only tracked gaps for one-away', () => {
+    const sour = recipe([['gin'], ['triple_sec'], ['lemon_juice'], ['simple_syrup']])
+    expect(matchRecipes([product('gin')], [sour]).oneAwayFrom).toHaveLength(1)
+  })
+})
+
+describe('violatesPrefs', () => {
+  const sour = recipe([['gin'], ['lemon_juice'], ['egg_white']])
+  const optionalEgg = recipe([['gin'], ['lemon_juice'], ['egg_white', true]])
+  const cream = recipe([['coffee_liqueur'], ['vodka'], ['cream']])
+  const coconut = recipe([['rum'], ['coconut_milk']])
+
+  it('blocks required egg and dairy when avoided', () => {
+    expect(violatesPrefs(sour.ingredients, { no_egg: true, no_dairy: true })).toBe(true)
+    expect(violatesPrefs(cream.ingredients, { no_egg: true, no_dairy: true })).toBe(true)
+  })
+  it('allows them when the user does not avoid them', () => {
+    expect(violatesPrefs(sour.ingredients, { no_egg: false, no_dairy: true })).toBe(false)
+    expect(violatesPrefs(cream.ingredients, { no_egg: true, no_dairy: false })).toBe(false)
+  })
+  it('ignores optional egg and treats coconut milk as dairy-free', () => {
+    expect(violatesPrefs(optionalEgg.ingredients, { no_egg: true, no_dairy: true })).toBe(false)
+    expect(violatesPrefs(coconut.ingredients, { no_egg: true, no_dairy: true })).toBe(false)
+  })
+})

@@ -1,4 +1,5 @@
 import type { Database } from '../types/database'
+import { isTrackedType } from './ingredients'
 
 export type Product = Database['public']['Tables']['products']['Row']
 export type Recipe = Database['public']['Tables']['recipes']['Row']
@@ -34,7 +35,7 @@ export function canMakeRecipe(
   const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
 
   return recipe.ingredients
-    .filter((ing) => !ing.optional) // Only check required ingredients
+    .filter((ing) => !ing.optional && isTrackedType(ing.generic_type)) // Required, bar-tracked ingredients only
     .every((ing) => userGenericTypes.has(ing.generic_type))
 }
 
@@ -64,7 +65,9 @@ export function matchRecipes(
   const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
 
   recipes.forEach((recipe) => {
-    const requiredIngredients = recipe.ingredients.filter((ing) => !ing.optional)
+    const requiredIngredients = recipe.ingredients.filter(
+      (ing) => !ing.optional && isTrackedType(ing.generic_type)
+    )
     const missingIngredients = requiredIngredients.filter(
       (ing) => !userGenericTypes.has(ing.generic_type)
     )
@@ -140,6 +143,6 @@ export function missingIngredientsForRecipe(
   const userGenericTypes = new Set(userInventoryProducts.map((p) => p.generic_type))
 
   return recipe.ingredients.filter(
-    (ing) => !ing.optional && !userGenericTypes.has(ing.generic_type)
+    (ing) => !ing.optional && isTrackedType(ing.generic_type) && !userGenericTypes.has(ing.generic_type)
   )
 }
