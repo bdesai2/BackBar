@@ -94,4 +94,35 @@ describe('CreateDrinkPage', () => {
     expect(screen.getByRole('button', { name: 'Sweet' })).toHaveAttribute('aria-pressed', 'false')
     expect(screen.getByRole('button', { name: 'Tropical' })).toHaveAttribute('aria-pressed', 'true')
   })
+
+  it('shows a dream drink that ignores your bottles, says what you would need, and saves it', async () => {
+    mocks.createDrink.mockResolvedValue({
+      drink: drink('Copper Hour', ['gin', 'campari']),
+      upgrade: null,
+      dream: drink('Smoke Signal', ['mezcal', 'gin']),
+    })
+    mocks.saveDrink.mockResolvedValue('dream-id')
+    go()
+    fireEvent.click(screen.getByRole('button', { name: /✨ Create a drink/ }))
+    expect(await screen.findByText('Smoke Signal')).toBeInTheDocument()
+    expect(screen.getByText(/The dream version/)).toBeInTheDocument()
+    expect(screen.getByText(/You'd need: Mezcal/)).toBeInTheDocument()
+    expect(screen.getAllByText('Mezcal').some((el) => el.getAttribute('data-missing') === 'true')).toBe(true)
+
+    const panels = screen.getAllByTestId('drink-panel')
+    fireEvent.click(panels[1].querySelector('button')!)
+    await waitFor(() => expect(mocks.saveDrink).toHaveBeenCalledWith('u1', expect.objectContaining({ name: 'Smoke Signal' }), expect.anything()))
+    await waitFor(() => expect(screen.getByRole('link', { name: /see it in recipes/i })).toHaveAttribute('href', '/recipes?open=dream-id'))
+  })
+
+  it('shows a save error under the drink you tried to save', async () => {
+    mocks.createDrink.mockResolvedValue({ drink: drink('Copper Hour', ['gin', 'campari']), upgrade: null, dream: drink('Smoke Signal', ['mezcal', 'gin']) })
+    mocks.saveDrink.mockRejectedValue(new Error('You already saved this drink.'))
+    go()
+    fireEvent.click(screen.getByRole('button', { name: /✨ Create a drink/ }))
+    await screen.findByText('Smoke Signal')
+    fireEvent.click(screen.getAllByTestId('drink-panel')[1].querySelector('button')!)
+    const msg = await screen.findByText('You already saved this drink.')
+    expect(screen.getAllByTestId('drink-panel')[1]).toContainElement(msg)
+  })
 })

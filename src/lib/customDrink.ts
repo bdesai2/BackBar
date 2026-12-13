@@ -34,6 +34,8 @@ export interface Upgrade {
 export interface DrinkResult {
   drink: GeneratedDrink
   upgrade: Upgrade | null
+  /** The best drink for the request, whatever bottles the user has. Not checked against the inventory. */
+  dream: GeneratedDrink | null
 }
 
 export type StrengthChoice = 'light' | 'medium' | 'strong'
@@ -108,7 +110,7 @@ export function isValidUpgrade(up: Upgrade, ownedBottleTypes: Iterable<string>, 
   return missing.length === 1 && missing[0] === up.bottle_type && !violatesPrefs(up.drink.ingredients, diet)
 }
 
-/** Check a model response against the user's inventory. Drops an invalid stretch drink; throws if the main drink is invalid. */
+/** Check a model response against the user's inventory. Drops an invalid stretch or dream drink; throws if the main drink is invalid. */
 export function checkResult(raw: unknown, ownedBottleTypes: string[], diet: DietPrefs): DrinkResult {
   const r = (raw ?? {}) as Record<string, unknown>
   const drink = sanitizeDrink(r.drink)
@@ -122,7 +124,9 @@ export function checkResult(raw: unknown, ownedBottleTypes: string[], diet: Diet
     const candidate = upDrink ? { bottle_type: String(u.bottle_type ?? ''), reason: str(u.reason, 200), drink: upDrink } : null
     if (candidate && SLUG.test(candidate.bottle_type) && isValidUpgrade(candidate, ownedBottleTypes, diet)) upgrade = candidate
   }
-  return { drink, upgrade }
+  const dreamDrink = sanitizeDrink(r.dream)
+  const dream = dreamDrink && !violatesPrefs(dreamDrink.ingredients, diet) ? dreamDrink : null
+  return { drink, upgrade, dream }
 }
 
 /** Pantry items the app assumes you have, offered to the model as free to use. */

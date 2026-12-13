@@ -125,3 +125,19 @@ describe('imported drinks', () => {
     expect(new Set(t).size).toBe(t.length)
   })
 })
+
+describe('dream drink', () => {
+  const owned = ['gin']
+  const diet = { no_egg: true, no_dairy: true }
+  const main = () => drink([ing('gin', 2), ing('lemon_juice', 0.75)])
+  it('keeps a dream drink that needs bottles you do not own', () => {
+    const r = checkResult({ drink: main(), upgrade: null, dream: drink([ing('mezcal', 2), ing('lemon_juice', 0.5)]) }, owned, diet)
+    expect(r.dream?.ingredients.map((i) => i.generic_type)).toEqual(['mezcal', 'lemon_juice'])
+    expect(missingTypes(r.dream!, owned)).toEqual(['mezcal'])
+  })
+  it('is null when absent, malformed or against the diet', () => {
+    expect(checkResult({ drink: main(), upgrade: null }, owned, diet).dream).toBeNull()
+    expect(checkResult({ drink: main(), upgrade: null, dream: { name: 'x' } }, owned, diet).dream).toBeNull()
+    expect(checkResult({ drink: main(), upgrade: null, dream: drink([ing('mezcal', 2), ing('egg_white', 1)]) }, owned, diet).dream).toBeNull()
+  })
+})

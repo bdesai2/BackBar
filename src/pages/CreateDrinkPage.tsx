@@ -5,7 +5,7 @@ import { useMatching } from '../hooks/useMatching'
 import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { createDrink, saveDrink } from '../lib/customDrinkApi'
-import { allKnownTypes, type DrinkResult, type GeneratedDrink, type Mood, type StrengthChoice } from '../lib/customDrink'
+import { allKnownTypes, missingTypes, type DrinkResult, type GeneratedDrink, type Mood, type StrengthChoice } from '../lib/customDrink'
 import { FLAVORS, flavorLabel } from '../lib/recipeTags'
 import { DrinkPanel, type SaveState } from '../components/DrinkPanel'
 import { isTrackedType } from '../lib/ingredients'
@@ -18,6 +18,8 @@ const STRENGTHS: { id: StrengthChoice | null; label: string }[] = [
 ]
 
 const NOTES_MAX = 300
+
+type Which = 'main' | 'upgrade' | 'dream'
 
 export function CreateDrinkPage() {
   const { user } = useAuth()
@@ -32,9 +34,9 @@ export function CreateDrinkPage() {
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<DrinkResult | null>(null)
   const [usedMood, setUsedMood] = useState<Mood | null>(null)
-  const [saves, setSaves] = useState<{ main: SaveState; upgrade: SaveState }>({ main: 'idle', upgrade: 'idle' })
-  const [savedIds, setSavedIds] = useState<{ main?: string; upgrade?: string }>({})
-  const [saveError, setSaveError] = useState<string | null>(null)
+  const [saves, setSaves] = useState<Record<Which, SaveState>>({ main: 'idle', upgrade: 'idle', dream: 'idle' })
+  const [savedIds, setSavedIds] = useState<Partial<Record<Which, string>>>({})
+  const [saveError, setSaveError] = useState<{ which: Which; message: string } | null>(null)
 
   const ownedTypes = useMemo(() => [...new Set(ownedProducts.map((p: Product) => p.generic_type))], [ownedProducts])
   const spiritTypes = useMemo(
@@ -54,7 +56,7 @@ export function CreateDrinkPage() {
     setBusy(true)
     setError(null)
     setResult(null)
-    setSaves({ main: 'idle', upgrade: 'idle' })
+    setSaves({ main: 'idle', upgrade: 'idle', dream: 'idle' })
     setSavedIds({})
     setSaveError(null)
     const mood: Mood = { flavors, strength, base, notes: notes.replace(/\s+/g, ' ').trim() }
@@ -75,9 +77,9 @@ export function CreateDrinkPage() {
     }
   }
 
-  async function save(which: 'main' | 'upgrade') {
+  async function save(which: Which) {
     if (!user || !result || !usedMood) return
-    const drink = which === 'main' ? result.drink : result.upgrade?.drink
+    const drink = which === 'main' ? result.drink : which === 'dream' ? result.dream : result.upgrade?.drink
     if (!drink) return
     setSaves((s) => ({ ...s, [which]: 'saving' }))
     setSaveError(null)
@@ -87,10 +89,11 @@ export function CreateDrinkPage() {
       setSaves((s) => ({ ...s, [which]: 'saved' }))
     } catch (e) {
       setSaves((s) => ({ ...s, [which]: 'idle' }))
-      setSaveError(e instanceof Error ? e.message : 'Could not save')
+      setSaveError({ which, message: e instanceof Error ? e.message : 'Could not save' })
     }
   }
 
+  const dreamMissing = result?.dream ? missingTypes(result.dream, ownedTypes) : []
   const notEnough = !loading && ownedTypes.length < 2
 
   return (
@@ -188,7 +191,7 @@ export function CreateDrinkPage() {
               units={prefs.units}
               saveState={saves.main}
               savedId={savedIds.main}
-              saveError={saveError}
+              saveError={saveError?.which === 'main' ? saveError.message : null}
               onSave={() => save('main')}
               heading="Made with what you have"
             />
@@ -204,13 +207,35 @@ export function CreateDrinkPage() {
                   units={prefs.units}
                   saveState={saves.upgrade}
                   savedId={savedIds.upgrade}
-                  saveError={null}
+                  saveError={saveError?.which === 'upgrade' ? saveError.message : null}
                   onSave={() => save('upgrade')}
                   heading={`Needs ${ingredientLabel(result.upgrade.bottle_type)}`}
                 />
               </div>
             ) : (
               <p className="text-sm text-gray-400">No obvious one-bottle upgrade this time. Try another.</p>
+            )}
+            {result.dream && (
+              <div className="space-y-2">
+                <p className="neon-text font-bold">🌟 The dream version: anything goes</p>
+                <p className="text-sm text-gray-300">
+                  The best drink for your request, whatever is on your shelf.
+                  {dreamMissing.length > 0
+                    ? ` You'd need: ${dreamMissing.map(ingredientLabel).join(', ')}.`
+                    : ' You already have everything for it.'}
+                </p>
+                <DrinkPanel
+                  drink={result.dream}
+                  owned={ownedNames(result.dream)}
+                  units={prefs.units}
+                  missing={new Set(dreamMissing)}
+                  saveState={saves.dream}
+                  savedId={savedIds.dream}
+                  saveError={saveError?.which === 'dream' ? saveError.message : null}
+                  onSave={() => save('dream')}
+                  heading="Dream drink"
+                />
+              </div>
             )}
           </>
         )}
