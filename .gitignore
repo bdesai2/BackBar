@@ -33,3 +33,9 @@ coverage
 build
 
 supabase/.temp/
+
+# End-to-end tests
+.env.e2e
+e2e/.auth
+playwright-report
+test-results
