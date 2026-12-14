@@ -5,10 +5,10 @@ import { MemoryRouter } from 'react-router-dom'
 import { ImportRecipePage } from './ImportRecipePage'
 import { normalizeUrl } from '../lib/importUrl'
 
-const mocks = vi.hoisted(() => ({ importDrink: vi.fn(), saveDrink: vi.fn() }))
+const mocks = vi.hoisted(() => ({ importDrink: vi.fn(), saveDrink: vi.fn(), loading: false }))
 vi.mock('../hooks/useMatching', () => ({
   useMatching: () => ({
-    loading: false, error: null, recipes: [],
+    loading: mocks.loading, error: null, recipes: [],
     ownedProducts: [{ id: 'g', generic_type: 'gin', brand: 'Tanqueray', name: 'London Dry', category: 'spirit' }],
   }),
 }))
@@ -29,6 +29,7 @@ const go = () => render(<MemoryRouter><ImportRecipePage /></MemoryRouter>)
 beforeEach(() => {
   mocks.importDrink.mockReset()
   mocks.saveDrink.mockReset()
+  mocks.loading = false
 })
 
 describe('normalizeUrl', () => {
@@ -90,5 +91,17 @@ describe('ImportRecipePage', () => {
     fireEvent.change(screen.getByLabelText('Recipe link'), { target: { value: 'https://example.com/a' } })
     fireEvent.click(screen.getByRole('button', { name: /Import recipe/ }))
     expect(await screen.findByRole('alert')).toHaveTextContent(/does not look like a drink/)
+  })
+
+  it('does not claim anything is missing, or that you have it all, while the inventory is still loading', async () => {
+    mocks.loading = true
+    mocks.importDrink.mockResolvedValue(drink)
+    go()
+    fireEvent.change(screen.getByLabelText('Recipe link'), { target: { value: 'https://example.com/a' } })
+    fireEvent.click(screen.getByRole('button', { name: /Import recipe/ }))
+    await screen.findByText('Garden Gimlet')
+    expect(document.querySelector('[data-missing]')).toBeNull()
+    expect(screen.queryByText(/You have everything/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/do not have are highlighted/)).not.toBeInTheDocument()
   })
 })

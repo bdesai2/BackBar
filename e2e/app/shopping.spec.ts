@@ -9,5 +9,5 @@ test('Shopping list shows mini cards for what a bottle unlocks, and opens the re
   const cards = item.getByTestId('unlock-cards')
   await expect(cards.getByRole('button', { name: 'Open Negroni' })).toBeVisible()
   await cards.getByRole('button', { name: 'Open Negroni' }).click()
-  await expect(page.getByRole('heading', { name: 'Negroni', level: 2 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Negroni', level: 2, exact: true })).toBeVisible()
 })

@@ -17,6 +17,8 @@ test('imports from a description, highlights what is missing, saves and opens it
 
   await expect(page.getByText('E2E Garden Gimlet')).toBeVisible()
   expect(calls[0]).toMatchObject({ text: 'a cucumber gin gimlet served up' })
+  // Retries until the inventory has loaded: gin is owned, only the cucumber syrup is missing.
+  await expect(page.locator('[data-missing="true"]')).toHaveCount(1)
   await expect(page.locator('[data-missing="true"]')).toHaveText('Cucumber syrup')
 
   await page.getByRole('button', { name: 'Save to my recipes' }).click()

@@ -19,18 +19,28 @@ export async function signedInClient(creds: Creds): Promise<{ client: SupabaseCl
   return { client, userId: data.user!.id }
 }
 
-/** Replace the user's inventory with one product of each given generic type. */
+const CATEGORY: Record<string, string> = { campari: 'liqueur', sweet_vermouth: 'wine', dry_vermouth: 'wine' }
+
+/** Replace the user's inventory with one product of each given generic type, creating a test product when the catalog has none. */
 export async function setInventory(client: SupabaseClient, userId: string, types: string[]) {
   const del = await client.from('inventory').delete().eq('user_id', userId)
   if (del.error) throw del.error
-  const { data: products, error } = await client.from('products').select('id, generic_type').in('generic_type', types)
+  const { data: found, error } = await client.from('products').select('id, generic_type').in('generic_type', types)
   if (error) throw error
-  const rows = types.map((t) => {
-    const p = products?.find((x) => x.generic_type === t)
-    if (!p) throw new Error(`The test project has no product of type "${t}". Apply all migrations (seed_products) first.`)
-    return { user_id: userId, product_id: p.id }
-  })
-  const ins = await client.from('inventory').insert(rows)
+  const ids = new Map<string, string>()
+  for (const p of found ?? []) if (!ids.has(p.generic_type)) ids.set(p.generic_type, p.id)
+
+  for (const t of types.filter((t) => !ids.has(t))) {
+    const made = await client
+      .from('products')
+      .insert({ brand: 'E2E', name: t, generic_type: t, category: CATEGORY[t] ?? 'spirit', abv: 40 })
+      .select('id')
+      .single()
+    if (made.error) throw made.error
+    ids.set(t, made.data.id)
+  }
+
+  const ins = await client.from('inventory').insert(types.map((t) => ({ user_id: userId, product_id: ids.get(t)! })))
   if (ins.error) throw ins.error
 }
 
