@@ -7,6 +7,7 @@
 // resolved address re-checked, short timeout, small body cap. The page text is passed to the model as data.
 // The app re-validates the model's answer before showing or saving. JWT verification ON. Needs ANTHROPIC_API_KEY.
 import Anthropic from 'npm:@anthropic-ai/sdk'
+import { withRateLimit } from '../_shared/rateLimit.ts'
 import { isBlockedIp, pageToRecipeText, parseImportUrl } from './extract.ts'
 
 const MODEL = 'claude-sonnet-5-5'
@@ -158,7 +159,7 @@ async function fetchPage(rawUrl: string): Promise<string> {
 const cleanText = (v: unknown, max: number): string =>
   typeof v === 'string' ? v.replace(/[^\S\n]+/g, ' ').replace(/[\p{C}\p{Zl}\p{Zp}]/gu, (c) => (c === '\n' ? c : ' ')).trim().slice(0, max) : ''
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withRateLimit('import-recipe', async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
 
@@ -221,4 +222,4 @@ Deno.serve(async (req: Request) => {
     console.error('import-recipe failed', err)
     return json({ error: 'Unexpected error while importing the recipe.' }, 500)
   }
-})
+}))
