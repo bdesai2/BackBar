@@ -6,7 +6,7 @@
 // - Limits each user to DAILY_LIMIT photos per rolling 24 hours (a failed generation does not count).
 // - Builds the prompt from the recipe's own fields only, then asks OpenAI for one image.
 // - Stores it in the private "recipe-photos" bucket and points the recipe's image_path at it.
-// Requires the OPENAI_API_KEY secret. Optional: OPENAI_IMAGE_MODEL (default gpt-image-1), OPENAI_IMAGE_QUALITY (default medium).
+// Requires the OPENAI_API_KEY secret. Optional: OPENAI_IMAGE_MODEL (default gpt-image-2.5-flare; gpt-image-1 was retired in Oct 2026), OPENAI_IMAGE_QUALITY (default medium).
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { DAILY_LIMIT, PRIVATE_PREFIX, photoPath, photoPrompt } from './prompt.ts'
 
@@ -67,7 +67,7 @@ Deno.serve(async (req: Request) => {
       method: 'POST',
       headers: { Authorization: `Bearer ${openaiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: Deno.env.get('OPENAI_IMAGE_MODEL') ?? 'gpt-image-1',
+        model: Deno.env.get('OPENAI_IMAGE_MODEL') ?? 'gpt-image-2.5-flare',
         prompt: photoPrompt(recipe),
         size: '1536x1024',
         quality: Deno.env.get('OPENAI_IMAGE_QUALITY') ?? 'medium',
@@ -79,9 +79,16 @@ Deno.serve(async (req: Request) => {
     })
     if (!res.ok) {
       await release()
-      const detail = await res.text().catch(() => '')
-      console.error('openai image error', res.status, detail.slice(0, 300))
-      return json({ error: res.status === 400 ? 'That drink could not be pictured.' : 'The photo service is busy. Try again soon.' }, 502)
+      const raw = await res.text().catch(() => '')
+      console.error('openai image error', res.status, raw.slice(0, 300))
+      // OpenAI's error code and message contain no secrets; passing them on makes setup problems diagnosable.
+      let code = ''
+      try {
+        const e = JSON.parse(raw)?.error
+        code = [e?.code, e?.message].filter((x) => typeof x === 'string').join(': ').slice(0, 200)
+      } catch { /* not JSON */ }
+      const friendly = res.status === 400 ? 'That drink could not be pictured.' : 'The photo service is busy. Try again soon.'
+      return json({ error: `${friendly} (OpenAI ${res.status}${code ? ` - ${code}` : ''})` }, 502)
     }
     const b64 = (await res.json())?.data?.[0]?.b64_json
     if (typeof b64 !== 'string') {
