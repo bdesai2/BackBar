@@ -38,8 +38,8 @@ Plans live in `docs/ROADMAP.md`; this file lists what has been built.
 | **Create a drink** | Pick a mood (flavours, strength, base spirit) and an occasion; AI invents a drink from your bottles, plus a "one bottle away" upgrade and a "dream drink" that ignores your inventory and lists what you'd need to buy. | Live |
 | **No-alcohol mode** | A "No alcohol" strength option makes mocktails. | Live |
 | **Add a recipe** | Paste a link to a recipe page or describe a drink; it becomes a recipe checked against your bar, with missing ingredients highlighted. Saved privately. | Live |
-| **Private AI photos** | AI-made and imported drinks get their own photo, visible only to you. Also a "Make a photo" button on any of your recipes without one. | In review (code merged; needs deploy of the daily-cap change below to be fully live) |
-| **Fair-use daily caps** | Daily limits on AI actions (20 drink creations, 30 imports, 30 bottle scans) keep the service reliable and affordable. | In review (#46) |
+| **Private AI photos** | AI-made and imported drinks get their own photo, visible only to you. Also a "Make a photo" button on any of your recipes without one. | Live |
+| **Fair-use daily caps** | Daily limits on AI actions (20 drink creations, 30 imports, 30 bottle scans) keep the service reliable and affordable. | Live |
 
 ### Track your own taste
 | Feature | What the user gets | Status |
@@ -68,4 +68,5 @@ Installable app; recipe scan from a photo; ingredient links ("more drinks with C
 - Counts (133 recipes) change; re-check the Recipes page before publishing.
 
 ## Change log (newest first)
-- 2026-12: Fair-use daily AI caps (in review). I made this, ratings, tested status. Private AI photos for created and imported drinks. Photos for all 133 shared recipes (105 classics, 24 modern). Add a recipe from a link or description. Neon Bar name and neonbar.app. Create a drink: dream drink and no-alcohol mode. Shopping list mini cards.
+- 2026-12-15: Fair-use daily AI caps and private AI photos are live (photos use OpenAI's current image model).
+- 2026-12: I made this, ratings, tested status. Private AI photos for created and imported drinks. Photos for all 133 shared recipes (105 classics, 24 modern). Add a recipe from a link or description. Neon Bar name and neonbar.app. Create a drink: dream drink and no-alcohol mode. Shopping list mini cards.
