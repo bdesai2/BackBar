@@ -7,6 +7,7 @@ import type { RecipeWithIngredients } from '../lib/matching'
 const mocks = vi.hoisted(() => ({ matching: {} as any, prefs: {} as any, update: vi.fn() }))
 
 vi.mock('../hooks/useMatching', () => ({ useMatching: () => ({ matching: mocks.matching, loading: false, error: null }) }))
+vi.mock('../hooks/useRecipeLog', () => ({ useRecipeLog: () => ({ log: new Map(), error: null, markMade: vi.fn(), rate: vi.fn() }) }))
 vi.mock('../hooks/usePrefs', () => ({ usePrefs: () => ({ prefs: mocks.prefs, error: null, update: mocks.update }) }))
 vi.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }))
 vi.mock('../components/Header', () => ({ Header: () => null }))

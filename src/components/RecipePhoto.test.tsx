@@ -61,3 +61,25 @@ describe('RecipeModal photo button', () => {
     expect(screen.queryByRole('button', { name: /Make a photo/ })).not.toBeInTheDocument()
   })
 })
+
+describe('RecipeModal history', () => {
+  const entry = { recipe_id: 'r1', made_count: 2, last_made_at: new Date().toISOString(), rating: 4 }
+  it('shows Untested for a custom recipe that has not been made', () => {
+    render(<RecipeModal recipe={custom()} canMake units="oz" onClose={vi.fn()} />)
+    expect(screen.getByTestId('recipe-log')).toHaveTextContent('Untested')
+  })
+  it('shows made count and rating, and lets you rate and mark it made', () => {
+    const onMade = vi.fn()
+    const onRate = vi.fn()
+    render(<RecipeModal recipe={custom()} canMake={false} units="oz" log={entry} onMade={onMade} onRate={onRate} onClose={vi.fn()} />)
+    expect(screen.getByTestId('recipe-log')).toHaveTextContent('Tested · ★★★★ · Made 2 times · last today')
+    fireEvent.click(screen.getByRole('button', { name: '5 stars' }))
+    expect(onRate).toHaveBeenCalledWith(5)
+    fireEvent.click(screen.getByRole('button', { name: /I Made This/ }))
+    expect(onMade).toHaveBeenCalled()
+  })
+  it('shows nothing about history for a classic you have not made', () => {
+    render(<RecipeModal recipe={custom({ kind: 'classic', user_id: null })} canMake units="oz" onClose={vi.fn()} />)
+    expect(screen.queryByTestId('recipe-log')).not.toBeInTheDocument()
+  })
+})

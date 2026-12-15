@@ -100,3 +100,19 @@ describe('RecipeCard', () => {
     expect(document.querySelectorAll('[data-missing]')).toHaveLength(1)
   })
 })
+
+describe('RecipeCard history badge', () => {
+  const log = { recipe_id: 'r1', made_count: 3, last_made_at: '2026-12-10T00:00:00Z', rating: 5 }
+  it('marks an un-made custom recipe as untested', () => {
+    render(<RecipeCard recipe={recipe({ kind: 'custom' })} canMake={false} oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
+    expect(screen.getByTestId('recipe-log-badge')).toHaveTextContent('Untested')
+  })
+  it('shows tested, rating and how often it was made', () => {
+    render(<RecipeCard recipe={recipe({ kind: 'custom' })} canMake={false} oneAway={false} units="oz" log={log} onRecipeClick={vi.fn()} />)
+    expect(screen.getByTestId('recipe-log-badge')).toHaveTextContent('Tested · ★★★★★ · Made 3 times')
+  })
+  it('shows no badge for a classic you have not made', () => {
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
+    expect(screen.queryByTestId('recipe-log-badge')).not.toBeInTheDocument()
+  })
+})
