@@ -79,9 +79,16 @@ Deno.serve(async (req: Request) => {
     })
     if (!res.ok) {
       await release()
-      const detail = await res.text().catch(() => '')
-      console.error('openai image error', res.status, detail.slice(0, 300))
-      return json({ error: res.status === 400 ? 'That drink could not be pictured.' : 'The photo service is busy. Try again soon.' }, 502)
+      const raw = await res.text().catch(() => '')
+      console.error('openai image error', res.status, raw.slice(0, 300))
+      // OpenAI's error code and message contain no secrets; passing them on makes setup problems diagnosable.
+      let code = ''
+      try {
+        const e = JSON.parse(raw)?.error
+        code = [e?.code, e?.message].filter((x) => typeof x === 'string').join(': ').slice(0, 200)
+      } catch { /* not JSON */ }
+      const friendly = res.status === 400 ? 'That drink could not be pictured.' : 'The photo service is busy. Try again soon.'
+      return json({ error: `${friendly} (OpenAI ${res.status}${code ? ` - ${code}` : ''})` }, 502)
     }
     const b64 = (await res.json())?.data?.[0]?.b64_json
     if (typeof b64 !== 'string') {
