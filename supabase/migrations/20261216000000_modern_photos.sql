@@ -1,0 +1,25 @@
+-- Photos for the modern drinks. Safe to re-run.
+update recipes set image_path = '/img/recipes/amaretto-sour.jpg' where name = 'Amaretto Sour' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/bentons-old-fashioned.jpg' where name = 'Benton''s Old Fashioned' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/black-manhattan.jpg' where name = 'Black Manhattan' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/bourbon-renewal.jpg' where name = 'Bourbon Renewal' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/breakfast-martini.jpg' where name = 'Breakfast Martini' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/cable-car.jpg' where name = 'Cable Car' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/chilcano.jpg' where name = 'Chilcano' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/corn-n-oil.jpg' where name = 'Corn ''n'' Oil' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/division-bell.jpg' where name = 'Division Bell' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/enzoni.jpg' where name = 'Enzoni' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/final-ward.jpg' where name = 'Final Ward' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/gin-gin-mule.jpg' where name = 'Gin-Gin Mule' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/gold-rush.jpg' where name = 'Gold Rush' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/greenpoint.jpg' where name = 'Greenpoint' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/jasmine.jpg' where name = 'Jasmine' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/left-hand.jpg' where name = 'Left Hand' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/little-italy.jpg' where name = 'Little Italy' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/oaxaca-old-fashioned.jpg' where name = 'Oaxaca Old Fashioned' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/painkiller.jpg' where name = 'Painkiller' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/red-hook.jpg' where name = 'Red Hook' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/revolver.jpg' where name = 'Revolver' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/ti-punch.jpg' where name = 'Ti'' Punch' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/trident.jpg' where name = 'Trident' and kind = 'modern' and user_id is null;
+update recipes set image_path = '/img/recipes/white-negroni.jpg' where name = 'White Negroni' and kind = 'modern' and user_id is null;
