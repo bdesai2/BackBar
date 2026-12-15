@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
-import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { formatAmount, ingredientLabel, type UnitSystem } from '../lib/units'
 import { extraIngredients } from '../lib/ingredients'
-import { RecipeImage } from './RecipeImage'
+import { RecipePhoto } from './RecipeImage'
 import { drinkStats } from '../lib/nutrition'
+import { requestPhoto } from '../lib/recipePhotoApi'
 
 interface RecipeModalProps {
   recipe: RecipeWithIngredients
@@ -19,6 +20,22 @@ interface RecipeModalProps {
 
 export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, onClose, onMakeDrink }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
+  const [photoPath, setPhotoPath] = useState(recipe.image_path)
+  const [photoState, setPhotoState] = useState<'idle' | 'working' | 'error'>('idle')
+  const [photoError, setPhotoError] = useState<string | null>(null)
+  const canMakePhoto = recipe.kind === 'custom' && !!recipe.user_id && !photoPath
+
+  async function makePhoto() {
+    setPhotoState('working')
+    setPhotoError(null)
+    try {
+      setPhotoPath(await requestPhoto(recipe.id))
+      setPhotoState('idle')
+    } catch (e) {
+      setPhotoState('error')
+      setPhotoError(e instanceof Error ? e.message : 'Could not make a photo')
+    }
+  }
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
   const missingSet = new Set(missing)
   const stats = drinkStats(recipe.ingredients)
@@ -48,8 +65,16 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
         <div className="p-6 space-y-6">
           {/* Image */}
           <div className="h-64 bg-gray-800 rounded overflow-hidden">
-            <RecipeImage src={recipeImageUrl(recipe.image_path)} alt={recipe.name} large />
+            <RecipePhoto path={photoPath} alt={recipe.name} large />
           </div>
+          {canMakePhoto && (
+            <div>
+              <button type="button" className="btn btn-secondary text-sm" disabled={photoState === 'working'} onClick={makePhoto}>
+                {photoState === 'working' ? 'Making your photo… (about 30 seconds)' : '📷 Make a photo'}
+              </button>
+              {photoError && <p role="alert" className="mt-2 text-sm text-rose-300">{photoError}</p>}
+            </div>
+          )}
 
           {/* Strength and calories (estimates) */}
           {stats && (

@@ -9,6 +9,7 @@ test.beforeEach(async () => {
 })
 
 test('imports from a description, highlights what is missing, saves and opens it', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   const calls = await mockFunction(page, 'import-recipe', IMPORT_REPLY)
   await page.goto('/import')
   await page.getByRole('button', { name: /Describe it/ }).click()
@@ -27,6 +28,7 @@ test('imports from a description, highlights what is missing, saves and opens it
 })
 
 test('imports from a link and sends it as https', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   const calls = await mockFunction(page, 'import-recipe', IMPORT_REPLY)
   await page.goto('/import')
   await page.getByLabel('Recipe link').fill('www.example.com/gimlet')
@@ -37,6 +39,7 @@ test('imports from a link and sends it as https', async ({ page }) => {
 })
 
 test('a non-https link is refused before anything is sent', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   const calls = await mockFunction(page, 'import-recipe', IMPORT_REPLY)
   await page.goto('/import')
   await page.getByLabel('Recipe link').fill('http://example.com/a')

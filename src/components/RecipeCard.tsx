@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import type { RecipeWithIngredients } from '../lib/matching'
-import { formatAmount, ingredientLabel, recipeImageUrl, type UnitSystem } from '../lib/units'
+import { formatAmount, ingredientLabel, type UnitSystem } from '../lib/units'
 import { extraIngredients } from '../lib/ingredients'
-import { RecipeImage } from './RecipeImage'
+import { RecipePhoto } from './RecipeImage'
 import { drinkStats } from '../lib/nutrition'
 import { flavorLabel } from '../lib/recipeTags'
 
@@ -42,7 +42,7 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owne
     >
       {/* Image */}
       <div className="mb-4 h-40 bg-gray-800 rounded overflow-hidden">
-        <RecipeImage src={recipeImageUrl(recipe.image_path)} alt={recipe.name} />
+        <RecipePhoto path={recipe.image_path} alt={recipe.name} />
       </div>
 
       {/* Header */}

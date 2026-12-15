@@ -1,8 +1,7 @@
 import type { RecipeWithIngredients } from '../lib/matching'
-import { recipeImageUrl } from '../lib/units'
 import { drinkStats } from '../lib/nutrition'
 import { flavorLabel } from '../lib/recipeTags'
-import { RecipeImage } from './RecipeImage'
+import { RecipePhoto } from './RecipeImage'
 
 interface MiniRecipeCardProps {
   recipe: RecipeWithIngredients
@@ -23,7 +22,7 @@ export function MiniRecipeCard({ recipe, note, onOpen }: MiniRecipeCardProps) {
       className="card !p-2 text-left cursor-pointer hover:brightness-110 transition-all w-full"
     >
       <div className="h-20 bg-gray-800 rounded overflow-hidden mb-2">
-        <RecipeImage src={recipeImageUrl(recipe.image_path)} alt={recipe.name} />
+        <RecipePhoto path={recipe.image_path} alt={recipe.name} />
       </div>
       <h3 className="text-sm font-bold leading-tight">{recipe.name}</h3>
       {stats && (
