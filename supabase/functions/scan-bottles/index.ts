@@ -6,6 +6,7 @@
 // Deployed with JWT verification ON (the default), so only signed-in users can spend API credit.
 // Requires the ANTHROPIC_API_KEY secret:  supabase secrets set ANTHROPIC_API_KEY=...
 import Anthropic from 'npm:@anthropic-ai/sdk'
+import { withRateLimit } from '../_shared/rateLimit.ts'
 
 const MODEL = 'claude-haiku-5-5'
 const MAX_IMAGE_B64_CHARS = 7_000_000 // ~5 MB of image; the client resizes well below this
@@ -57,7 +58,7 @@ Rules:
 - abv only if printed on the label; otherwise null.
 - If no bottles are visible, return an empty list.`
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withRateLimit('scan-bottles', async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
 
@@ -125,4 +126,4 @@ Deno.serve(async (req: Request) => {
     console.error('scan-bottles failed', err)
     return json({ error: 'Unexpected error while scanning.' }, 500)
   }
-})
+}))

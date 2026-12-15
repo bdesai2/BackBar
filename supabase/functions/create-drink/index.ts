@@ -9,6 +9,7 @@
 // saving anything, so a bad answer is rejected there. Deployed with JWT verification ON (default).
 // Requires the ANTHROPIC_API_KEY secret (already set for scan-bottles).
 import Anthropic from 'npm:@anthropic-ai/sdk'
+import { withRateLimit } from '../_shared/rateLimit.ts'
 
 const MODEL = 'claude-sonnet-5-5'
 const TYPE_SLUG = /^[a-z0-9_]{1,40}$/
@@ -106,7 +107,7 @@ const cleanNotes = (v: unknown): string =>
 const clean = (v: unknown, max: number): string[] =>
   (Array.isArray(v) ? v : []).filter((t): t is string => typeof t === 'string' && TYPE_SLUG.test(t)).slice(0, max)
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withRateLimit('create-drink', async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
 
@@ -175,4 +176,4 @@ Deno.serve(async (req: Request) => {
     console.error('create-drink failed', err)
     return json({ error: 'Unexpected error while creating a drink.' }, 500)
   }
-})
+}))
