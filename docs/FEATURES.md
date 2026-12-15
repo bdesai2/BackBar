@@ -27,6 +27,7 @@ Plans live in `docs/ROADMAP.md`; this file lists what has been built.
 | **What can I make now** | Every drink sorted into "Can make", "1 away" and "Need more", based on your bottles. Instant, no AI wait. | Live |
 | **Shopping list that pays off** | Ranks missing bottles by how many new drinks each one unlocks. Expand a bottle to see mini cards of those drinks (and drinks it gets you closer to) and open any of them. | Live |
 | **Recipe library** | 133 shared recipes with a photo on every one: 105 classic cocktails, 24 modern drinks credited to their creators and bars, plus twists and a mocktail. | Live |
+| **Add and create from your phone** | A floating + button on every screen opens "Add a recipe" and "Create a drink", so everything on the desktop header is reachable on a phone. | In review (#PR) |
 | **Strength and calories** | Each drink shows an estimated strength, ABV and calories. These are estimates. | Live |
 | **Filters and search** | Search by name or ingredient; filter by what you can make, strength, flavour, colour and country of origin. | Live |
 | **Your diet settings** | Egg and dairy are excluded by default; switch them in Settings. | Live |
@@ -68,4 +69,5 @@ Installable app; recipe scan from a photo; ingredient links ("more drinks with C
 - Counts (133 recipes) change; re-check the Recipes page before publishing.
 
 ## Change log (newest first)
+- 2026-12-15: Phone navigation: floating + button for Add a recipe and Create a drink (in review).
 - 2026-12: Fair-use daily AI caps (in review). I made this, ratings, tested status. Private AI photos for created and imported drinks. Photos for all 133 shared recipes (105 classics, 24 modern). Add a recipe from a link or description. Neon Bar name and neonbar.app. Create a drink: dream drink and no-alcohol mode. Shopping list mini cards.

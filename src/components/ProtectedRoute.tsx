@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { BottomNav } from './BottomNav'
+import { QuickAdd } from './QuickAdd'
 
 interface ProtectedRouteProps {
   children: React.ReactNode
@@ -27,6 +28,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   return (
     <>
       <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))]">{children}</div>
+      <QuickAdd />
       <BottomNav />
     </>
   )
