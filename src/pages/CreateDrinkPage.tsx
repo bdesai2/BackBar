@@ -5,6 +5,7 @@ import { useMatching } from '../hooks/useMatching'
 import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { createDrink, saveDrink } from '../lib/customDrinkApi'
+import { requestPhoto } from '../lib/recipePhotoApi'
 import { allKnownTypes, missingTypes, type DrinkResult, type GeneratedDrink, type Mood, type StrengthChoice } from '../lib/customDrink'
 import { FLAVORS, flavorLabel } from '../lib/recipeTags'
 import { DrinkPanel, type SaveState } from '../components/DrinkPanel'
@@ -85,6 +86,8 @@ export function CreateDrinkPage() {
     setSaveError(null)
     try {
       const id = await saveDrink(user.id, drink, usedMood)
+      // Best effort: the recipe is saved either way, and its card offers a photo button if this fails.
+      requestPhoto(id).catch(() => {})
       setSavedIds((s) => ({ ...s, [which]: id }))
       setSaves((s) => ({ ...s, [which]: 'saved' }))
     } catch (e) {

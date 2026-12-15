@@ -6,6 +6,7 @@ import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { DrinkPanel, type SaveState } from '../components/DrinkPanel'
 import { importDrink, saveDrink } from '../lib/customDrinkApi'
+import { requestPhoto } from '../lib/recipePhotoApi'
 import { allKnownTypes, missingTypes, type GeneratedDrink, type ImportMeta } from '../lib/customDrink'
 import { normalizeUrl } from '../lib/importUrl'
 import { ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching'
@@ -16,7 +17,7 @@ type Mode = 'link' | 'text'
 
 export function ImportRecipePage() {
   const { user } = useAuth()
-  const { recipes, ownedProducts } = useMatching(user?.id ?? null)
+  const { recipes, ownedProducts, loading } = useMatching(user?.id ?? null)
   const { prefs } = usePrefs(user?.id ?? null)
 
   const [mode, setMode] = useState<Mode>('link')
@@ -68,6 +69,7 @@ export function ImportRecipePage() {
     setSaveError(null)
     try {
       const id = await saveDrink(user.id, drink, { flavors: [], strength: null, base: null }, meta)
+      requestPhoto(id).catch(() => {})
       setSavedId(id)
       setSaveState('saved')
     } catch (e) {
@@ -76,7 +78,8 @@ export function ImportRecipePage() {
     }
   }
 
-  const missing = drink ? new Set(missingTypes(drink, ownedTypes)) : undefined
+  // Say nothing about what is missing until the inventory has loaded, or everything would look missing.
+  const missing = drink && !loading ? new Set(missingTypes(drink, ownedTypes)) : undefined
   const owned = drink ? ownedNamesForRecipe(ownedProducts, { ingredients: drink.ingredients } as unknown as RecipeWithIngredients) : {}
 
   return (
@@ -145,7 +148,7 @@ export function ImportRecipePage() {
           <>
             <p className="text-sm text-gray-400">
               Check the amounts below, then save it.
-              {missing && missing.size > 0 ? ' Ingredients you do not have are highlighted.' : ' You have everything for this one.'}
+              {missing && (missing.size > 0 ? ' Ingredients you do not have are highlighted.' : ' You have everything for this one.')}
             </p>
             <DrinkPanel
               drink={drink}
