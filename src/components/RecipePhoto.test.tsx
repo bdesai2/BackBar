@@ -1,0 +1,63 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, waitFor, fireEvent } from '@testing-library/react'
+
+const mocks = vi.hoisted(() => ({ signedPhotoUrl: vi.fn(), requestPhoto: vi.fn() }))
+vi.mock('../lib/recipePhotoApi', () => ({
+  PRIVATE_PREFIX: 'private:',
+  isPrivatePhoto: (p: string | null | undefined) => !!p && p.startsWith('private:'),
+  signedPhotoUrl: mocks.signedPhotoUrl,
+  requestPhoto: mocks.requestPhoto,
+}))
+
+import { RecipePhoto } from './RecipeImage'
+import { RecipeModal } from './RecipeModal'
+import type { RecipeWithIngredients } from '../lib/matching'
+
+const custom = (over: object = {}) =>
+  ({ id: 'r1', name: 'Yuletide Ember', kind: 'custom', user_id: 'u1', glass: 'mug', garnish: null, image_path: null, steps: [], ingredients: [], ...over }) as unknown as RecipeWithIngredients
+
+beforeEach(() => vi.clearAllMocks())
+
+describe('RecipePhoto', () => {
+  it('shows a public photo directly', () => {
+    render(<RecipePhoto path="/img/recipes/negroni.jpg" alt="Negroni" />)
+    expect(screen.getByAltText('Negroni')).toHaveAttribute('src', '/img/recipes/negroni.jpg')
+    expect(mocks.signedPhotoUrl).not.toHaveBeenCalled()
+  })
+  it('shows a private photo through a signed link', async () => {
+    mocks.signedPhotoUrl.mockResolvedValue('https://signed.example/p.jpg')
+    render(<RecipePhoto path="private:u1/r1.jpg" alt="Mine" />)
+    await waitFor(() => expect(screen.getByAltText('Mine')).toHaveAttribute('src', 'https://signed.example/p.jpg'))
+  })
+  it('falls back to the placeholder when no link can be made', async () => {
+    mocks.signedPhotoUrl.mockResolvedValue(null)
+    render(<RecipePhoto path="private:u1/r1.jpg" alt="Mine" />)
+    expect(screen.getByRole('img', { name: /No photo for Mine/ })).toBeInTheDocument()
+  })
+})
+
+describe('RecipeModal photo button', () => {
+  it('offers to make a photo for a custom recipe without one, then shows it', async () => {
+    mocks.requestPhoto.mockResolvedValue('private:u1/r1.jpg')
+    mocks.signedPhotoUrl.mockResolvedValue('https://signed.example/p.jpg')
+    render(<RecipeModal recipe={custom()} canMake units="oz" onClose={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: /Make a photo/ }))
+    await waitFor(() => expect(screen.getByAltText('Yuletide Ember')).toHaveAttribute('src', 'https://signed.example/p.jpg'))
+    expect(mocks.requestPhoto).toHaveBeenCalledWith('r1')
+    expect(screen.queryByRole('button', { name: /Make a photo/ })).not.toBeInTheDocument()
+  })
+  it('shows the error and keeps the button when it fails', async () => {
+    mocks.requestPhoto.mockRejectedValue(new Error('You have used all 15 photos for today. Try again tomorrow.'))
+    render(<RecipeModal recipe={custom()} canMake units="oz" onClose={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: /Make a photo/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('all 15 photos')
+    expect(screen.getByRole('button', { name: /Make a photo/ })).toBeEnabled()
+  })
+  it('does not offer it for shared recipes or ones that already have a photo', () => {
+    const first = render(<RecipeModal recipe={custom({ kind: 'classic', user_id: null })} canMake units="oz" onClose={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: /Make a photo/ })).not.toBeInTheDocument()
+    first.unmount()
+    render(<RecipeModal recipe={custom({ image_path: '/img/recipes/x.jpg' })} canMake units="oz" onClose={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: /Make a photo/ })).not.toBeInTheDocument()
+  })
+})

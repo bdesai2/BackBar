@@ -9,6 +9,7 @@ test.beforeEach(async () => {
 })
 
 test('creates three drinks, saves the dream one and opens it from Recipes', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   const calls = await mockFunction(page, 'create-drink', CREATE_REPLY)
   await page.goto('/create')
   await page.getByLabel(/tell us more/i).fill('A cozy night in')
@@ -32,6 +33,7 @@ test('creates three drinks, saves the dream one and opens it from Recipes', asyn
 })
 
 test('saving the same drink twice says so', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   await mockFunction(page, 'create-drink', CREATE_REPLY)
   await page.goto('/create')
   await page.getByRole('button', { name: /Create a drink/ }).click()
@@ -45,6 +47,7 @@ test('saving the same drink twice says so', async ({ page }) => {
 })
 
 test('No alcohol asks for a mocktail, hides the base spirit and sends no spirits', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   const calls = await mockFunction(page, 'create-drink', MOCKTAIL_REPLY)
   await page.goto('/create')
   await expect(page.getByLabel('Base spirit')).toBeVisible()
@@ -58,6 +61,7 @@ test('No alcohol asks for a mocktail, hides the base spirit and sends no spirits
 })
 
 test('a service error is shown, not swallowed', async ({ page }) => {
+  await mockFunction(page, 'generate-photo', () => ({ status: 502, json: { error: 'photos are off in tests' } }))
   await mockFunction(page, 'create-drink', () => ({ status: 429, json: { error: 'Drink creation is busy. Try again in a minute.' } }))
   await page.goto('/create')
   await page.getByRole('button', { name: /Create a drink/ }).click()

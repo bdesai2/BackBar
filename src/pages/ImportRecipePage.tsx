@@ -6,6 +6,7 @@ import { usePrefs } from '../hooks/usePrefs'
 import { Header } from '../components/Header'
 import { DrinkPanel, type SaveState } from '../components/DrinkPanel'
 import { importDrink, saveDrink } from '../lib/customDrinkApi'
+import { requestPhoto } from '../lib/recipePhotoApi'
 import { allKnownTypes, missingTypes, type GeneratedDrink, type ImportMeta } from '../lib/customDrink'
 import { normalizeUrl } from '../lib/importUrl'
 import { ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching'
@@ -68,6 +69,7 @@ export function ImportRecipePage() {
     setSaveError(null)
     try {
       const id = await saveDrink(user.id, drink, { flavors: [], strength: null, base: null }, meta)
+      requestPhoto(id).catch(() => {})
       setSavedId(id)
       setSaveState('saved')
     } catch (e) {

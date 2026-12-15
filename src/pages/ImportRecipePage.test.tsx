@@ -15,6 +15,7 @@ vi.mock('../hooks/useMatching', () => ({
 vi.mock('../hooks/usePrefs', () => ({ usePrefs: () => ({ prefs: { no_egg: true, no_dairy: true, units: 'oz' } }) }))
 vi.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }))
 vi.mock('../components/Header', () => ({ Header: () => null }))
+vi.mock('../lib/recipePhotoApi', () => ({ requestPhoto: vi.fn().mockResolvedValue('private:u1/r.jpg') }))
 vi.mock('../lib/customDrinkApi', () => ({ importDrink: mocks.importDrink, saveDrink: mocks.saveDrink }))
 
 const drink = {

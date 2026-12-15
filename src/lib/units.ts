@@ -86,7 +86,7 @@ export function ingredientLabel(genericType: string): string {
  * never existed on the site; the same files now live in /img/recipes/.
  */
 export function recipeImageUrl(path: string | null | undefined): string | null {
-  if (!path) return null
+  if (!path || path.startsWith('private:')) return null
   if (/^(https?:)?\/\//.test(path) || path.startsWith('/')) return path
   const file = path.split('/').pop()
   return file ? `/img/recipes/${file}` : null
