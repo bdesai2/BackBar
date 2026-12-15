@@ -9,10 +9,12 @@ setup('prepare test data and sign in as user A', async ({ page }) => {
   const env = e2eEnv()
   const a = await signedInClient(env.userA)
   await clearCustomRecipes(a.client, a.userId)
+  await a.client.from('recipe_log').delete().eq('user_id', a.userId)
   await setInventory(a.client, a.userId, ['gin', 'campari'])
 
   const b = await signedInClient(env.userB)
   await clearCustomRecipes(b.client, b.userId)
+  await b.client.from('recipe_log').delete().eq('user_id', b.userId)
   await setInventory(b.client, b.userId, ['gin'])
 
   await page.goto('/login')

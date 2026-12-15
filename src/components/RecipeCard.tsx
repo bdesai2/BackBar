@@ -5,6 +5,7 @@ import { extraIngredients } from '../lib/ingredients'
 import { RecipePhoto } from './RecipeImage'
 import { drinkStats } from '../lib/nutrition'
 import { flavorLabel } from '../lib/recipeTags'
+import { madeLabel, testedLabel, type LogEntry } from '../lib/recipeLog'
 
 interface RecipeCardProps {
   recipe: RecipeWithIngredients
@@ -15,10 +16,12 @@ interface RecipeCardProps {
   missing?: string[]
   /** Generic type -> name of the bottle the user owns for it. */
   owned?: Record<string, string>
+  /** This user's history with the recipe. */
+  log?: LogEntry
   onRecipeClick: (recipe: RecipeWithIngredients) => void
 }
 
-export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, onRecipeClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, log, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
   const stats = drinkStats(recipe.ingredients)
@@ -50,6 +53,11 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owne
         <div>
           <h3 className="text-lg font-bold">{recipe.name}</h3>
           <p className="text-xs text-gray-400 capitalize">{recipe.kind}</p>
+          {(testedLabel(recipe.kind, log) || madeLabel(log)) && (
+            <p className="text-xs text-amber-200" data-testid="recipe-log-badge">
+              {[testedLabel(recipe.kind, log), madeLabel(log)].filter(Boolean).join(' · ')}
+            </p>
+          )}
           {recipe.kind === 'modern' && recipe.source && (
             <p className="text-xs text-gray-400" data-testid="recipe-credit">Created by {recipe.source}</p>
           )}
