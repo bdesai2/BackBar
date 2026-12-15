@@ -7,9 +7,11 @@ on:
     branches: [develop]
   workflow_dispatch:
 
+# All runs share one test Supabase project and its two test users, so they must never overlap.
+# Queue them (GitHub keeps one running and one pending per group; an older pending run is replaced by a newer one).
 concurrency:
-  group: e2e-${{ github.ref }}
-  cancel-in-progress: true
+  group: e2e-test-project
+  cancel-in-progress: false
 
 permissions:
   contents: read
