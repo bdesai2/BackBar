@@ -17,7 +17,7 @@ Build in this order; each step is its own PR.
 
 | # | Feature | Size | Notes |
 |---|---|---|---|
-| 1 | **Phone navigation** | S | The Add recipe and Create recipe header buttons are hidden on phones. Reach them from the bottom nav or a "+" menu. |
+| 1 | **Phone navigation** (built, in review) | S | The Add recipe and Create recipe header buttons are hidden on phones. Reach them from the bottom nav or a "+" menu. |
 | 2 | **Installable app (PWA)** | S-M | Web manifest, icons (Neon Bar), service worker, "Add to Home Screen" on phones. Offline: the shell and the recipes you have already loaded. Never cache signed photo links or API responses with user data. Pairs with phone navigation. |
 | 3 | **Click an ingredient to see other drinks that use it** | S | Ingredients on cards and in the modal link to `/recipes?ingredient=<type>`. Shown as a removable chip with a count ("14 drinks with Campari"), marks what you own. Shopping-list items link there too. No database change. |
 | 4 | **Personal filters: Made, Favorites, Want to try, Top rated** | M | Add `is_favorite` and `want_to_try` to `recipe_log`, allow `made_count` 0 ("made" means count > 0, update the Untested/Tested logic). Heart on cards and modal. "My drinks" chips combine with existing filters, kept in the URL. Top rated = 4 stars or more. |
