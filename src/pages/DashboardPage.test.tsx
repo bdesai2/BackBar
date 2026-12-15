@@ -18,6 +18,10 @@ describe('DashboardPage', () => {
       expect(t.querySelector('svg')).not.toBeNull()
     }
   })
+  it('offers tonight\'s pick above the tiles', () => {
+    renderPage()
+    expect(screen.getByTestId('tonight-banner')).toHaveAttribute('href', '/tonight')
+  })
   it('the Neon Bar logo links to the home page', () => {
     renderPage()
     expect(screen.getByRole('link', { name: /go to home/i })).toHaveAttribute('href', '/dashboard')
