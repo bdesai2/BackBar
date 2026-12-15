@@ -1,0 +1,26 @@
+-- Photos for IBA classics, generated batch 3. Safe to re-run.
+update recipes set image_path = '/img/recipes/rabo-de-galo.jpg' where name = 'Rabo de Galo' and user_id is null;
+update recipes set image_path = '/img/recipes/ramos-fizz.jpg' where name = 'Ramos Fizz' and user_id is null;
+update recipes set image_path = '/img/recipes/remember-the-maine.jpg' where name = 'Remember the Maine' and user_id is null;
+update recipes set image_path = '/img/recipes/russian-spring-punch.jpg' where name = 'Russian Spring Punch' and user_id is null;
+update recipes set image_path = '/img/recipes/rusty-nail.jpg' where name = 'Rusty Nail' and user_id is null;
+update recipes set image_path = '/img/recipes/sazerac.jpg' where name = 'Sazerac' and user_id is null;
+update recipes set image_path = '/img/recipes/sea-breeze.jpg' where name = 'Sea Breeze' and user_id is null;
+update recipes set image_path = '/img/recipes/sex-on-the-beach.jpg' where name = 'Sex on the Beach' and user_id is null;
+update recipes set image_path = '/img/recipes/sherry-cobbler.jpg' where name = 'Sherry Cobbler' and user_id is null;
+update recipes set image_path = '/img/recipes/sidecar.jpg' where name = 'Sidecar' and user_id is null;
+update recipes set image_path = '/img/recipes/singapore-sling.jpg' where name = 'Singapore Sling' and user_id is null;
+update recipes set image_path = '/img/recipes/south-side.jpg' where name = 'South Side' and user_id is null;
+update recipes set image_path = '/img/recipes/spicy-fifty.jpg' where name = 'Spicy Fifty' and user_id is null;
+update recipes set image_path = '/img/recipes/stinger.jpg' where name = 'Stinger' and user_id is null;
+update recipes set image_path = '/img/recipes/suffering-bastard.jpg' where name = 'Suffering Bastard' and user_id is null;
+update recipes set image_path = '/img/recipes/tequila-sunrise.jpg' where name = 'Tequila Sunrise' and user_id is null;
+update recipes set image_path = '/img/recipes/three-dots-and-a-dash.jpg' where name = 'Three Dots and a Dash' and user_id is null;
+update recipes set image_path = '/img/recipes/tipperary.jpg' where name = 'Tipperary' and user_id is null;
+update recipes set image_path = '/img/recipes/tommys-margarita.jpg' where name = 'Tommy''s Margarita' and user_id is null;
+update recipes set image_path = '/img/recipes/trinidad-sour.jpg' where name = 'Trinidad Sour' and user_id is null;
+update recipes set image_path = '/img/recipes/tuxedo.jpg' where name = 'Tuxedo' and user_id is null;
+update recipes set image_path = '/img/recipes/vesper.jpg' where name = 'Vesper' and user_id is null;
+update recipes set image_path = '/img/recipes/vieux-carr.jpg' where name = 'Vieux Carré' and user_id is null;
+update recipes set image_path = '/img/recipes/whiskey-sour.jpg' where name = 'Whiskey Sour' and user_id is null;
+update recipes set image_path = '/img/recipes/white-lady.jpg' where name = 'White Lady' and user_id is null;
