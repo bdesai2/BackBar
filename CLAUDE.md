@@ -62,3 +62,6 @@ About 41–61 h hand-coded (20–30 h with Claude Code). Minimal version (invent
 6. Classic recipe seed expansion
 7. Custom-drink generation with caching
 8. Guest menu, then AI images
+
+## Feature list rule
+`docs/FEATURES.md` is the marketing source of truth. Any PR that adds, changes or removes a user-visible feature must update it in the same PR (status Live / In review / Planned, plus the change log). Plans go in `docs/ROADMAP.md`. When a PR merges or deploys, move its status along.
