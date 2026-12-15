@@ -5,6 +5,8 @@ import { extraIngredients } from '../lib/ingredients'
 import { RecipePhoto } from './RecipeImage'
 import { drinkStats } from '../lib/nutrition'
 import { requestPhoto } from '../lib/recipePhotoApi'
+import { lastMadeLabel, madeLabel, testedLabel, type LogEntry } from '../lib/recipeLog'
+import { StarRating } from './StarRating'
 
 interface RecipeModalProps {
   recipe: RecipeWithIngredients
@@ -15,10 +17,13 @@ interface RecipeModalProps {
   /** Generic type -> name of the bottle the user owns for it. */
   owned?: Record<string, string>
   onClose: () => void
-  onMakeDrink?: () => void
+  /** This user's history with the recipe, and handlers to record it. */
+  log?: LogEntry
+  onMade?: () => void
+  onRate?: (rating: number) => void
 }
 
-export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, onClose, onMakeDrink }: RecipeModalProps) {
+export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, onClose, log, onMade, onRate }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
   const [photoPath, setPhotoPath] = useState(recipe.image_path)
   const [photoState, setPhotoState] = useState<'idle' | 'working' | 'error'>('idle')
@@ -174,10 +179,25 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
             </div>
           )}
 
+          {/* Your history */}
+          {(log || testedLabel(recipe.kind, log)) && (
+            <div className="rounded bg-gray-800/50 p-4" data-testid="recipe-log">
+              <p className="text-sm text-gray-300">
+                {[testedLabel(recipe.kind, log), madeLabel(log), log && `last ${lastMadeLabel(log)}`].filter(Boolean).join(' · ')}
+              </p>
+              {log && onRate && (
+                <div className="mt-2">
+                  <p className="mb-1 text-xs text-gray-400">How was it?</p>
+                  <StarRating value={log.rating} onChange={onRate} />
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Actions */}
           <div className="flex gap-3">
-            {canMake && onMakeDrink && (
-              <button onClick={onMakeDrink} className="btn btn-primary flex-1">
+            {onMade && (
+              <button onClick={onMade} className="btn btn-primary flex-1">
                 ✓ I Made This
               </button>
             )}

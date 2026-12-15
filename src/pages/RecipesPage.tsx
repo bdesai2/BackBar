@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { useRecipeFilters } from '../hooks/useRecipeFilters'
 import { usePrefs } from '../hooks/usePrefs'
+import { useRecipeLog } from '../hooks/useRecipeLog'
 import { COLORS, FLAVORS, countriesIn, flavorLabel } from '../lib/recipeTags'
 import { STRENGTHS } from '../lib/nutrition'
 import { Header } from '../components/Header'
@@ -15,6 +16,7 @@ export function RecipesPage() {
   const { user } = useAuth()
   const { matching, ownedProducts = [], loading, error } = useMatching(user?.id ?? null)
   const { prefs, error: prefsError, update: updatePrefs } = usePrefs(user?.id ?? null)
+  const { log, error: logError, markMade, rate } = useRecipeLog(user?.id ?? null)
   const [selectedRecipe, setSelectedRecipe] = useState<RecipeWithIngredients | null>(null)
   const [allRecipes, setAllRecipes] = useState<RecipeWithIngredients[]>([])
 
@@ -114,6 +116,7 @@ export function RecipesPage() {
             {hiddenByPrefs > 0 && ` · ${hiddenByPrefs} hidden by your egg/dairy preferences`}
           </p>
           {prefsError && <p className="text-red-400 text-sm mt-2">{prefsError}</p>}
+          {logError && <p className="text-red-400 text-sm mt-2">{logError}</p>}
         </div>
 
         {/* Filters */}
@@ -350,6 +353,7 @@ export function RecipesPage() {
                 units={prefs.units}
                 missing={missingFor(recipe)}
                 owned={ownedNamesForRecipe(ownedProducts, recipe)}
+                log={log.get(recipe.id)}
                 onRecipeClick={() => setSelectedRecipe(recipe)}
               />
             ))}
@@ -365,6 +369,9 @@ export function RecipesPage() {
           units={prefs.units}
           missing={missingFor(selectedRecipe)}
           owned={ownedNamesForRecipe(ownedProducts, selectedRecipe)}
+          log={log.get(selectedRecipe.id)}
+          onMade={() => markMade(selectedRecipe.id)}
+          onRate={(n) => rate(selectedRecipe.id, n)}
           onClose={() => setSelectedRecipe(null)}
         />
       )}

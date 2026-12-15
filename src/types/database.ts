@@ -165,6 +165,36 @@ export interface Database {
         }
         Relationships: []
       }
+      recipe_log: {
+        Row: {
+          id: string
+          user_id: string
+          recipe_id: string
+          made_count: number
+          last_made_at: string
+          rating: number | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          recipe_id: string
+          made_count?: number
+          last_made_at?: string
+          rating?: number | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          recipe_id?: string
+          made_count?: number
+          last_made_at?: string
+          rating?: number | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       user_prefs: {
         Row: {
           id: string
