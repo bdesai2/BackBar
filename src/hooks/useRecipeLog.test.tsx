@@ -38,7 +38,7 @@ describe('useRecipeLog', () => {
     expect(result.current.log.get('r1')?.made_count).toBe(2)
   })
   it('rates a recipe you have made, and ignores ratings out of range or before making it', async () => {
-    mocks.rows = [{ recipe_id: 'r1', made_count: 1, last_made_at: '2026-12-10T00:00:00Z', rating: null }]
+    mocks.rows = [{ recipe_id: 'r1', made_count: 1, last_made_at: '2026-12-10T00:00:00Z', rating: null, is_favorite: false, want_to_try: false }]
     const { result } = renderHook(() => useRecipeLog('u1'))
     await waitFor(() => expect(result.current.log.size).toBe(1))
     await act(() => result.current.rate('r1', 5))
@@ -56,5 +56,31 @@ describe('useRecipeLog', () => {
     await act(() => result.current.markMade('r1'))
     expect(result.current.log.has('r1')).toBe(false)
     expect(result.current.error).toBe('nope')
+  })
+  it('favorites a drink that was never made: creates a row with a made count of 0', async () => {
+    const { result } = renderHook(() => useRecipeLog('u1'))
+    await waitFor(() => expect(result.current.log.size).toBe(0))
+    await act(() => result.current.toggleFavorite('r9'))
+    expect(mocks.insert).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'u1', recipe_id: 'r9', made_count: 0, is_favorite: true }))
+    expect(result.current.log.get('r9')?.is_favorite).toBe(true)
+    await act(() => result.current.toggleFavorite('r9'))
+    expect(mocks.update).toHaveBeenCalledWith({ is_favorite: false })
+    expect(result.current.log.get('r9')?.is_favorite).toBe(false)
+  })
+  it('will not rate a drink that has only been favorited', async () => {
+    const { result } = renderHook(() => useRecipeLog('u1'))
+    await waitFor(() => expect(result.current.log.size).toBe(0))
+    await act(() => result.current.toggleWantToTry('r9'))
+    mocks.update.mockClear()
+    await act(() => result.current.rate('r9', 5))
+    expect(mocks.update).not.toHaveBeenCalled()
+  })
+  it('making a favorited drink counts the first time', async () => {
+    mocks.rows = [{ recipe_id: 'r1', made_count: 0, last_made_at: null, rating: null, is_favorite: true, want_to_try: false }]
+    const { result } = renderHook(() => useRecipeLog('u1'))
+    await waitFor(() => expect(result.current.log.size).toBe(1))
+    await act(() => result.current.markMade('r1'))
+    expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({ made_count: 1 }))
+    expect(result.current.log.get('r1')?.is_favorite).toBe(true)
   })
 })

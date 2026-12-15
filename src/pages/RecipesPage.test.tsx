@@ -4,10 +4,10 @@ import { MemoryRouter } from 'react-router-dom'
 import { RecipesPage } from './RecipesPage'
 import type { RecipeWithIngredients } from '../lib/matching'
 
-const mocks = vi.hoisted(() => ({ matching: {} as any, prefs: {} as any, update: vi.fn() }))
+const mocks = vi.hoisted(() => ({ matching: {} as any, prefs: {} as any, update: vi.fn(), log: new Map<string, any>(), toggleFavorite: vi.fn() }))
 
 vi.mock('../hooks/useMatching', () => ({ useMatching: () => ({ matching: mocks.matching, loading: false, error: null }) }))
-vi.mock('../hooks/useRecipeLog', () => ({ useRecipeLog: () => ({ log: new Map(), error: null, markMade: vi.fn(), rate: vi.fn() }) }))
+vi.mock('../hooks/useRecipeLog', () => ({ useRecipeLog: () => ({ log: mocks.log, error: null, markMade: vi.fn(), rate: vi.fn(), toggleFavorite: mocks.toggleFavorite, toggleWantToTry: vi.fn() }) }))
 vi.mock('../hooks/usePrefs', () => ({ usePrefs: () => ({ prefs: mocks.prefs, error: null, update: mocks.update }) }))
 vi.mock('../contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }))
 vi.mock('../components/Header', () => ({ Header: () => null }))
@@ -20,6 +20,8 @@ const mk = (id: string, name: string, types: string[], amount = 1.5): RecipeWith
 
 beforeEach(() => {
   mocks.update.mockClear()
+  mocks.toggleFavorite.mockClear()
+  mocks.log = new Map()
   mocks.prefs = { no_egg: true, no_dairy: true, units: 'oz' }
   mocks.matching = {
     canMake: [mk('a', 'Negroni', ['gin', 'campari'])],
@@ -76,5 +78,59 @@ describe('RecipesPage ?open=<id>', () => {
   it('does nothing for an unknown id', () => {
     render(<MemoryRouter initialEntries={['/recipes?open=nope']}><RecipesPage /></MemoryRouter>)
     expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument()
+  })
+})
+
+describe('RecipesPage ingredient and My drinks filters', () => {
+  const go = (url = '/recipes') => render(<MemoryRouter initialEntries={[url]}><RecipesPage /></MemoryRouter>)
+  beforeEach(() => {
+    mocks.prefs = { no_egg: false, no_dairy: false, units: 'oz' }
+  })
+
+  it('clicking an ingredient on a card shows only the drinks that use it, and the chip clears it', () => {
+    mocks.matching = {
+      canMake: [mk('a', 'Negroni', ['gin', 'campari']), mk('c', 'Americano', ['campari', 'soda'])],
+      oneAwayFrom: [],
+      impossible: [mk('b', 'Martini', ['gin', 'dry_vermouth'])],
+    }
+    go()
+    expect(screen.getByText('Martini')).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Drinks with Campari' })[0])
+    expect(screen.getByTestId('ingredient-filter')).toHaveTextContent('Drinks with Campari')
+    expect(screen.getByTestId('ingredient-filter')).toHaveTextContent('2 found')
+    expect(screen.queryByText('Martini')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Clear ingredient filter' }))
+    expect(screen.getByText('Martini')).toBeInTheDocument()
+  })
+
+  it('opens already filtered from /recipes?ingredient=', () => {
+    go('/recipes?ingredient=egg_white')
+    expect(screen.getByTestId('ingredient-filter')).toHaveTextContent('Egg white')
+    expect(screen.getByText('Ramos Fizz')).toBeInTheDocument()
+    expect(screen.queryByText('Negroni')).not.toBeInTheDocument()
+  })
+
+  it('filters to favorites, and the chip state follows the address', () => {
+    mocks.log = new Map([['b', { recipe_id: 'b', made_count: 0, last_made_at: null, rating: null, is_favorite: true, want_to_try: false }]])
+    go()
+    fireEvent.click(screen.getByRole('button', { name: 'Favorites' }))
+    expect(screen.getByRole('button', { name: 'Favorites' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('Ramos Fizz')).toBeInTheDocument()
+    expect(screen.queryByText('Negroni')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Favorites' }))
+    expect(screen.getByText('Negroni')).toBeInTheDocument()
+  })
+
+  it('"Made" excludes drinks that were only favorited', () => {
+    mocks.log = new Map([['b', { recipe_id: 'b', made_count: 0, last_made_at: null, rating: null, is_favorite: true, want_to_try: false }]])
+    go('/recipes?mine=made')
+    expect(screen.getByText(/0 recipes found/)).toBeInTheDocument()
+  })
+
+  it('the heart on a card saves a favorite without opening the recipe', () => {
+    go()
+    fireEvent.click(screen.getByRole('button', { name: 'Add Negroni to favorites' }))
+    expect(mocks.toggleFavorite).toHaveBeenCalledWith('a')
+    expect(screen.queryByRole('heading', { name: 'Negroni', level: 2 })).not.toBeInTheDocument()
   })
 })

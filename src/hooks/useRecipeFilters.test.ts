@@ -66,3 +66,33 @@ describe('useRecipeFilters flavor, colour and country', () => {
     expect(names(r)).toEqual([])
   })
 })
+
+describe('useRecipeFilters ingredient and My drinks', () => {
+  const allOk = { no_egg: false, no_dairy: false }
+  const entry = (over: object) => ({ recipe_id: 'x', made_count: 0, last_made_at: null, rating: null, is_favorite: false, want_to_try: false, ...over })
+
+  it('keeps only drinks that use the chosen ingredient', () => {
+    const { result } = renderHook(() => useRecipeFilters(recipes, none, none, allOk))
+    act(() => result.current.setFilters((f) => ({ ...f, ingredient: 'cream' })))
+    expect(result.current.filtered.map((r) => r.id)).toEqual(['Ramos Fizz', 'Alexander'])
+  })
+  it('filters by the user\'s own history', () => {
+    const log = new Map<string, any>([
+      ['Negroni', entry({ made_count: 2, rating: 5 })],
+      ['Alexander', entry({ is_favorite: true })],
+    ])
+    const { result } = renderHook(() => useRecipeFilters(recipes, none, none, allOk, log))
+    act(() => result.current.setFilters((f) => ({ ...f, mine: ['favorites'] })))
+    expect(result.current.filtered.map((r) => r.id)).toEqual(['Alexander'])
+    act(() => result.current.setFilters((f) => ({ ...f, mine: ['topRated'] })))
+    expect(result.current.filtered.map((r) => r.id)).toEqual(['Negroni'])
+    act(() => result.current.setFilters((f) => ({ ...f, mine: ['made', 'favorites'] })))
+    expect(result.current.filtered.map((r) => r.id)).toEqual(['Negroni', 'Alexander'])
+  })
+  it('combines with the ingredient filter', () => {
+    const log = new Map<string, any>([['Negroni', entry({ made_count: 1 })], ['Ramos Fizz', entry({ made_count: 1 })]])
+    const { result } = renderHook(() => useRecipeFilters(recipes, none, none, allOk, log))
+    act(() => result.current.setFilters((f) => ({ ...f, mine: ['made'], ingredient: 'campari' })))
+    expect(result.current.filtered.map((r) => r.id)).toEqual(['Negroni'])
+  })
+})

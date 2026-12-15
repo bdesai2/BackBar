@@ -18,10 +18,13 @@ interface RecipeCardProps {
   owned?: Record<string, string>
   /** This user's history with the recipe. */
   log?: LogEntry
+  /** Click an ingredient to see the other drinks that use it. */
+  onIngredientClick?: (genericType: string) => void
+  onToggleFavorite?: () => void
   onRecipeClick: (recipe: RecipeWithIngredients) => void
 }
 
-export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, log, onRecipeClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owned = {}, log, onIngredientClick, onToggleFavorite, onRecipeClick }: RecipeCardProps) {
   const [scale, setScale] = useState(1)
   const extras = extraIngredients(recipe.ingredients).map(ingredientLabel)
   const stats = drinkStats(recipe.ingredients)
@@ -44,8 +47,22 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owne
       className="card cursor-pointer transform hover:scale-105"
     >
       {/* Image */}
-      <div className="mb-4 h-40 bg-gray-800 rounded overflow-hidden">
+      <div className="relative mb-4 h-40 bg-gray-800 rounded overflow-hidden">
         <RecipePhoto path={recipe.image_path} alt={recipe.name} />
+        {onToggleFavorite && (
+          <button
+            type="button"
+            aria-label={log?.is_favorite ? `Remove ${recipe.name} from favorites` : `Add ${recipe.name} to favorites`}
+            aria-pressed={!!log?.is_favorite}
+            onClick={(e) => {
+              e.stopPropagation()
+              onToggleFavorite()
+            }}
+            className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-xl leading-none hover:bg-black/80"
+          >
+            <span aria-hidden className={log?.is_favorite ? 'text-rose-400' : 'text-gray-300'}>{log?.is_favorite ? '♥' : '♡'}</span>
+          </button>
+        )}
       </div>
 
       {/* Header */}
@@ -101,7 +118,21 @@ export function RecipeCard({ recipe, canMake, oneAway, units, missing = [], owne
                 data-missing={isMissing || undefined}
                 className={`text-xs ${isMissing ? 'rounded bg-rose-500/15 px-1.5 py-0.5 text-rose-200 ring-1 ring-rose-400/50' : ''}`}
               >
-                • {owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)} - {formatAmount(ing.amount, ing.unit, units, scale)}
+                • {onIngredientClick ? (
+                  <button
+                    type="button"
+                    className="underline decoration-dotted underline-offset-2 hover:text-white"
+                    aria-label={`Drinks with ${ingredientLabel(ing.generic_type)}`}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onIngredientClick(ing.generic_type)
+                    }}
+                  >
+                    {owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)}
+                  </button>
+                ) : (
+                  owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)
+                )} - {formatAmount(ing.amount, ing.unit, units, scale)}
                 {ing.optional && ' (optional)'}
               </div>
             )

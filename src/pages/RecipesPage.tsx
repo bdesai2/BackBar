@@ -10,13 +10,15 @@ import { STRENGTHS } from '../lib/nutrition'
 import { Header } from '../components/Header'
 import { RecipeCard } from '../components/RecipeCard'
 import { RecipeModal } from '../components/RecipeModal'
+import { MINE_FILTERS, parseMine, type MineFilter } from '../lib/recipeLog'
+import { ingredientLabel } from '../lib/units'
 import { missingIngredientsForRecipe, ownedNamesForRecipe, type RecipeWithIngredients } from '../lib/matching'
 
 export function RecipesPage() {
   const { user } = useAuth()
   const { matching, ownedProducts = [], loading, error } = useMatching(user?.id ?? null)
   const { prefs, error: prefsError, update: updatePrefs } = usePrefs(user?.id ?? null)
-  const { log, error: logError, markMade, rate } = useRecipeLog(user?.id ?? null)
+  const { log, error: logError, markMade, rate, toggleFavorite, toggleWantToTry } = useRecipeLog(user?.id ?? null)
   const [selectedRecipe, setSelectedRecipe] = useState<RecipeWithIngredients | null>(null)
   const [allRecipes, setAllRecipes] = useState<RecipeWithIngredients[]>([])
 
@@ -37,12 +39,40 @@ export function RecipesPage() {
   const missingFor = (r: RecipeWithIngredients) =>
     makeableIds.has(r.id) ? [] : missingIngredientsForRecipe(ownedProducts, r).map((i) => i.generic_type)
 
-  const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs)
+  const { filters, setFilters, filtered, hiddenByPrefs } = useRecipeFilters(allRecipes, makeableIds, oneAwayIds, prefs, log)
 
   // The "Can make" bottom tab links here with ?status=canMake; plain /recipes shows everything.
   const [searchParams, setSearchParams] = useSearchParams()
   const statusParam = searchParams.get('status')
   const openId = searchParams.get('open')
+  const ingredientParam = searchParams.get('ingredient')
+  const mineParam = searchParams.get('mine')
+  // The ingredient and "My drinks" filters live in the address, so they can be bookmarked and the back button works.
+  useEffect(() => {
+    setFilters((f) => ({ ...f, ingredient: ingredientParam, mine: parseMine(mineParam) }))
+  }, [ingredientParam, mineParam, setFilters])
+
+  const showIngredient = (genericType: string) => {
+    setSelectedRecipe(null)
+    setSearchParams((p) => {
+      p.set('ingredient', genericType)
+      return p
+    })
+    window.scrollTo?.({ top: 0 })
+  }
+  const clearIngredient = () =>
+    setSearchParams((p) => {
+      p.delete('ingredient')
+      return p
+    })
+  const toggleMine = (id: MineFilter) =>
+    setSearchParams((p) => {
+      const now = parseMine(p.get('mine'))
+      const next = now.includes(id) ? now.filter((x) => x !== id) : [...now, id]
+      if (next.length > 0) p.set('mine', next.join(','))
+      else p.delete('mine')
+      return p
+    })
   useEffect(() => {
     setFilters((f) => ({
       ...f,
@@ -118,6 +148,16 @@ export function RecipesPage() {
           {prefsError && <p className="text-red-400 text-sm mt-2">{prefsError}</p>}
           {logError && <p className="text-red-400 text-sm mt-2">{logError}</p>}
         </div>
+
+        {filters.ingredient && (
+          <div className="mb-4 flex flex-wrap items-center gap-3" data-testid="ingredient-filter">
+            <span className="neon-chip-on rounded px-3 py-1 text-sm">
+              Drinks with {ingredientLabel(filters.ingredient)}
+              <button type="button" aria-label="Clear ingredient filter" onClick={clearIngredient} className="ml-2 font-bold">✕</button>
+            </span>
+            <span className="text-sm text-gray-400">{filtered.length} found</span>
+          </div>
+        )}
 
         {/* Filters */}
         <div className="card mb-8">
@@ -308,6 +348,23 @@ export function RecipesPage() {
               </div>
             </details>
 
+            {/* My drinks */}
+            <div className="md:col-span-2">
+              <p className="font-bold mb-3">My Drinks</p>
+              <div className="flex flex-wrap gap-2">
+                {MINE_FILTERS.map(({ id, label }) => (
+                  <button
+                    key={id}
+                    aria-pressed={filters.mine.includes(id)}
+                    onClick={() => toggleMine(id)}
+                    className={`px-3 py-1 rounded text-sm transition-colors ${filters.mine.includes(id) ? 'neon-chip-on' : 'neon-chip'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Search */}
             <div className="md:col-span-2">
               <input
@@ -326,17 +383,24 @@ export function RecipesPage() {
           <div className="text-center py-12">
             <p className="text-gray-400 mb-4">No recipes found matching your filters</p>
             <button
-              onClick={() =>
+              onClick={() => {
+                setSearchParams((p) => {
+                  p.delete('ingredient')
+                  p.delete('mine')
+                  return p
+                })
                 setFilters({
                   kind: ['classic', 'modern', 'twist', 'custom', 'mocktail'],
                   status: ['canMake', 'oneAway', 'impossible'],
                   search: '',
                   strengths: [],
+                  ingredient: null,
+                  mine: [],
                   flavors: [],
                   colors: [],
                   countries: [],
                 })
-              }
+              }}
               className="btn btn-secondary"
             >
               Reset Filters
@@ -354,6 +418,8 @@ export function RecipesPage() {
                 missing={missingFor(recipe)}
                 owned={ownedNamesForRecipe(ownedProducts, recipe)}
                 log={log.get(recipe.id)}
+                onIngredientClick={showIngredient}
+                onToggleFavorite={() => toggleFavorite(recipe.id)}
                 onRecipeClick={() => setSelectedRecipe(recipe)}
               />
             ))}
@@ -372,6 +438,9 @@ export function RecipesPage() {
           log={log.get(selectedRecipe.id)}
           onMade={() => markMade(selectedRecipe.id)}
           onRate={(n) => rate(selectedRecipe.id, n)}
+          onToggleFavorite={() => toggleFavorite(selectedRecipe.id)}
+          onToggleWantToTry={() => toggleWantToTry(selectedRecipe.id)}
+          onIngredientClick={showIngredient}
           onClose={() => setSelectedRecipe(null)}
         />
       )}

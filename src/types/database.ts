@@ -171,8 +171,10 @@ export interface Database {
           user_id: string
           recipe_id: string
           made_count: number
-          last_made_at: string
+          last_made_at: string | null
           rating: number | null
+          is_favorite: boolean
+          want_to_try: boolean
           created_at: string
         }
         Insert: {
@@ -180,8 +182,10 @@ export interface Database {
           user_id: string
           recipe_id: string
           made_count?: number
-          last_made_at?: string
+          last_made_at?: string | null
           rating?: number | null
+          is_favorite?: boolean
+          want_to_try?: boolean
           created_at?: string
         }
         Update: {
@@ -189,8 +193,10 @@ export interface Database {
           user_id?: string
           recipe_id?: string
           made_count?: number
-          last_made_at?: string
+          last_made_at?: string | null
           rating?: number | null
+          is_favorite?: boolean
+          want_to_try?: boolean
           created_at?: string
         }
         Relationships: []
