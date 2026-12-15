@@ -46,3 +46,10 @@ describe('ShoppingPage', () => {
     expect(screen.getByText(/Nothing to buy for now/)).toBeInTheDocument()
   })
 })
+
+describe('ShoppingPage ingredient links', () => {
+  it('links each bottle to every drink that uses it', () => {
+    go()
+    expect(screen.getByRole('link', { name: 'Sweet vermouth' })).toHaveAttribute('href', '/recipes?ingredient=sweet_vermouth')
+  })
+})

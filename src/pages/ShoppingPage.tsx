@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useMatching } from '../hooks/useMatching'
 import { usePrefs } from '../hooks/usePrefs'
@@ -10,6 +10,7 @@ import { missingIngredientsForRecipe, ownedNamesForRecipe, rankPurchasesByType, 
 import { ingredientLabel } from '../lib/units'
 
 export function ShoppingPage() {
+  const navigate = useNavigate()
   const { user } = useAuth()
   const { recipes, ownedProducts, loading, error } = useMatching(user?.id ?? null)
   const { prefs } = usePrefs(user?.id ?? null)
@@ -50,7 +51,11 @@ export function ShoppingPage() {
               <div className="flex items-start gap-4">
                 <span aria-hidden className="neon-text text-2xl font-bold w-8 shrink-0 text-center">{i + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-lg font-bold">{ingredientLabel(item.genericType)}</h2>
+                  <h2 className="text-lg font-bold">
+                    <Link to={`/recipes?ingredient=${encodeURIComponent(item.genericType)}`} className="hover:underline" title={`See every drink with ${ingredientLabel(item.genericType)}`}>
+                      {ingredientLabel(item.genericType)}
+                    </Link>
+                  </h2>
                   <p className="text-sm text-gray-300">
                     {item.unlocks.length > 0 ? (
                       <>
@@ -101,6 +106,7 @@ export function ShoppingPage() {
           missing={missingFor(selected)}
           owned={ownedNamesForRecipe(ownedProducts, selected)}
           onClose={() => setSelected(null)}
+          onIngredientClick={(t) => navigate(`/recipes?ingredient=${encodeURIComponent(t)}`)}
         />
       )}
     </>

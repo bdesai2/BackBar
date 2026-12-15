@@ -63,7 +63,7 @@ describe('RecipeModal photo button', () => {
 })
 
 describe('RecipeModal history', () => {
-  const entry = { recipe_id: 'r1', made_count: 2, last_made_at: new Date().toISOString(), rating: 4 }
+  const entry = { recipe_id: 'r1', made_count: 2, last_made_at: new Date().toISOString(), rating: 4, is_favorite: false, want_to_try: false }
   it('shows Untested for a custom recipe that has not been made', () => {
     render(<RecipeModal recipe={custom()} canMake units="oz" onClose={vi.fn()} />)
     expect(screen.getByTestId('recipe-log')).toHaveTextContent('Untested')
@@ -81,5 +81,35 @@ describe('RecipeModal history', () => {
   it('shows nothing about history for a classic you have not made', () => {
     render(<RecipeModal recipe={custom({ kind: 'classic', user_id: null })} canMake units="oz" onClose={vi.fn()} />)
     expect(screen.queryByTestId('recipe-log')).not.toBeInTheDocument()
+  })
+})
+
+describe('RecipeModal favorites, want to try and ingredient links', () => {
+  const base = { recipe_id: 'r1', made_count: 0, last_made_at: null, rating: null, is_favorite: false, want_to_try: false }
+  it('toggles favorite and want to try', () => {
+    const fav = vi.fn()
+    const want = vi.fn()
+    render(<RecipeModal recipe={custom({ kind: 'classic' })} canMake units="oz" onToggleFavorite={fav} onToggleWantToTry={want} onClose={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: /♡ Favorite/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Add to want to try/ }))
+    expect(fav).toHaveBeenCalled()
+    expect(want).toHaveBeenCalled()
+  })
+  it('reflects saved state', () => {
+    render(<RecipeModal recipe={custom({ kind: 'classic' })} canMake units="oz" log={{ ...base, is_favorite: true, want_to_try: true }} onToggleFavorite={vi.fn()} onToggleWantToTry={vi.fn()} onClose={vi.fn()} />)
+    expect(screen.getByRole('button', { name: /♥ Favorite/ })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: /🔖 Want to try/ })).toHaveAttribute('aria-pressed', 'true')
+  })
+  it('does not offer a rating or a made line for a drink that has only been favorited', () => {
+    render(<RecipeModal recipe={custom({ kind: 'classic' })} canMake units="oz" log={{ ...base, is_favorite: true }} onRate={vi.fn()} onToggleFavorite={vi.fn()} onClose={vi.fn()} />)
+    expect(screen.queryByRole('group', { name: 'Your rating' })).not.toBeInTheDocument()
+    expect(screen.queryByTestId('recipe-log')).not.toBeInTheDocument()
+  })
+  it('ingredients are buttons that report their type', () => {
+    const onIng = vi.fn()
+    const r = custom({ kind: 'classic', ingredients: [{ generic_type: 'gin', amount: 2, unit: 'oz', optional: false }] })
+    render(<RecipeModal recipe={r} canMake units="oz" onIngredientClick={onIng} onClose={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Drinks with Gin' }))
+    expect(onIng).toHaveBeenCalledWith('gin')
   })
 })

@@ -102,7 +102,7 @@ describe('RecipeCard', () => {
 })
 
 describe('RecipeCard history badge', () => {
-  const log = { recipe_id: 'r1', made_count: 3, last_made_at: '2026-12-10T00:00:00Z', rating: 5 }
+  const log = { recipe_id: 'r1', made_count: 3, last_made_at: '2026-12-10T00:00:00Z', rating: 5, is_favorite: false, want_to_try: false }
   it('marks an un-made custom recipe as untested', () => {
     render(<RecipeCard recipe={recipe({ kind: 'custom' })} canMake={false} oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
     expect(screen.getByTestId('recipe-log-badge')).toHaveTextContent('Untested')
@@ -114,5 +114,33 @@ describe('RecipeCard history badge', () => {
   it('shows no badge for a classic you have not made', () => {
     render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
     expect(screen.queryByTestId('recipe-log-badge')).not.toBeInTheDocument()
+  })
+})
+
+describe('RecipeCard favorite and ingredient links', () => {
+  it('the heart toggles the favorite and does not open the recipe', () => {
+    const onFav = vi.fn()
+    const onOpen = vi.fn()
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" onToggleFavorite={onFav} onRecipeClick={onOpen} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Add Godfather to favorites' }))
+    expect(onFav).toHaveBeenCalled()
+    expect(onOpen).not.toHaveBeenCalled()
+  })
+  it('shows a filled heart for a favorite', () => {
+    const log = { recipe_id: 'r1', made_count: 0, last_made_at: null, rating: null, is_favorite: true, want_to_try: false }
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" log={log} onToggleFavorite={vi.fn()} onRecipeClick={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Remove Godfather from favorites' })).toHaveAttribute('aria-pressed', 'true')
+  })
+  it('an ingredient is a button that reports its type and does not open the recipe', () => {
+    const onIng = vi.fn()
+    const onOpen = vi.fn()
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" onIngredientClick={onIng} onRecipeClick={onOpen} />)
+    fireEvent.click(screen.getByRole('button', { name: /Drinks with Angostura/i }))
+    expect(onIng).toHaveBeenCalledWith('angostura_aromatic')
+    expect(onOpen).not.toHaveBeenCalled()
+  })
+  it('without handlers the card has no extra buttons', () => {
+    render(<RecipeCard recipe={recipe()} canMake={false} oneAway={false} units="oz" onRecipeClick={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: /favorites|Drinks with/ })).not.toBeInTheDocument()
   })
 })

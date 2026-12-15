@@ -5,7 +5,7 @@ import { extraIngredients } from '../lib/ingredients'
 import { RecipePhoto } from './RecipeImage'
 import { drinkStats } from '../lib/nutrition'
 import { requestPhoto } from '../lib/recipePhotoApi'
-import { lastMadeLabel, madeLabel, testedLabel, type LogEntry } from '../lib/recipeLog'
+import { isMade, lastMadeLabel, madeLabel, testedLabel, type LogEntry } from '../lib/recipeLog'
 import { StarRating } from './StarRating'
 
 interface RecipeModalProps {
@@ -21,9 +21,13 @@ interface RecipeModalProps {
   log?: LogEntry
   onMade?: () => void
   onRate?: (rating: number) => void
+  onToggleFavorite?: () => void
+  onToggleWantToTry?: () => void
+  /** Click an ingredient to see the other drinks that use it. */
+  onIngredientClick?: (genericType: string) => void
 }
 
-export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, onClose, log, onMade, onRate }: RecipeModalProps) {
+export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, onClose, log, onMade, onRate, onToggleFavorite, onToggleWantToTry, onIngredientClick }: RecipeModalProps) {
   const [scale, setScale] = useState(1)
   const [photoPath, setPhotoPath] = useState(recipe.image_path)
   const [photoState, setPhotoState] = useState<'idle' | 'working' | 'error'>('idle')
@@ -148,7 +152,18 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
                   }`}
                 >
                   <div>
-                    <p>{owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)}</p>
+                    {onIngredientClick ? (
+                      <button
+                        type="button"
+                        className="text-left underline decoration-dotted underline-offset-2 hover:text-white"
+                        aria-label={`Drinks with ${ingredientLabel(ing.generic_type)}`}
+                        onClick={() => onIngredientClick(ing.generic_type)}
+                      >
+                        {owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)}
+                      </button>
+                    ) : (
+                      <p>{owned[ing.generic_type] ?? ingredientLabel(ing.generic_type)}</p>
+                    )}
                     {ing.optional && <p className="text-xs text-gray-500">optional</p>}
                   </div>
                   <p className="font-mono font-bold neon-text">{formatAmount(ing.amount, ing.unit, units, scale)}</p>
@@ -180,12 +195,27 @@ export function RecipeModal({ recipe, canMake, units, missing = [], owned = {}, 
           )}
 
           {/* Your history */}
-          {(log || testedLabel(recipe.kind, log)) && (
+          {(onToggleFavorite || onToggleWantToTry) && (
+            <div className="flex flex-wrap gap-2">
+              {onToggleFavorite && (
+                <button type="button" aria-pressed={!!log?.is_favorite} onClick={onToggleFavorite} className={`px-3 py-1 rounded text-sm ${log?.is_favorite ? 'neon-chip-on' : 'neon-chip'}`}>
+                  {log?.is_favorite ? '♥ Favorite' : '♡ Favorite'}
+                </button>
+              )}
+              {onToggleWantToTry && (
+                <button type="button" aria-pressed={!!log?.want_to_try} onClick={onToggleWantToTry} className={`px-3 py-1 rounded text-sm ${log?.want_to_try ? 'neon-chip-on' : 'neon-chip'}`}>
+                  {log?.want_to_try ? '🔖 Want to try' : '🔖 Add to want to try'}
+                </button>
+              )}
+            </div>
+          )}
+
+          {(isMade(log) || testedLabel(recipe.kind, log)) && (
             <div className="rounded bg-gray-800/50 p-4" data-testid="recipe-log">
               <p className="text-sm text-gray-300">
-                {[testedLabel(recipe.kind, log), madeLabel(log), log && `last ${lastMadeLabel(log)}`].filter(Boolean).join(' · ')}
+                {[testedLabel(recipe.kind, log), madeLabel(log), isMade(log) && `last ${lastMadeLabel(log)}`].filter(Boolean).join(' · ')}
               </p>
-              {log && onRate && (
+              {isMade(log) && onRate && (
                 <div className="mt-2">
                   <p className="mb-1 text-xs text-gray-400">How was it?</p>
                   <StarRating value={log.rating} onChange={onRate} />
