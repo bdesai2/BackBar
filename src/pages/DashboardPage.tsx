@@ -37,6 +37,18 @@ export function DashboardPage() {
           </p>
         </div>
 
+        <Link
+          to="/tonight"
+          data-testid="tonight-banner"
+          className="card mb-6 flex items-center gap-4 border border-bar-gold/50 hover:brightness-110"
+        >
+          <span aria-hidden className="text-4xl">🌙</span>
+          <span className="min-w-0">
+            <span className="block text-lg font-bold">What should I make tonight?</span>
+            <span className="block text-sm text-gray-300">One pick from your bar, tuned to your taste.</span>
+          </span>
+        </Link>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {TILES.map((t) => (
             <Link

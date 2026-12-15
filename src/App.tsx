@@ -11,6 +11,7 @@ import { ScanPage } from './pages/ScanPage'
 import { ThemeShell } from './components/ThemeShell'
 import { ShoppingPage } from './pages/ShoppingPage'
 import { SettingsPage } from './pages/SettingsPage'
+import { TonightPage } from './pages/TonightPage'
 import { CreateDrinkPage } from './pages/CreateDrinkPage'
 import { ImportRecipePage } from './pages/ImportRecipePage'
 
@@ -28,6 +29,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/tonight"
+            element={
+              <ProtectedRoute>
+                <TonightPage />
               </ProtectedRoute>
             }
           />

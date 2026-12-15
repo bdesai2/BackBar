@@ -28,6 +28,8 @@ Plans live in `docs/ROADMAP.md`; this file lists what has been built.
 | **Shopping list that pays off** | Ranks missing bottles by how many new drinks each one unlocks. Expand a bottle to see mini cards of those drinks (and drinks it gets you closer to) and open any of them. | Live |
 | **Recipe library** | 133 shared recipes with a photo on every one: 105 classic cocktails, 24 modern drinks credited to their creators and bars, plus twists and a mocktail. | Live |
 | **Add and create from your phone** | A floating + button on every screen opens "Add a recipe" and "Create a drink", so everything on the desktop header is reachable on a phone. | Live |
+| **What should I make tonight?** | One pick from the drinks you can make right now, with the reason it fits, a "show me another" button, and a strength choice (anything, light, medium, strong, no alcohol). Skips drinks you rated 1-2 stars or made in the last 3 days. | In review |
+| **Your taste profile** | Learns the flavors, bottles and strength you like from the drinks you favorite, want to try, make and rate, and shows it back to you. Private to you; no AI used. | In review |
 | **Click an ingredient** | Tap any ingredient on a card or in a recipe to see every other drink that uses it ("Drinks with Campari"), and tap a bottle on your shopping list to see all its drinks. | In review |
 | **My drinks filters** | Heart a drink as a favorite, mark it "want to try", then filter your recipes to Made, Favorites, Want to try or Top rated (4 stars and up). Works before you have made the drink. | In review |
 | **Strength and calories** | Each drink shows an estimated strength, ABV and calories. These are estimates. | Live |
@@ -71,6 +73,7 @@ Installable app; recipe scan from a photo; taste profile; "What should I make to
 - Counts (133 recipes) change; re-check the Recipes page before publishing.
 
 ## Change log (newest first)
+- 2026-12-15: What should I make tonight? and your taste profile (in review).
 - 2026-12-15: Click an ingredient to see other drinks with it; favorites, want to try and top rated filters (in review). Phone navigation is live.
 - 2026-12-15: Phone navigation: floating + button for Add a recipe and Create a drink (now live).
 - 2026-12: Fair-use daily AI caps (in review). I made this, ratings, tested status. Private AI photos for created and imported drinks. Photos for all 133 shared recipes (105 classics, 24 modern). Add a recipe from a link or description. Neon Bar name and neonbar.app. Create a drink: dream drink and no-alcohol mode. Shopping list mini cards.
